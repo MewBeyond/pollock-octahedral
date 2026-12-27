@@ -47,7 +47,14 @@ def markdown():
             require("$$" not in line and line.count("$") % 2 == 0, loc+" dollar signs")
             if display:
                 require("$" not in line, loc+" display math")
+            else:
+                # GitHub skips some formulas after punctuation or in link text.
+                require(not re.search(r"\[[^\]]*\$[^\]]*\]\(", line), loc+" math inside link")
+                for m in re.finditer(r"\$([^$]+)\$", line):
+                    require(not m.start() or line[m.start()-1] in " (", loc+" math boundary")
+                    require(not re.search(r"[<>]", m[1]), loc+" use TeX comparison signs")
             for math in ([line] if display else re.findall(r"\$(.*?)\$", line)):
+                require(r"\," not in math, loc+" use thinspace in Markdown")
                 require(math.strip() == math and math and math.count("{") == math.count("}"),
                         loc+" math delimiters")
         require(not display, "unclosed display")
@@ -136,7 +143,7 @@ def main_results():
         r"B_4=\Bfour", r"251\le n\le B_7", "85", "250", r"finite gap $(B_7,\Nzero]$ open",
         "14820", "even levels dividing $7410$", "quadratic twists", "symmetric squares")
     has(readme, formula, form, "每个正整数都能写成至多八个八面体数之和", "无条件", "68", "85",
-        "221", "220", "251", "250", r"若 $n>N_0^{(7)}$", r"$1\le n\le B_7$",
+        "221", "220", "251", "250", r"若 $n\gt N_0^{(7)}$", r"$1\le n\le B_7$",
         r"$251\le n\le B_7$", r"有限缺口 $(B_7,N_0^{(7)}]$", "二次扭曲", "对称平方",
         "14820", "7410", "C++", "GRH", "Lean", "Chen")
     st = body("lean/AuditStatements.lean")

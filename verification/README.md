@@ -54,8 +54,8 @@ The optional [sweep](sweep.cpp) uses unsigned 128-bit integers. It generates the
 
 Each file starts with a header, contains inclusive segments split at multiples of $2^{30}$ and ends in `PASS`. Within a segment, bit $j$ of word $i$ refers to $64i+j$ before any change of origin.
 
-1. In a tile $[l,r)$, choose a single term $c\ge\lceil l/2\rceil$. Use sorted pair sums $P$ with $\max(0,l-c)\le P<\min(c+1,r-c)$. Mark the position $P+c-l$. Thus every marked triple has $P\le c$. The dense program needs only pairs up to half the run endpoint and stores them by a bucket number and a 27-bit offset.
-2. Combine shifts of that triple array by one more term. Positive shifts use indices 1 through 369. The control also uses 0. Since $O_{369}\le 2^{25}<O_{370}$, retaining $2^{25}$ preceding positions is sufficient. Tiles contain at most $2^{24}$ positions. Shifting by a multiple of 64 requires only one source word. For the other shifts, two adjacent words suffice.
+1. In a tile $[l,r)$, choose a single term $c\ge\lceil l/2\rceil$. Use sorted pair sums $P$ with $\max(0,l-c)\le P\lt\min(c+1,r-c)$. Mark the position $P+c-l$. Thus every marked triple has $P\le c$. The dense program needs only pairs up to half the run endpoint and stores them by a bucket number and a 27-bit offset.
+2. Combine shifts of that triple array by one more term. Positive shifts use indices 1 through 369. The control also uses 0. Since $O_{369}\le 2^{25}\lt O_{370}$, retaining $2^{25}$ preceding positions is sufficient. Tiles contain at most $2^{24}$ positions. Shifting by a multiple of 64 requires only one source word. For the other shifts, two adjacent words suffice.
 3. Mask the first and last words. Stop early only when every requested bit is present. `word_hits` counts covered positions, `probes` counts word shifts, and `point_hits` counts the extra individual checks. The dense code uses an initial group of 26 shifts and fails on any uncovered position. The smaller code can fall back to an exact pair search.
 4. In each complete series precisely one position requires that last search. It is $172398398=O_{14}+O_{379}+O_{428}+O_{501}$. [audit.py](audit.py) both checks this equality and verifies that the restricted triple test misses this integer even when zeros are allowed. Thus a single reported residual in its segment determines the position uniquely.
 5. The 64-bit fingerprint mixes the underlying **triple** words in order, starting at 14695981039346656037, applying XOR with each word and multiplying by 1099511628211 modulo $2^{64}$. It is for comparison. The coverage test is the bit inclusion in step 3 together with the separate equality in step 4.
@@ -94,10 +94,10 @@ $$
 \sum_{n\ge1}\frac{a_n}{n}\left(e^{-2\pi ny/\sqrt{N}}+e^{-2\pi n/(y\sqrt{N})}\right).
 $$
 
-For the twist multiply $a_n$ by the quadratic character and take $N=\Delta^2$. For the adjoint let $b_n$ denote the unitary coefficients and $c=2\pi^{3/2}/\operatorname{rad}(N_f)$. The gamma product, up to a constant, gives $c^{-s}\Gamma((s+1)/2)\Gamma(s+1)$. Its inverse Mellin kernel at $x=cnt$ is $x\int_0^\infty e^{-u-x/\sqrt{u}}\,du/u$. Splitting at $t=1$, using the functional equation, integrating in $t$ and setting $u=z^2$ gives
+For the twist multiply $a_n$ by the quadratic character and take $N=\Delta^2$. For the adjoint let $b_n$ denote the unitary coefficients and $c=2\pi^{3/2}/\operatorname{rad}(N_f)$. The gamma product, up to a constant, gives $c^{-s}\Gamma((s+1)/2)\Gamma(s+1)$. Its inverse Mellin kernel at $x=cnt$ is $x\int_0^\infty e^{-u-x/\sqrt{u}}\thinspace du/u$. Splitting at $t=1$, using the functional equation, integrating in $t$ and setting $u=z^2$ gives
 
 $$
-L(1,\operatorname{Ad} f)=c\sum_{n\ge1}b_n\int_0^\infty e^{-z^2-cn/z}\left(4+\frac{2z}{cn}\right)\,dz.
+L(1,\operatorname{Ad} f)=c\sum_{n\ge1}b_n\int_0^\infty e^{-z^2-cn/z}\left(4+\frac{2z}{cn}\right)\thinspace dz.
 $$
 
 The script tries two truncations, two quadrature meshes and two splits for the central values. It checks agreement of the resulting period squares with the geometric values to $10^{-11}$. This tolerance is a regression test, with no certified bound on the numerical integration error.
@@ -129,6 +129,6 @@ lake env lean ../Forms.lean
 
 The program finds a smooth scale, lifts all three possible initial residues at three and tests the odd residual for $15x^2+19y^2+26z^2$. It checks all three coordinate axes first. For a fixed even $x$ it then tries a short Euclidean descent for $19y^2+26z^2=m-15x^2$. The search filters are heuristics. Every emitted solution is checked by the form equation and by adding the seven numbers. The result `inconclusive` only means the search bound was exhausted. Increase `--limit` to try more values of $x$. With `--lean` an inconclusive search exits with a nonzero status and writes no source.
 
-The [test suite](form_tests.py) includes 64 distinct targets with odd residuals $m=gts^2$ and $s>10^{15}$. It covers every divisor $g$ of $3705$ as $\gcd(m,3705)$ and both ends of the shift range, $u=1$ and $u=24T$. It includes examples in which $g$, $t$ and $s$ share prime factors. The file `Forms.lean` checks the resulting representations directly. Omit `--lean Forms.lean` for the Python tests alone.
+The [test suite](form_tests.py) includes 64 distinct targets with odd residuals $m=gts^2$ and $s\gt10^{15}$. It covers every divisor $g$ of $3705$ as $\gcd(m,3705)$ and both ends of the shift range, $u=1$ and $u=24T$. It includes examples in which $g$, $t$ and $s$ share prime factors. The file `Forms.lean` checks the resulting representations directly. Omit `--lean Forms.lean` for the Python tests alone.
 
 The four [fixed examples](../lean/Pollock/Certificates.lean) and any successful generated example are unconditional checks on individual integers. They do not imply the full analytic theorem.
