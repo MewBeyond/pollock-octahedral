@@ -1,0 +1,96 @@
+\subsection{Partial fractions by Poisson--Jensen}\label{sec:jensen}
+
+We give the real logarithmic derivative argument in detail. It avoids a
+separate input on the density of zeros. Let $G$ be the pole-removed
+completion in the centered variable $z=s-1/2$, with a fixed nonzero
+constant multiplier allowed. Write $H(b)=\log|G(b)|$ for $b>0$.
+By the functional equation $|G(-z)|=|G(z)|$. Nonvanishing on
+$\Re s\ge1$ (with the zeta pole removed) and the critical-line
+hypothesis place all zeros on the imaginary axis. Write $m_v$ for
+the multiplicity at $\mathrm i v$, including $v=0$ when applicable.
+
+\begin{lemma}\label{lem:jensen}
+Let $G$ be entire, with $G\not\equiv0$ and $|G(-b)|=|G(b)|$ for real
+$b>0$. Suppose all its zeros lie on the imaginary axis and $\log|G(z)|\le B(R)$ on $|z|=R$ for large $R$, with
+$B(R)=o(R^2)$. Then for every $b>0$,
+\[
+ H'(b)=\sum_v m_v\,\frac b{b^2+v^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use normalized circular means, denoted by angle brackets. If $a$ is
+the first nonzero Taylor coefficient of $G$ at zero, Jensen's formula
+gives $\langle\log|G|\rangle_R\ge\log|a|$ for $R\ge1$. Hence
+\[
+ \langle|\log|G||\rangle_R\le 2|B(R)|-\log|a|.
+\]
+Logarithmic singularities on the circle are integrable. In the Poisson
+kernel $P_b(z)=(R^2-b^2)/|z-b|^2$ put $x=\Re z$. For $R\ge2b$,
+\[
+ P_b(z)+P_{-b}(z)-2
+ =\frac{4b^2(2x^2-R^2-b^2)}{(R^2+b^2)^2-4x^2b^2},
+ \qquad |P_b(z)+P_{-b}(z)-2|\le32b^2/R^2.
+\]
+Indeed the denominator is at least $(R^2-b^2)^2\ge R^4/4$.
+Average Poisson--Jensen at $b$ and $-b$. The boundary term is
+$\langle\log|G|\rangle_R+o(1)$ by the preceding bounds. Each
+interior zero contributes the negative of its multiplicity times
+\[
+ F_R(b,v)=\frac12\log\frac{R^4+b^2v^2}{R^2(b^2+v^2)}.
+\]
+Subtract the same formula at $c$, where $0<c\le b$. For $|v|<R$,
+\[
+ 0\le F_R(c,v)-F_R(b,v)\le I(b,c,v)
+ :=\frac12\log\frac{b^2+v^2}{c^2+v^2}.
+\]
+The first inequality reduces to $(b^2-c^2)(R^4-v^4)\ge0$.
+Extend the difference by zero outside the disk. It tends pointwise to
+$I(b,c,v)$, and its weighted sum tends to $H(b)-H(c)$. Every finite
+subsum of $\sum_v m_v I(b,c,v)$ is therefore at most $H(b)-H(c)$.
+Conversely the full sum dominates each truncated difference sum.
+Thus
+\[
+ H(b)-H(c)=\sum_v m_v I(b,c,v).
+\]
+Interchanging $b$ and $c$ removes the ordering restriction.
+For $u>0$ and $u/2<b<2u$ the derivative of $I$ in $b$ is bounded by
+\[
+ \frac{2u}{(u/2)^2+v^2}\le\frac{22}{u}I(u/2,u/4,v).
+\]
+This follows from $-\log t\ge1-t$ at
+$t=((u/4)^2+v^2)/((u/2)^2+v^2)$. The right side is summable with
+the multiplicities just proved. Differentiation gives the assertion.
+\end{proof}
+
+For completeness, the Dirichlet case needs only elementary growth
+bounds in addition to the functional equation. Use $q^{z/2}$ in
+place of $q^{s/2}$, a constant change. For $q=1$ the entire completion
+is $1+s(s-1)\Lambda_0(s)$, where
+$\Lambda_0(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)+1/s+1/(1-s)$.
+On $0\le\Re z\le2$ the pole-subtracted completed even and odd Hurwitz
+functions at the finitely many shifts modulo $q$ are bounded. Indeed,
+their modified theta integrals have Mellin parameters $w=s/2$ and
+$w=(s+1)/2$, respectively. For $0\le\Re w\le2$ the weight is
+bounded by $t^{-1}+t$, whose two integrals against the absolute value
+of the modified kernel converge by rapid decay at both ends. At
+$q>1$ primitivity cancels the correction terms by $\chi(0)=0$ and
+$\sum_{a\bmod q}\chi(a)=0$. The remaining conductor multiplier is
+$q^{z/2-s}$ of modulus at most one. This gives $O_q((1+|z|)^2)$
+on the strip, including the removed zeta poles.
+
+When $\Re z\ge2$, put $R=|z|$. The Dirichlet series is bounded by
+its absolute sum at $2$. For $w=(s+\delta)/2$ with $\delta=0$ or $1$,
+the gamma integral, split at $1$, gives
+$|\Gamma(w)|\le 1+\lceil R\rceil!$ since $1\le\Re w\le R+1$.
+Consequently for $R\ge2$ the modulus of the entire completion is at
+most $C_q(2R)^2 q^R(2R)^{2R}$ everywhere by reflection, with
+$C_q\ge1$. The logarithm is $o(R^2)$. For the automorphic functions
+the usual order-one theorem suffices.
+
+Finally $H(b+2)-H(b)\to+\infty$ by the gamma recurrence, the limit
+$L(1/2+b)\to1$ and the nondecreasing pole correction for $b>1$.
+A finite zero list would give a bounded difference, since
+$I(b+2,b,v)\le\log 3$ for $b\ge1$. The zeros with multiplicity are
+countable by the positive convergent series in Lemma~\ref{lem:jensen},
+so they can be indexed by $\N$.

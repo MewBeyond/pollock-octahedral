@@ -1,0 +1,326 @@
+\section{Spectral expansion and the local factors}\label{sec:periods}
+\subsection{The fixed lines}
+We recall the automorphic facts used in this section. Real functions on
+$X_A$ have inner product for the probability measure $\mu$. Lift them to
+automorphic functions trivial at infinity. A one-dimensional constituent
+factors through reduced norm. At every odd prime $U_p$ contains diagonal
+units in suitable coordinates. At $2$ the preceding norm calculation
+applies. Consequently the inducing idele class character is trivial on
+all finite units, and trivial at infinity. Over $\Q$ it is trivial.
+There is exactly one constant constituent.
+
+For the others use the global Jacquet--Langlands correspondence and
+multiplicity one \cite{jl}. Trivial type at infinity gives weight two,
+and the central character is trivial. At an odd vertex a fixed vector is
+spherical. At an edge the pointwise stabilizer is Iwahori. The
+Iwahori-spherical generic possibilities are the unramified principal
+series and unramified twists of Steinberg \cite{casselman,bh}.
+In the former the two vertex-fixed lines span the Iwahori invariants,
+and edge reversal exchanges them. Thus setwise invariance leaves one
+line. In the latter the Iwahori-fixed space is already a line, which
+either survives or contributes nothing.
+
+At $2$, take any nonzero $U_2$-fixed vector $v_0$. For each of the
+three parity lines, numbered $0,1,2$ with $0$ the specified line,
+write $v_j$ for the translate by an element carrying $0$ to $j$.
+This is independent of the choice because $U_2$ is the full
+stabilizer of $0$. The three vectors span by irreducibility.
+The group permutes them through $S_3$, so the kernel of the parity
+action acts trivially. If their sum is nonzero it spans the whole
+representation, which is then trivial. Otherwise $v_1\ne v_2$, as
+equality and transitivity on ordered pairs would make all three
+equal and hence zero. The transposition fixing $0$ subtracts
+$b(v_1-v_2)$ from $av_0+bv_1$. Thus $v_0,v_1$ are independent,
+$v_2=-v_0-v_1$ and the fixed line is exactly $\mathbb C v_0$.
+This gives the standard representation, and also proves that a
+vector fixed by the entire group occurs only for the trivial type.
+
+The trivial representation transfers to untwisted Steinberg. The
+two-dimensional one transfers to a depth-zero supercuspidal, by local
+Jacquet--Langlands and preservation of depth \cite{jl,abps}.
+In Weil--Deligne language its two-dimensional parameter is irreducible
+and tame with zero monodromy. The two inertia characters are conjugate
+under squaring, distinct and of order three. Indeed a length-two orbit
+under Frobenius has character order dividing $2^2-1$, and order one
+would make the parameter reducible. Thus there are no inertia invariants
+and the conductor exponent is two. This also describes its adjoint
+factor below.
+
+In particular every constituent occurs with a one-dimensional space
+of fixed vectors, and the corresponding newform $f$ has level
+$q_f\mid4A\mid14820$. There is a real orthonormal basis $1,f_i$ of
+functions on $X_A$, with each $f_i$ a pure tensor after lifting.
+One way to choose it is to diagonalize the commuting real self-adjoint
+unramified Hecke operators. Strong multiplicity one separates the
+constituents and the preceding local calculation makes their joint
+eigenspaces lines. We write $f$ for a normalized newform and $f_i$
+for its probability-normalized quaternionic vector.
+
+\subsection{The Hecke average and the target density}
+Let $P_i$ denote the probability average of $f_i$ on the orbit of $h$
+and $h_i$ the eigenvalue of the probability Hecke operator of
+Section~\ref{sec:orbit}. In unitary normalization write
+$L_p(f,z)=(1-\alpha p^{-z})^{-1}(1-\alpha^{-1}p^{-z})^{-1}$
+at a spherical prime. The ordinary unnormalized sum over index-$p^e$
+sublattices has eigenvalue
+\[
+ p^{e/2}\sum_{j=0}^e \alpha^{e-2j}.
+\]
+To see that the operators are independent of the class representatives,
+write $R_i$ for the matrices of \eqref{eq:hermite}. For an integral
+unit $U$, the determinant ideal is unchanged by $R_i\mapsto UR_i$.
+The classification gives $UR_i=R_{\sigma(i)}B_i$ for an integral
+unit $B_i$. Applying the same argument with $U^{-1}$ proves that
+$\sigma$ is a permutation. At all other places the class comparison
+is unchanged. This also allows us to use the eigenfunction equation
+on a fixed finite list of representatives at every step of an
+iteration.
+
+Let $T_e$ denote this unnormalized sum as an operator.
+We have $T_0=1$ and the degree-$p$ eigenvalue is
+$\sqrt p(\alpha+\alpha^{-1})$. To evaluate $T_eT_1$ for $e\ge1$,
+multiply each representative in \eqref{eq:hermite} on the right.
+For $0\le c<p$ we get
+\[
+ R(a,d,b)R(1,0,c)=R(a+1,d,b+p^ac).
+\]
+These are precisely the index-$p^{e+1}$ representatives with
+positive first exponent, each once. Multiplication by $R(0,1,0)$
+gives $R(a,d+1,pb)$. For $a=0$ it supplies the missing representative.
+For $a\ge1$ remove a central $p$, leaving $R(a-1,d,b)$, where the
+offset can be reduced modulo $p^{a-1}$. Every possible residue
+occurs $p$ times. Thus $T_eT_1=T_{e+1}+pT_{e-1}$, giving the
+displayed eigenvalue by induction. The operators at distinct
+primes act independently, so iterated finite summation multiplies
+their eigenvalues. There are $1+p+\cdots+p^e$ local representatives.
+Deligne's theorem \cite{deligne} gives $|\alpha|=1$, hence
+\begin{equation}\label{eq:deligne}
+ |h_i|\le\prod_{p^e\Vert s}\frac{(e+1)p^{e/2}}{1+p+\cdots+p^e}
+ =\frac{\tau(s)\sqrt{s}}{\sigma_1(s)} .
+\end{equation}
+Here $\tau$ counts divisors and $\sigma_1$ sums them. In particular, this
+estimate retains the prime-power multiplicities.
+
+For $D_*=\nu(x_*)/\mu(x_*)$, orthonormal expansion and Parseval give
+\begin{equation}\label{eq:expand}
+ D_*=1+\sum_i f_i(x_*)P_i h_i,\qquad
+ 1+\sum_i|f_i(x_*)|^2=\mu(x_*)^{-1}.
+\end{equation}
+By \eqref{eq:size} and Cauchy--Schwarz it suffices to show
+\begin{equation}\label{eq:target}
+ H^2|P_i h_i|^2<1\qquad\text{for each }i .
+\end{equation}
+Indeed there are at most $H-1$ nonconstant vectors. If there are none,
+$D_*=1$. Otherwise the absolute value of the sum in \eqref{eq:expand}
+is strictly less than one. This ensures the support condition
+\eqref{eq:goal}.
+
+\subsection{Torus measures}
+Fix $i$ with $P_i\ne0$ and use the vector translated by $h$.
+The local period functionals exist, since a nonzero global period on
+a pure tensor gives a nonzero local functional at each place by holding
+the other factors fixed. Thus the local sign conditions hold by
+Tunnell--Saito \cite{tunnell,saito}. We use the original period formula
+in the normalization of Cai--Shu--Tian \cite[(2.1), pp.~13--14]{cst},
+with trivial torus character. The generalized Kohnen--Zagier formula
+of Baruch--Mao \cite[Theorem~10.1]{bm} assumes odd squarefree level for
+the integral-weight newform. The levels here have a dyadic factor.
+
+For clarity write $L$ for finite $L$-values, and use a superscript
+$\mathrm c$ for inclusion of the archimedean factors with no conductor
+power. Put
+\[
+ B_v=L_v(f,1/2)L_v(f\otimes\eta,1/2),\qquad
+ C_v=L_v(\Ad f,1).
+\]
+Use $B^{\mathrm c},C^{\mathrm c}$ for the corresponding complete products
+by continuation. The formula uses ambient volume $2$, torus volume
+$2L^{\mathrm c}(\eta,1)=2L(\eta,1)/\pi$, and local multipliers
+\begin{equation}\label{eq:beta}
+ \beta_v=\frac{L_v(\eta,1)C_v}{B_v\zeta_v(2)}
+ \int_{K_v^\times/\Q_v^\times}
+ \frac{\langle\pi_v(t')w_v,w_v\rangle}{\langle w_v,w_v\rangle}\,dt',
+\end{equation}
+where $w_v$ is the translated local vector and $\pi_v$ the quaternionic
+representation. The numerator at the central point is the product of
+the standard and twisted factors by quadratic base change. With $f_i$
+of probability norm one, the global equality is
+\begin{equation}\label{eq:global}
+ \frac{|(2L(\eta,1)/\pi)P_i|^2}{2}
+ =\frac{\zeta^{\mathrm c}(2) B^{\mathrm c}}{2C^{\mathrm c}}\prod_v\beta_v .
+\end{equation}
+At infinity $w_\infty$ is invariant. To check the quotient volume
+\cite[pp.~13--14 and Lemma 3.14]{cst} directly, use the test
+$\Phi(z)=|z|^2e^{-|z|^2}$ on $\mathbb C^\times$.
+Each real coset has a unit-modulus representative. The inner
+multiplicative integral on $\R^\times$ is
+$2\Gamma_{\R}(1)\int_0^\infty r e^{-r^2}\,dr=1$.
+On $\mathbb C^\times$ the self-dual additive density is twice
+Lebesgue measure, so the corresponding integral is
+$2\Gamma_{\mathbb C}(1)\int_{\mathbb C}e^{-|z|^2}\,dz=2$.
+Their ratio gives the integral $2$ in \eqref{eq:beta}.
+In the convention
+$\Gamma_{\R}(z)=\pi^{-z/2}\Gamma(z/2)$ and
+$\Gamma_{\mathbb C}(z)=2(2\pi)^{-z}\Gamma(z)$ one has
+\[
+ \zeta_\infty(2)=L_\infty(\eta,1)=\Gamma_{\R}(2)=1/\pi,\quad
+ B_\infty=\Gamma_{\mathbb C}(1)^2=1/\pi^2,\quad
+ C_\infty=\Gamma_{\R}(2)\Gamma_{\mathbb C}(2)=1/(2\pi^3).
+\]
+Thus $\beta_\infty=1/\pi$ and
+$\zeta_\infty(2) B_\infty/(2C_\infty)=1$.
+This fixes every constant from the infinite place before estimating
+any of the finite factors.
+
+\subsection{The finite places, including two}
+At $p\nmid 2A$ the vector is spherical for the order containing the
+maximal local quadratic order. We first handle $p\nmid\Delta$,
+recovering the unramified identity of \cite[Proposition~3.12]{cst}
+directly. Put $\epsilon=\eta(p)$, $\lambda=\alpha+\alpha^{-1}$ and
+$d=\sqrt p\,\lambda/(p+1)$. Thus $|d|<1$. The Euler multiplier in
+front of the integral in \eqref{eq:beta} is
+\[
+ \frac{(1+1/p)(1-\epsilon d)}{(1-\epsilon/p)(1+d)}.
+\]
+Indeed the two standard denominators are $(1+1/p)(1-d)$
+and $(1+1/p)(1-\epsilon d)$, while the adjoint denominator is
+$(1-1/p)(1+1/p)^2(1-d^2)$. The same identities follow by summing the
+power series for $-\log(1-z)$ for each scaled root $|z|<1$.
+
+For the inert case $\epsilon=-1$, every class has a representative
+in the unit group of the maximal order and the integrand is one.
+The base and extension integer rings both have self-dual volume one.
+The unit fractions are $1-1/p$ and $1-1/p^2$, respectively, each
+cancelled by its local zeta factor at one. Thus the quotient has
+volume one and $\beta_p=1$.
+
+For $\epsilon=1$, the two idempotents of the split order decompose
+the stable rank-two lattice into two free lines. Choose these as the
+coordinate axes. Modulo a common scalar, representatives in the split
+torus have diagonal entries $(a p^n,1)$ or $(a,p^n)$ for a unit $a$
+and $n\ge0$, counting the unit class of valuations only once.
+Each integer valuation difference has volume one by the same unit
+calculation and translation. Let $\phi_n$ be the normalized matrix
+coefficient at $\diag(p^n,1)$. Unit invariance and interchanging
+coordinates show that both directions have this same value.
+Put $b=\sqrt p\,\lambda$. Then
+\[
+ \phi_0=1,\qquad \phi_1=d,\qquad
+ p\phi_{n+2}=b\phi_{n+1}-\phi_n\quad(n\ge0).
+\]
+For the first step the $p+1$ neighbors are in one double coset.
+For the recurrence multiply $\diag(p^{n+1},1)$ by the degree-$p$
+representatives in \eqref{eq:hermite}. One product is $p\diag(p^n,1)$
+and the other $p$ differ from $\diag(p^{n+2},1)$ by integral unit
+shears. Apply the Hecke eigenvalue equation and triviality of the
+central character.
+
+Write $r=\alpha/\sqrt p$, $s=\overline\alpha/\sqrt p$.
+The recurrence gives
+$\phi_{n+1}-r\phi_n=(d-r)s^n$. Hence
+$\phi_{n+1}=r^{n+1}+(d-r)\sum_{j=0}^n r^j s^{n-j}$.
+The two geometric series and their convolution converge absolutely,
+also for $r=s$. Summing the recurrence yields
+\[
+ \int\frac{\langle\pi_p(t')w_p,w_p\rangle}
+              {\langle w_p,w_p\rangle}\,dt'
+ =2\sum_{n\ge0}\phi_n-1
+ =\frac{p-1}{p+1}\,\frac{1+d}{1-d}.
+\]
+The Euler multiplier cancels this expression exactly. In particular
+the product in \eqref{eq:global} has finite support at finite places.
+
+At each $p\mid 2A$ the local torus is ramified and fixes $w_p$ by the
+choice of $h$. Its quotient volume is $2|\Delta|_p^{1/2}$. In the
+self-dual additive measures the different gives a direct check.
+Write $\delta=\operatorname{ord}_p\Delta$. The trace dual of the
+local integer ring contains that ring with index $p^\delta$.
+Their volumes have product one by Fourier inversion. Thus the
+ring has volume $p^{-\delta/2}$, compared with $1$ for $\Z_p$.
+In either ring the $p$ residue classes have equal measure, so the
+unit set has fraction $1-1/p$. The respective local zeta factors
+at one divide out this fraction. The quotient of the two unit
+volumes is $p^{-\delta/2}$. A uniformizer translates the subgroup
+of unit classes onto its complement, since the valuation index
+is two. The normalized matrix coefficient equals one on both
+cosets.
+Here $L_p(\eta,1)=1$ and $L_p(f\otimes\eta,1/2)=1$.
+For odd $p$ twisting an unramified principal series or an unramified
+Steinberg twist by a ramified quadratic character leaves no Euler
+factor. At $2$ the quadratic character has conductor exponent three,
+so is nontrivial on wild inertia, whereas the original parameter is
+tame on inertia. Thus
+\begin{equation}\label{eq:badmult}
+ \beta_p=|\Delta|_p^{1/2}b_p,\qquad
+ b_p=2(1-p^{-2})\,C_p/L_p(f,1/2).
+\end{equation}
+
+For odd $p\mid A$ in the spherical case put
+$\lambda_p=\alpha+\alpha^{-1}\in[-2,2]$.
+Substituting the adjoint roots $1,\alpha^2,\alpha^{-2}$ gives
+\begin{equation}\label{eq:oddmult}
+ b_p=\frac{2}{1+\lambda_p\sqrt p/(p+1)} .
+\end{equation}
+For an unramified twist of Steinberg with sign $\epsilon=\pm1$,
+$C_p=(1-p^{-2})^{-1}$ and $L_p(f,1/2)=(1-\epsilon/p)^{-1}$.
+This gives $b_p=2(1-\epsilon/p)\le2(1+1/p)$.
+
+For $p\mid t$ with $p\nmid 2A$ the extension is ramified but the
+vector is spherical. The two cosets of the unit subgroup again have
+volume $|\Delta|_p^{1/2}$ each. An element $r+z\xi$ scaled to have
+integral coefficients, at least one a unit, has norm $r^2+2Atz^2$.
+This is a unit if $r$ is a unit and has valuation one otherwise.
+The normalized matrix coefficient equals one on the unit subgroup.
+On the other coset it is
+\[
+ \frac{\sqrt p\,\lambda_p}{p+1}.
+\]
+In fact every integral matrix of determinant valuation one lies in the
+same double coset of $\GL_2(\Z_p)$ as $\diag(p,1)$. Multiply on
+the right to normalize the determinant to $p$ and use
+\eqref{eq:hermite}. A shear or an interchange of both coordinates
+gives the assertion. The matrix coefficient is constant there by
+unitarity and spherical invariance. Sum it over the $p+1$ neighbors
+and apply the degree-$p$ Hecke equation to obtain the claimed value.
+Thus the integral in \eqref{eq:beta} is
+$|\Delta|_p^{1/2}(1+\lambda_p\sqrt p/(p+1))$.
+Its parenthesis cancels the corresponding Euler quotient by
+\eqref{eq:oddmult}, giving $\beta_p=|\Delta|_p^{1/2}$.
+
+At two the Steinberg transfer is untwisted, since the other unramified
+quadratic character on the division algebra is the excluded sign
+representation. The Weil--Deligne model has monodromy $N=E_{12}$
+and Frobenius $\diag(1/\sqrt2,\sqrt2)$. On $\ker N$ the eigenvalue
+is $1/\sqrt2$. The trace-zero commutant of $N$ is $\mathbb C N$,
+with conjugation eigenvalue $1/2$. For the tame supercuspidal take
+inertia generator $\diag(z,z^2)$ with $z^3=1$, $z\ne1$.
+There is no invariant vector. Its trace-zero commutant consists of
+$\diag(a,-a)$, on which the off-diagonal Frobenius acts by $-1$.
+For the ramified twist in either case some wild inertia element acts
+as $-1$ on the whole standard space. Consequently
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Local transfer at $2$ & $L_2(f,1/2)$ & $C_2$ & $2(1-2^{-2})C_2/L_2(f,1/2)$\\
+\midrule
+Steinberg&$2$&$4/3$&$1$\\
+Tame supercuspidal&$1$&$2/3$&$1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $b_2=1$ in both cases. The discriminant still contributes
+$|\Delta|_2^{1/2}=2^{-3/2}$.
+
+Taking absolute values in \eqref{eq:global} and using
+$\zeta(2)=\pi^2/6$ now yields
+\begin{equation}\label{eq:toric}
+ |P_i|^2=
+ \frac{\pi^3}{12\sqrt\Delta}\,
+ \frac{|L(f,1/2)L(f\otimes\eta,1/2)|}
+ {|L(\Ad f,1)|\,|L(\eta,1)|^2}
+ \prod_{p\mid A}b_p .
+\end{equation}
+Here $\prod_{p\mid\Delta}|\Delta|_p^{1/2}=
+(\prod_{p\mid\Delta}p^{\operatorname{ord}_p\Delta})^{-1/2}
+=\Delta^{-1/2}$. Only nonzero periods need this formula. For those periods both central
+values are nonzero.

@@ -1,0 +1,101 @@
+import Pollock.Moment.Result
+
+/-! Coordinate tests, homotheties, return bijections and the two-step trace. -/
+open Pollock
+#print Circuit.Target
+#print Circuit.Window
+#print Circuit.Table
+#print Moment.Geometry
+
+#print axioms Pollock.Circuit.block_trace
+#print axioms Pollock.Circuit.smul_block
+#print axioms Pollock.Circuit.twice_image
+#print axioms Pollock.Circuit.diag_mul
+#print axioms Pollock.Circuit.pairing
+#print axioms Pollock.Circuit.radical_iff
+#print axioms Pollock.Circuit.stable_iff
+#print axioms Pollock.Circuit.swap_iff
+#print axioms Pollock.Circuit.vector_coords
+#print axioms Pollock.Circuit.vector_norm
+#print axioms Pollock.Circuit.point_iff
+#print axioms Pollock.Circuit.good_iff
+#print axioms Pollock.Circuit.odd_level_two
+#print axioms Pollock.Circuit.gcd_trace
+#print axioms Pollock.Circuit.by_place
+#print axioms Pollock.Circuit.trace_test
+#print axioms Pollock.Circuit.factors_i
+#print axioms Pollock.Circuit.factors_j
+#print axioms Pollock.Circuit.factors_k
+#print axioms Pollock.Circuit.dot_test
+#print axioms Pollock.Circuit.all_checks
+#print axioms Pollock.Circuit.basis_symm
+#print axioms Pollock.Circuit.basis_related
+#print axioms Pollock.Circuit.scaled
+#print axioms Pollock.Circuit.unscale
+#print axioms Pollock.Circuit.hom_basis
+#print axioms Pollock.Circuit.primitive_basis
+#print axioms Pollock.Circuit.primitive_options
+#print axioms Pollock.Circuit.basis_det
+#print axioms Pollock.Circuit.limit_edge
+#print axioms Pollock.Circuit.allowed_size
+#print axioms Pollock.Circuit.ordinary_rest
+#print axioms Pollock.Circuit.prescribed
+#print axioms Pollock.Circuit.extend_rat
+#print axioms Pollock.Circuit.extend_nonzero
+#print axioms Pollock.Circuit.extend_proj
+#print axioms Pollock.Circuit.extend_mat
+#print axioms Pollock.Circuit.extend_away
+#print axioms Pollock.Circuit.represent
+#print axioms Pollock.Circuit.simple_part
+#print axioms Pollock.Circuit.regular_away
+#print axioms Pollock.Circuit.Scale.sf
+#print axioms Pollock.Circuit.Scale.away
+#print axioms Pollock.Circuit.Scale.exactly
+#print axioms Pollock.Circuit.Scale.once
+#print axioms Pollock.Circuit.Scale.nonzero
+#print axioms Pollock.Circuit.local_test
+#print axioms Pollock.Circuit.tuple_test
+#print axioms Pollock.Circuit.radical
+#print axioms Pollock.Circuit.borel
+#print axioms Pollock.Circuit.Axis.coefficient
+#print axioms Pollock.Circuit.Axis.proportional
+#print axioms Pollock.Circuit.Axis.orthogonal
+#print axioms Pollock.Circuit.pack_injective
+#print axioms Pollock.Circuit.pack_surjective
+#print axioms Pollock.Circuit.signed_unique
+#print axioms Pollock.Circuit.perpendicular
+#print axioms Pollock.Circuit.odd_level
+#print axioms Pollock.Circuit.cast_dots
+#print axioms Pollock.Circuit.ordinary
+#print axioms Pollock.Circuit.on_axis
+#print axioms Pollock.Circuit.Window.iff_mover
+#print axioms Pollock.Circuit.Window.reaches
+#print axioms Pollock.Circuit.Table.origin
+#print axioms Pollock.Circuit.Table.stationary
+#print axioms Pollock.Circuit.Table.row
+#print axioms Pollock.Circuit.Table.pairs
+#print axioms Pollock.Circuit.Table.hits
+#print axioms Pollock.Circuit.Table.center
+#print axioms Pollock.Circuit.Table.counted
+#print axioms Pollock.Circuit.nz
+#print axioms Pollock.Circuit.one_iff
+#print axioms Pollock.Circuit.unit_outside
+#print axioms Pollock.Circuit.bit_inj
+#print axioms Pollock.Circuit.Target.fixed
+#print axioms Pollock.Circuit.Target.represents
+#print axioms Pollock.Circuit.first
+#print axioms Pollock.Circuit.second
+#print axioms Pollock.Circuit.twoSteps
+#print axioms Pollock.Circuit.central_basis
+#print axioms Pollock.Circuit.Window.unique
+#print axioms Pollock.Circuit.Window.lift
+#print axioms Pollock.Circuit.Window.lift_sign
+#print axioms Pollock.Circuit.coordinates
+#print axioms Pollock.Circuit.enumerate
+#print axioms Pollock.Circuit.Target.marking
+#print axioms Pollock.Circuit.Window.rows
+#print axioms Pollock.Circuit.Window.fiber
+#print axioms Pollock.Circuit.Window.carries
+#print axioms Pollock.Circuit.Table.fibers
+#print axioms Pollock.Moment.Geometry.target
+#print axioms Pollock.Moment.Geometry.paths

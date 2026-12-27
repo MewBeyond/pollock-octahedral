@@ -1,0 +1,308 @@
+\section{The other fourteen forms}\label{sec:switch}
+
+\begin{proposition}\label{prop:allforms}
+The conclusion of Proposition~\ref{prop:regular} holds for all 95
+triples in Section~\ref{sec:profiles}.
+\end{proposition}
+We use the orientation method of Jones and Pall
+\cite[pp.~177--180]{jp}. We give the construction because the
+simultaneous residue conditions on the coordinates are essential.
+The proof below is implemented in \lean{Pollock.Switch}. All the
+finite checks of regularity run in the kernel.
+
+\subsection{Obtaining a prime rotation}
+For $L\in\{1,2,3\}$ put $F_L=x^2+y^2+Lz^2$. Use the integral
+quaternions with basis $1,i,j,ij$ and
+$i^2=-1$, $j^2=-L$, $ij=-ji$. Write
+\[
+ W(q)=q\bar q=a^2+b^2+L(c^2+d^2),\qquad
+ q=a+bi+cj+dij,\qquad S=Lzi+xj+yij .
+\]
+The conjugate changes the signs of the last three coefficients.
+Direct expansion proves associativity and multiplicativity of $W$.
+In particular $S^2=-LF_L$.
+
+\begin{lemma}\label{lem:switch}
+Suppose $n=F_L(x,y,z)$ is not a square and $x\ne0$.
+For $L=1,2$ assume $n\equiv1\bmod8$. For $L=3$ assume
+$n\equiv1\bmod12$. There are a prime $p>3n+7$ and an integral
+quaternion $q$ of norm $p$ such that
+\[
+ p\equiv
+ \begin{cases}7\pmod8&L=1,2,\\5\pmod{12}&L=3,\end{cases}
+ \qquad
+ \bar q S q/p=Lz'i+x'j+y'ij
+\]
+with $x',y',z'\in\Z$ and $F_L(x',y',z')=n$.
+\end{lemma}
+
+\begin{proof}
+Choose $r$ prime with $v_r(n)$ odd. The Chinese remainder theorem
+gives an integer which is a nonsquare unit modulo $r$ and is one
+modulo $n/r^{v_r(n)}$. Its Jacobi symbol modulo $n$ is $-1$.
+Impose this class modulo $n$ and the required class modulo 8 or
+12. The two moduli are coprime. Dirichlet's theorem gives a prime
+$p$ in this progression beyond the indicated bound.
+As $n\equiv1\bmod4$ we have
+\[
+ J(n,p)=J(p,n)=-1,\qquad J(-L,p)=-1.
+\]
+For $L=3$ the second equality follows from $p\equiv5\bmod12$.
+Choose $\ell\in\F_p$ with $\ell^2=-Ln$, so $\ell\ne0$.
+
+Put $H=S-\ell$ modulo $p$. We first find a short nonzero integral
+$q_0$ with $Hq_0=0$ modulo $p$. It suffices to zero the first two
+coefficients. Indeed $W(H)=0$, so $\bar H(Hq_0)=0$. If
+$Hq_0=Cj+Dij$, the last two equations have determinant
+\[
+ \ell^2+L^2z^2=-L(x^2+y^2)\ne0\quad\text{in }\F_p
+\]
+since $0<x^2+y^2\le n$. Map the integral cube
+$[0,\lfloor\sqrt p\rfloor]^4$ to the first two coefficients of the
+product by $H$. More than $p^2$ points map into $\F_p^2$.
+Two equal images yield a nonzero difference $q_0$. Multiplication
+by $\bar q_0$ on the right shows $p\mid W(q_0)$, since the scalar
+coefficient of $H$ is a unit. As $p$ is not a square,
+\[
+ W(q_0)=mp,\qquad 0<W(q_0)<(2+2L)p,\qquad 1\le m\le 2L+1.
+\]
+
+For $m=1$ take $q=q_0$. Otherwise there is a right multiplier $w$
+with $W(w)=m$ and $q_0w\equiv0\bmod m$. Here is the full finite
+test. For each $v\in\{0,\ldots,m-1\}^4$ keep $m\mid W(v)$,
+requiring also $W(v)\equiv m\bmod 2m$ when $m$ is even. The
+second condition follows from $p$ odd since changing a coordinate
+by a multiple of an even $m$ preserves its square modulo $2m$.
+Try every $w\in[-\lfloor\sqrt m\rfloor,\lfloor\sqrt m\rfloor]^4$
+of norm $m$, stopping at the first success. The following pairs
+count eligible vectors and the size of a sufficient list of
+multipliers. The lists are given in \lean{Drop1} to \lean{Drop3}.
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+$L\backslash m$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+1 & $6/3$ & $33/4$ \\
+2 & $4/2$ & $33/4$ & $48/6$ & $145/6$ \\
+3 & $2/1$ & $9/1$ & $40/5$ & $145/6$ & $18/1$ & $385/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This accounts for all 5750 vectors before filtering and 868 after.
+Thus $q=q_0w/m$ is integral with $W(q)=p$.
+As $0<m<p$, the equality $Hq=0$ is preserved modulo $p$.
+Hence $\bar qSq\equiv\ell\bar qq=0\bmod p$. Its scalar
+coefficient is zero over $\Z$, and the coefficient of $i$ is
+divisible by $L$ as seen by expansion. Since $p\nmid L$, the
+stated coordinates are integral. Multiplicativity gives
+$W(\bar qSq/p)=Ln$, as claimed.
+\end{proof}
+
+\subsection{The coordinate conditions}
+In Lemma~\ref{lem:switch}, expansion gives
+\begin{align*}
+ p(y'-y)&=2(Lcd-ab)x-2(b^2+Lc^2)y+2L(ac+bd)z,\\
+ p(z'-z)&=2(ad+bc)x+2(bd-ac)y-2L(c^2+d^2)z.
+\end{align*}
+For $L=1,2$ let $x$ be odd, $2L\mid y$ and $2\mid z$.
+For each quadruple modulo 4 with $W(q)\equiv7\bmod8$ one has
+\[
+ Lcd-ab\equiv L\pmod{2L},\qquad
+ ad+bc\equiv1\pmod2\quad\text{if }L=1 .
+\]
+Indeed for $L=1$ there are exactly three odd coordinates.
+For $L=2$, according as zero, one or two of $c,d$ are odd,
+$a^2+b^2$ must be $7,5,3$ modulo 8. Only 5 is possible, so $ab\equiv2\bmod4$
+and $cd$ is even. It follows that
+\[
+ y'-y\equiv2L\pmod{4L},\qquad 2\mid z',\qquad
+ z'-z\equiv2\pmod4\quad(L=1).
+\]
+For $L=3$ let $3\mid x$ and $2\mid y$. Now $a^2+b^2\equiv2\bmod3$,
+so $3\mid a^2-b^2$. The coefficient of $y$ in $py'$ is
+$a^2-b^2+3(d^2-c^2)$. Every term of $py'$ is divisible by 6,
+and $p$ is a unit modulo 6. Thus $6\mid y'$.
+
+\paragraph{Consequences when $n\equiv1\bmod8$.}
+Suppose $n$ is not a square. In a three-square representation we
+may order the coordinates so that $x$ is odd and $y,z$ are both
+zero or both two modulo 4, by the squares modulo 8. The rotation
+for $L=1$ supplies whichever of these alternatives is missing.
+The first gives representations by $(1,1,16)$ and $(1,16,16)$.
+In the second choose the sign of $z$ so that $y\equiv z\bmod8$.
+Then
+\[
+ y^2+z^2=2\big((y+z)/2\big)^2+32\big((y-z)/8\big)^2.
+\]
+For a representation by $(1,1,2)$, order $x,y$ so that $x$ is odd.
+Reduction modulo 8 gives $4\mid y$, $2\mid z$. If $8\nmid y$,
+the rotation for $L=2$ supplies $8\mid y'$ and $2\mid z'$.
+This gives $(1,8,64)$. The four target forms represent squares
+directly. In each use the starting representation follows from
+Proposition~\ref{prop:regular} by integral inclusion. For example
+$(1,2,32)$ embeds into three squares by $(x,y+4z,y-4z)$, and
+$(1,8,64)$ embeds into $(1,1,2)$ by $(x,8z,2y)$.
+
+\subsection{Nine more transfers}
+The following certificates use the notation from the proof of
+Proposition~\ref{prop:regular}, with powers of two now allowed
+through $128$. The number in the final column is the number of
+return matrices. The row number refers to \lean{Switch.Check1}
+through \lean{Switch.Check9}.
+\begin{center}
+\begin{tabular}{rccrrrr}
+\toprule
+Row&Target $A$&Source $B$&$k$&$d$&$M$&Count\\
+\midrule
+1 & $(1,6,16)$  & $(1,4,6)$ &1&16&64&6\\
+2 & $(1,16,24)$ & $(1,1,24)$&1&16&64&6\\
+3 & $(2,3,48)$  & $(1,6,24)$&2&16&128&6\\
+4 & $(3,8,48)$  & $(1,6,24)$&2&16&128&6\\
+7 & $(1,1,16)$  & $(1,1,1)$ &1&4&16&3\\
+8 & $(1,2,32)$  & $(1,1,1)$ &1&8&32&6\\
+9 & $(1,8,64)$  & $(1,1,1)$ &2&16&128&6\\
+5 & $(1,4,16)$  & $(1,1,16)$&1&2&4&2\\
+6 & $(1,8,32)$  & $(1,2,32)$&1&2&4&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rows 7--9 allow one additional outcome. Take $r=8k/d$, check
+$r\mid d$, $2Bs_0\equiv0\bmod r$ and $Q_B(s_0)\equiv k\bmod 8k$.
+As before this forces $kn\equiv k\bmod 8k$. Apply the preceding
+coordinate construction to $n\equiv1\bmod8$. Rows 5 and 6 use
+rows 7 and 8 respectively. Over both lists there are 88 transfers,
+379 return matrices and 38982 residue vectors. Testing the
+additional outcome first assigns 492 vectors to it, 16379 to an
+integral return and 22111 to an excluded residue.
+
+\subsection{Five final cases}
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:allforms}]
+We give the arguments in the order of dependence. We use the
+following local division rule. If $Q_B(Ev)=kQ_A(v)$ and
+$kn=p^2 m$, suppose $p^2\mid kQ_A(v)$ forces $p\mid Ev$
+coordinatewise. Then local representations of $n$ by $A$ give
+local representations of $m$ by $B$. Indeed at $p$ take two extra
+digits of precision and divide $Ev$ by $p$. Elsewhere $p$ is a unit.
+We use only $p=2,3,5$. In particular when
+$A=(1,p^2b,p^2c)$ and $p^2\mid n$, use $B=(1,b,c)$ and
+$E(x,y,z)=(x,py,pz)$.
+
+\paragraph{$(1,16,16)$.}
+If $4\mid n$, division gives $(1,4,4)$ for $n/4$, and doubling
+the first coordinate returns a representation. Otherwise the
+local test forces $n\equiv1\bmod8$. Use the three-square switch.
+
+\paragraph{$(1,5,25)$.}
+For $5\mid n$ use $B=(1,5,5)$, $E(x,y,z)=(5y,x,5z)$,
+$k=p=5$. The divisibility condition follows by reduction modulo 5.
+From $n/5=a^2+5b^2+5c^2$ use $(5b,a,c)$.
+Otherwise $n\equiv1,4\bmod5$ and integral inclusion gives a
+representation by $(1,1,5)$. The only way to add two squares
+modulo 5 to get 1 or 4 has a zero summand. Use this multiple of
+5 for the last coordinate after dividing by 5.
+
+\paragraph{$(1,3,36)$.}
+Start with $n=x^2+3z^2+4w^2$ by inclusion in $(1,3,4)$.
+If $3\mid w$ we are done. Otherwise $n\equiv0,1\bmod3$
+forces $3\mid x$ and $n\equiv1\bmod3$. For even $x$ use
+$(2w,z,x/6)$. If $x,z$ are odd, choose the sign of $z$ so that
+$z\equiv x\bmod4$. Put
+\[
+ a=(x+3z)/4,\quad b=(x-z)/4,\qquad
+ x=a+3b,\qquad x^2+3z^2=(2a)^2+3(2b)^2 .
+\]
+Thus $3\mid a$ and the even case applies. In the remaining case
+$x$ is odd and $z$ even, so $n\equiv1\bmod12$. Squares are immediate.
+Apply Lemma~\ref{lem:switch} with $L=3$ and $y=2w$.
+The new $y'$ is divisible by six as required.
+
+\paragraph{$(1,48,144)$.}
+First prove regularity for $(1,12,36)$ by inclusion in $(1,3,36)$.
+In $n=x^2+3z^2+36w^2$ only odd $z$ requires work.
+Since $n\equiv0,1\bmod4$, this forces $x$ odd, and the preceding
+binary identity makes the second coordinate even.
+Now if $4\mid n$ for the desired target, divide to $(1,12,36)$.
+Otherwise $n\equiv1\bmod8$. Again use $(1,3,36)$. Here $x$ is odd
+and $z=2t$ is even. Then $t,w$ have the same parity. If both are
+even we are done. Otherwise the same identity applied to $t,w$
+gives $12t^2+36w^2=48a^2+144b^2$.
+
+\paragraph{$(1,4,36)$.}
+For $4\mid n$ divide to $(1,1,9)$. If $3\mid n$, both first
+coordinates must be multiples of 3 in a representation modulo 9,
+so $9\mid n$. Use $B=(1,4,4)$, $E(x,y,z)=(x,y,3z)$,
+$k=1$, $p=3$ in the division rule. In this case multiply the
+first two coordinates of a representation of $n/9$ by 3.
+
+There remains $4\nmid n$, $3\nmid n$. Suppose there is no
+representation of the required shape. An integral representation
+$n=x^2+4y^2+4z^2$ exists by inclusion. In every such representation
+$y,z$ are units modulo 3, so $3\mid x$. We show by induction on $j$
+that $3^j\mid x$ in every representation. Start with $j=0$.
+Choose the sign of $z$ to have $y\equiv z\bmod3$. Then
+\[
+ \frac13(x+4y-4z,\ x+y+2z,\ x-2y-z)
+\]
+is an integral representation of the same shape, by expansion.
+Interchanging $y,z$ gives a second one. By induction both first
+numerators are divisible by $3^{j+1}$. Their sum is $2x$, proving
+the step. This gives $x=0$, contradicting $4\nmid n$.
+
+These arguments complete the fourteen additions.
+The theorem \lean{Switch.jonesPall} applies reduction from the
+$p$-adic integers to give ordinary regularity for the entire list.
+\end{proof}
+
+\begin{corollary}\label{cor:elementary}
+For each listed triple $(a,b,c)$ and every $n\ge0$ the following
+are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item $ax^2+by^2+cz^2=n$ for some nonnegative integers $x,y,z$.
+\item The equation is soluble modulo every positive integer.
+\item It is soluble modulo each power of $2,3,5$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Only (c) to (a) needs proof. Zero has the zero representation.
+For a positive target, apply Proposition~\ref{prop:allforms}
+and take absolute values of the coordinates.
+The declarations \lean{Switch.at\_powers} and
+\lean{Switch.congruences} give this implication and the elementary
+formulation used in \cite{chen}. The literal type checks also verify
+the order and values of the 95 triples.
+\end{proof}
+
+\begin{proposition}[A sharp single modulus]\label{prop:single}
+For all 95 forms, a positive integer $n$ is represented if and
+only if it is represented modulo $120n$. More generally a fixed
+positive integer $C_0$ works in place of $120$ for every form
+and every positive target if and only if $120\mid C_0$.
+\end{proposition}
+\begin{proof}
+Suppose $F_g(x)\equiv n\bmod 120n$. For $p=2,3,5$ divide
+$F_g(x)$ and $n$ by $p^{v_p(n)}$. The resulting two units
+agree modulo $8$, $3$ or $5$, respectively. Their quotient
+is a unit square by the lifting argument of Lemma~\ref{lem:loc}.
+Scaling $x$ locally gives the three representations needed in
+Corollary~\ref{cor:elementary}. The converse follows by reduction.
+The same reasoning works for every multiple of $120$.
+
+For sharpness observe that every listed form with first coefficient
+one represents every $m\equiv1\bmod120$, since $m^2\equiv m\bmod120m$.
+Here are three missed targets and their respective obstructions.
+\[
+\begin{array}{c|ccc}
+g&(1,8,8)&(1,3,3)&(1,5,5)\\
+n&61&41&97\\
+\text{modulus}&8&3&5\\
+n^{-1}-1\bmod120&60&40&72
+\end{array}
+\]
+In each column $n$ is a nonsquare modulo the indicated modulus.
+If $120\nmid C_0$, choose a column whose modulus does not divide
+$C_0$. Then $\gcd(C_0,120)$ divides the bottom entry, so choose
+$t\ge0$ with $C_0t\equiv n^{-1}-1\bmod120$.
+The form represents $m=n(1+C_0t)\equiv1\bmod120$.
+This gives a solution modulo $C_0 n$ for the missed target $n$.
+The Lean proofs are \lean{Switch.single} and \lean{Switch.optimal}.
+\end{proof}

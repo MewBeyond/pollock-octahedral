@@ -1,0 +1,171 @@
+\subsection{Four Euler products at once}
+Apply \eqref{eq:centralsharp} with $X=121$ for $f$ and $X=900$ for
+$f\otimes\eta$. Apply \eqref{eq:edgesharp} to the adjoint and twice
+to the character. Define
+\[
+ U_X(v)=\frac{2\log2}{\log X}\big(v-\gamma_{\rm E}-\log(2\pi)\big)
+        +\frac{(\pi^2/6)^2}{(\log X)^2},\qquad
+ R_*=\frac{2\log(40/39)}{\log1600}.
+\]
+The preceding proof gives this unrounded version of the central
+cost. With $y=\log\Delta$, the total cost apart from prime sums is
+bounded by
+\begin{equation}\label{eq:cost}
+ U_{121}(\tfrac12\log14820)+U_{900}(y)+R_*(\log14820+y)
+ \le0.46+0.211y .
+\end{equation}
+In fact the three terms are at most $0.82$, $0.204y-0.43$ and
+$0.007(9.61+y)$. One may use $\log121>4.79$,
+$6.802<\log900<6.803$, $\log1600>7.37$, and
+$\log(40/39)<0.0257$. The conductor bounds are those of
+Section~\ref{sec:boundsL}.
+
+In the following local calculation fix $n=p^k<1600$. Write
+\[
+ \alpha=A_{121}(n,k),\qquad \beta=A_{900}(n,k),\qquad
+ \delta=D_{1600}(n,k),\qquad x=c_f(n),\quad e=\eta(n).
+\]
+At all primes $c_{f\otimes\eta}(n)=ex$. For a ramified character this
+uses the vanishing of the twisted factor verified in
+Section~\ref{sec:periods}. At an odd prime $|x|\le2$ and
+$c_{\Ad f}(n)\ge x^2-1$. Equality holds in the spherical case by
+the two reciprocal roots, while the Steinberg power sums are
+$x=(\pm1)^kp^{-k/2}$ and $c_{\Ad f}(n)=p^{-k}$.
+Consequently an upper bound on the contribution at an odd prime is
+\begin{equation}\label{eq:localpoly}
+ \alpha x+\beta ex-\delta(x^2-1+2e).
+\end{equation}
+
+\paragraph{Rational intervals.}
+We specify the full arithmetic of the certificate.
+For $X\in\{121,900,1600\}$ and $1<n<X$ write $h(n)=\lfloor\log_2 n^{4096}\rfloor$.
+Lower and upper bounds for $z$ are
+\[
+ l=\frac{h(n)}{h(X)+1},\qquad u=\min\left(1,\frac{h(n)+1}{h(X)}\right).
+\]
+Use the recurrence for $B_j$ downwards from $j=12$, starting with
+$0$ for a lower bound and $1$ for an upper bound. Call the resulting
+values at $j=0$ $B^-(w)$ and $B^+(w)$ when the argument is $w$.
+Each step is increasing in the following value and decreasing in $w$.
+Thus bounds for the numerator of $A_X$ are
+\[
+ (1-u)\left(B^-(u)+\frac{l}{2-l}B^-(2-l)\right),\qquad
+ (1-l)\left(B^+(l)+\frac{u}{2-u}B^+(2-u)\right).
+\]
+For the denominator bracket $\sqrt n$ between $j/10^8$ and
+$(j+1)/10^8$ with $j=\lfloor\sqrt{10^{16}n}\rfloor$.
+For the reciprocal define
+\[
+ P(v,w)=1+\frac{v}{20(1+v)}-
+  \frac n{1600}\left(\frac{w}{2-w}+\frac{w}{20(3-w)}\right).
+\]
+Then $kn\delta$ is between $\max(0,P(l,u))$ and
+$P(u,l)+1/400$. Indeed these are bounds from the first two terms,
+with tail at most $\sum_{j\ge2}(j+1)40^{-j}<1/400$.
+
+Write the resulting intervals as $[a,a']$, $[b,b']$, $[c,c']$ for
+$\alpha,\beta,\delta$ respectively. In particular $c\ge0$.
+
+\paragraph{Good odd primes.}
+For $p\nmid A$ maximize \eqref{eq:localpoly} over $-1\le e\le1$.
+This affine function has its maximum at an endpoint. For each endpoint
+use
+\[
+ J(v,c)=\max_{|x|\le2}(vx-cx^2)
+ =\begin{cases}
+ 2|v|-4c&\text{if }4c\le |v|,\\
+ v^2/(4c)&\text{otherwise}.
+ \end{cases}
+\]
+Thus our allowance for a good prime power is
+\begin{equation}\label{eq:goodcost}
+ \max\{3c+J(a-b,c),-c+J(a+b,c)\}
+ +2(a'-a+b'-b)+3(c'-c).
+\end{equation}
+The last coefficient $3$ bounds $1-x^2-2e$ from above.
+The same inequality allows $p\mid t$ and $p\mid s$.
+
+\paragraph{Bad odd primes.}
+Here $e=0$. For $k=1$ include $\log b_p$ in the maximization.
+With $\rho=2\sqrt p/(p+1)$,
+\[
+ \log b_p\le F_p(x):=\log\frac{2}{1+\rho x/2}.
+\]
+This is \eqref{eq:oddmult} for spherical representations.
+For Steinberg, $x=\epsilon/\sqrt p$ and
+$(1-\epsilon/p)(1+\epsilon/(p+1))=1-(1+\epsilon)/(p(p+1))\le1$.
+Upper bounds at the four endpoints are as follows.
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$p$ & $F_p(-2)$ & $F_p(-1)$ & $F_p(0)$ & $F_p(2)$\\
+\midrule
+3  & 2.710 & 1.265 & 0.694 & 0.350\\
+5  & 2.070 & 1.165 & 0.694 & 0.350\\
+13 & 1.420 & 0.995 & 0.694 & 0.350\\
+19 & 1.270 & 0.945 & 0.694 & 0.350\\
+\bottomrule
+\end{tabular}
+\end{center}
+By convexity, on each of the three intervals $[u,v]$ use the chord
+through the tabulated heights $f,g$. Set $w=(g-f)/(v-u)$.
+For $k=1$ use the maximum over the three intervals of
+\[
+ f-uw+c+\frac{(w+a)^2}{4c}.
+\]
+Here $c>0$ for each of the four primes. The formula maximizes the
+quadratic on the entire real line. For $k>1$ use $c+J(a,c)$.
+In either case add $2(a'-a)+(c'-c)$.
+
+\paragraph{The dyadic prime.}
+The twisted and character contributions vanish. For Steinberg the
+adjoint contribution is nonpositive. Bound the remaining term by
+$a'/\sqrt n$, using the lower endpoint of the square root.
+For the tame transfer the standard contribution vanishes, and the
+adjoint contribution is bounded by $c'$ at odd $k$ and zero at even
+$k$. These bounds accompany the exact $b_2=1$.
+
+\paragraph{Adding the allowances.}
+For every prime power round the allowance up to a multiple of
+$10^{-6}$, then sum over exponents. The total for $p=2$ is at most
+$0.56$ in each case. For odd primes let $G_p$ be the resulting sum of
+\eqref{eq:goodcost}, even for the four primes where it may later be
+replaced by $Z_p$, the bad-prime sum. The following inequalities hold:
+\[
+ \sum_{2<p<1600}G_p\le6.85,\qquad
+ \begin{array}{c|cccc}
+ p&3&5&13&19\\ \hline
+ G_p\text{ lower bound}&1.24&0.70&0.25&0.18\\
+ Z_p\text{ upper bound}&1.20&0.98&0.93&0.93
+ \end{array}
+\]
+These are finite rational comparisons. The precise loop is over odd
+primes below $1600$ and $1\le k\le10$ with $p^k<1600$, plus
+the separate loop for $2$. The Lean proof \lean{Sharp.grid}
+uses trial division, integer powers and integer square roots.
+The program \lean{poisson.py} recomputes the sums independently.
+For $p\mid A$ subtract $G_p$ once and add $Z_p$ once. Combining with
+\eqref{eq:cost} and \eqref{eq:toric} gives, for $P_i\ne0$,
+\begin{equation}\label{eq:sharpp}
+ \log|P_i|^2\le
+ 0.95+0.46+0.56+6.85-0.289y+W(-0.04,0.28,0.68,0.75).
+\end{equation}
+
+For the square part we use \eqref{eq:sharph} from
+Section~\ref{sec:boundsL}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+For $m\ge3\cdot10^{29}$ we have
+$y+2S=\log(8m/3705)+2\log A\ge61.73+2\log A$.
+Suppose $P_i h_i\ne0$. By \eqref{eq:sharpp}, \eqref{eq:sharph},
+$-0.58S\le-0.578S$ and the previous bounds for $2\log H$ and
+$\log A$,
+\begin{align*}
+ \log\big(H^2|P_i h_i|^2\big)
+ &\le10.64-0.289\cdot61.73\\
+ &\quad+W(0.11998,1.14520,2.94032,2.23068)\\
+ &\le-0.76379.
+\end{align*}
+This proves \eqref{eq:target} for all $s$. The support argument in
+Section~\ref{sec:orbit} now yields the representation by $\QQ$.
+\end{proof}

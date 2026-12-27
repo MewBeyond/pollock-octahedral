@@ -1,0 +1,264 @@
+\section{A second proof using a prime modulus}\label{sec:curves}
+We give the point-counting argument separately. This supplies a check on
+the pair reduction with very different moduli. We adapt the Fourier
+decomposition of \cite[Lemma~9.1]{bdsz}. The two progression steps here
+are both $4$, and the choice of component at level zero matters.
+
+\subsection{A complete classification of the fibres}
+For $p\ge5$ prime and $L\in\F_p$ consider the affine curve
+\[
+ C_L:\quad P(X)+P(Y)=3L.
+\]
+Work first over $\overline{\F}_p$. The line at infinity is not a component.
+No vertical line can be a component because the leading coefficient in
+$Y$ is $2$. For a graph line $Y=aX+b$, the cubic and quadratic coefficients
+after substitution give $1+a^3=0$ and $6a^2b=0$. Hence $b=0$.
+The linear term then forces $a=-1$ and the constant term gives $L=0$.
+Any reducible cubic has a line component. Thus $C_L$ is absolutely
+irreducible for $L\ne0$. At zero we have precisely
+\begin{equation}\label{eq:conic}
+ (X+Y)(2X^2-2XY+2Y^2+1)=0.
+\end{equation}
+The homogenized conic is smooth, since
+$4X-2Y=4Y-2X=2Z=0$ forces $X=Y=Z=0$. In this fibre use
+\emph{only the conic}, including its points of intersection with the line.
+In fact the affine count is exactly $p-\chi(-3)$, where $\chi$ denotes
+the quadratic character, extended by zero. To see this, write
+$(2X-Y)^2=-3Y^2-2$. For $a,b\ne0$ the equation $z^2=ay^2+b$ has
+$p-\chi(a)$ solutions. Indeed, putting $t=b/a$, the equation
+$(u-y)(u+y)=t$ has $p-1$ solutions, one for each nonzero value
+of the first factor. Thus $\sum_y\chi(y^2+t)=-1$, which gives the
+claim by multiplicativity.
+
+For $L\ne0$ the three geometric points at infinity are distinct, smooth
+and transverse to the line at infinity, by $2(X^3+Y^3)=0$ with $p>3$.
+An affine singularity satisfies $6X^2+1=6Y^2+1=0$. The option $Y=-X$
+gives $L=0$, leaving $Y=X$ and $4X=9L$. Consequently there is a singularity
+if and only if
+\[
+ 243L^2+8=0,
+\]
+and it is unique and rational in that case. At this point $(x,x)$ the
+translated equation is $6x(u^2+v^2)+2(u^3+v^3)=0$. The quadratic term
+splits into two distinct lines over the algebraic closure. This is an
+ordinary node. The normalization has genus zero in the nodal case and
+genus one in the smooth cubic case. The conic has two distinct geometric
+points at infinity. These statements exhaust the fibres. The
+characteristics $2$ and $3$ are never used in this count.
+
+There is also an elementary count in the nodal case. On dividing the
+translated equation by $2$, the vertical line $u=0$ gives the two
+points $v=0,-3x$. Every other point has a unique slope $t=v/u$.
+There is exactly one such point for each $t$ with
+$(1+t^2)(1+t^3)\ne0$, given by
+\[
+ u=-3x(1+t^2)/(1+t^3).
+\]
+The excluded sets are disjoint. They have sizes $1+\chi(-1)$
+and $2+\chi(-3)$ respectively, using
+$1+t^3=(1+t)(t^2-t+1)$. Hence the affine count is exactly
+$p-1-\chi(-1)-\chi(-3)$.
+
+\subsection{The Fourier bound with all constants}
+Let $C$ denote the chosen component and let $C(\F_p)$ in this subsection
+mean its affine points. Put
+\[
+ S(z)=\sum_{(x,y)\in C(\F_p)}
+   \exp\!\left(2\pi\mathrm i (z_1x+z_2y)/p\right),
+ \qquad z\in\F_p^2.
+\]
+In the smooth cubic case, apply Hasse--Weil \cite[\S I]{points} and delete at most
+three rational points at infinity. Together with the two exact counts
+above this yields
+\[
+ |S(0)-(p+1)|\le 2\sqrt p+4.
+\]
+For $z\ne0$ let $d$ be the degree of the chosen component. Use
+coordinates $T=Y/X$, $U=Z/X$ near infinity. Every point there has
+$X\ne0$. The equation is
+\[
+ 2f(T)+U^2R(T,U)=0,\qquad
+ (f,R)=\begin{cases}
+ (1-T+T^2,1)&\text{on the conic},\\
+ (1+T^3,1+T-3LU)&\text{on the cubic}.
+ \end{cases}
+\]
+For each of the $d$ distinct roots $s$ of $f$, the divided difference
+$(f(T)-f(s))/(T-s)$ is a unit at $s$. Consequently $U$ is a local
+parameter and $T-s$ is divisible by $U^2$. The function
+$(z_1+z_2T)/U$ has a simple pole there unless $z_1+z_2s=0$, in
+which case its regular value is zero. There are $r\le1$ such regular
+directions and each is rational, since necessarily $s=-z_1/z_2$.
+There is at least one simple pole. This excludes an Artin--Schreier
+difference plus a constant, whose poles would have orders divisible by $p$.
+
+Write $S^*$ for the sum on the smooth projective normalization with
+just the poles omitted. In the nodal case put
+$c=\chi(-1)\exp(2\pi\mathrm i (z_1+z_2)x/p)$, with $(x,x)$ the node,
+and put $c=0$ otherwise. The node has $1+\chi(-1)$ rational branches,
+so $S^*=S(z)+r+c$. By \cite[Theorem~5]{bombieri}, a phase with pole
+orders $m_P$ prime to $p$ has coefficient at most
+$2g_C-2+\sum_P(1+m_P)$ in the square-root bound. Thus
+\[
+ |S^*|\le 2(g_C+d-r-1)\sqrt p.
+\]
+The coefficient equals six only for a smooth cubic with $r=0$, when
+both corrections vanish. Otherwise it is at most four and
+$|r+c|\le2$. This proves the uniform estimate
+\begin{equation}\label{eq:exp}
+ |S(z)|\le 6\sqrt p\qquad (z\ne0,\ p\ge5).
+\end{equation}
+
+For the interval estimate assume $p\ge10^{10}$.
+For $b\in\Z/4\Z$ let $E_b$ contain the integers
+$0<j<17p/25$ congruent to $b$ modulo $4$, viewed in $\F_p$.
+This is the open interval with centre and half-width $0.34p$.
+Write $m_b=|E_b|$ and use the normalized Fourier coefficients
+\[
+ c_b(z)=p^{-1}\sum_{j\in E_b}\exp(-2\pi\mathrm i zj/p).
+\]
+We have $|m_b/p-0.17|\le1/p$, including both endpoint roundings.
+For $z\ne0$, let $u$ be the centred representative of $4z$.
+The geometric series and $|\sin(\pi u/p)|\ge 2|u|/p$ give
+\[
+ |c_b(z)|\le\min\{0.171,1/(2|u|)\}.
+\]
+Multiplication by $4$ permutes the residues. Taking the trivial bound for
+$u=0,\pm1$ and comparing the tail with an integral gives
+\[
+ \sum_z|c_b(z)|\le3\cdot0.171+
+ \sum_{j=2}^{(p-1)/2}\frac1j
+ \le0.513+\log(p/2)<\log p.
+\]
+For an integer $l$ put $L=l\bmod p$, $b=l\bmod4$. By Fourier inversion
+the number $F$ of points in $E_0\times E_b$ on the specified component
+is $\sum_z c_0(z_1)c_b(z_2)S(z)$. The zero-frequency error relative to
+$0.0289(p+1)$ is bounded by
+\[
+ 0.171^2(2\sqrt p+4)+0.341(p+1)/p\le0.060\sqrt p .
+\]
+Combining the other frequencies by \eqref{eq:exp}, using $\log p>23$,
+we obtain
+\begin{equation}\label{eq:count}
+ |F-0.0289(p+1)|\le6.0003\sqrt p\,\log^2 p
+ \qquad(p\ge10^{10}).
+\end{equation}
+This is the main coefficient $g^2/4$ with $g=0.34$.
+For $p\ge P_0=2\cdot10^{10}$ put $t=(p/P_0)^{1/4}\ge1$.
+Then $\log p\le24+4(t-1)\le24t$ and
+$\sqrt p\ge141421t^2$. Since $6.0003\cdot576<0.0289\cdot141421$,
+the lower bound is strictly positive.
+
+\subsection{The prime and the box}
+For $n\ge10^{31}$ put $x=n^{1/3}>2\cdot10^{10}$. Dusart
+\cite[Proposition~6.8]{dusart}, valid for $x>396738$, gives a prime
+\[
+ x<p\le x\left(1+\frac{1}{25\log^2 x}\right)\le1.01x .
+\]
+Thus $0.97p^3\le n\le p^3$. Set $l=n-D_p$. As $p^2\equiv1\pmod8$,
+$D_p\equiv3p\pmod4$. By \eqref{eq:count} there are $u,v$ in the two
+progressions with $P(u)+P(v)\equiv3l\pmod p$. Cancelling $3$ modulo $p$
+and using $O_j\equiv j\pmod4$ gives
+$O_u+O_v\equiv l\pmod{4p}$. Finally
+\[
+ D_p+O_u+O_v\le
+ \left(\tfrac12+\tfrac43(17/25)^3\right)p^3
+ +\left(\tfrac52+\tfrac{34}{75}\right)p <0.92p^3.
+\]
+Lemma~\ref{lem:pair} applies. The next section supplies the independent
+finite closure, with four interval extensions from $10^8$.
+
+\subsection{A weighted argument down to ten trillion}\label{sec:weighted}
+For existence one can remove both logarithms. We now impose the single
+condition $u+v\equiv l\pmod4$, allowing all four pairs of residues.
+
+\begin{proposition}\label{prop:weight}
+For every prime $p\ge21500$ and every $l\in\Z$ there are positive
+integers $u,v$ on the selected fibre modulo $p$ such that
+\[
+ u+v\equiv l\pmod4,\qquad 10(u^3+v^3)\le7p^3.
+\]
+\end{proposition}
+\begin{proof}
+Let $e_p(t)=\exp(2\pi\mathrm i t/p)$. For a set $A$ of integer pairs
+distinct modulo $p$ put
+$D(z)=\sum_{a\in A} e_p(z\cdot a)$. Fix an integer pair $v_0$.
+Orthogonality twice gives
+\begin{align*}
+ \sum_{z\in\F_p^2}|D(z)|^2&=p^2|A|,\\
+ \sum_{z\in\F_p^2} S(z)\overline{e_p(z\cdot v_0)D(z)^2}
+   &=p^2\#\{(a,b)\in A^2:v_0+a+b\in C(\F_p)\bmod p\}.
+\end{align*}
+The zero term in the second sum is $|C(\F_p)|\,|A|^2$. By
+\eqref{eq:exp} the sum of all remaining terms has modulus at most
+$6\sqrt p\,p^2|A|$. In particular it is enough that
+\begin{equation}\label{eq:massA}
+ |C(\F_p)|\,|A|>6\sqrt p\,p^2 .
+\end{equation}
+We have $|C(\F_p)|\ge p-2\sqrt p-3\ge0.986p$, since $\sqrt p\ge146$.
+It suffices to have $|A|\ge0.042p^2$, as
+$0.986\cdot0.042\cdot146>6$.
+
+Here is an explicit choice. Put $v_0=(1,1+(l\bmod4))$ using the least
+nonnegative residue. Let $h=\lfloor11p/2000\rfloor$, and for
+$0\le i<20$ set $k_i=\lfloor b_i p/8000\rfloor-1$, where
+\[
+\begin{array}{r|rrrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8&9\\ \hline
+ b_i&887&887&886&885&883&880&875&869&860&850\\
+ b_{i+10}&837&820&800&775&744&705&655&587&487&264
+\end{array}
+\]
+Take all pairs
+\[
+ a=(4x+j,4y+3-j),\qquad
+ ih\le x<(i+1)h,\quad 0\le y<k_i,\quad 0\le j<4.
+\]
+The column ranges are disjoint and the residue of the first coordinate
+recovers $j$. The entries sum to $15436$, so
+\[
+ h\ge0.00545p,\qquad
+ \sum_i k_i\ge15436p/8000-40\ge1.9275p,\qquad
+ |A|=4h\sum_i k_i\ge0.042p^2.
+\]
+The two coordinates of $v_0+2a$ are positive and bounded above by
+$44(i+1)p/1000$ and $b_ip/1000$ respectively. Each of the twenty
+integer tests $[44(i+1)]^3+b_i^3\le700000000$ holds. This proves
+the cubic budget on $v_0+2a$ and hence on every midpoint $v_0+a+b$
+by convexity of the cube on the positive half-line. In particular
+all coordinates of the support and all final coordinates are below
+$p$. No residue wraps around. The coordinates of each $a$ sum to
+$3$ modulo $4$, which gives the required congruence on $v_0+a+b$.
+Now apply \eqref{eq:massA}.
+\end{proof}
+
+For comparison, a square with $0\le x,y<\lfloor17p/200\rfloor-1$
+and the same four residues gives $0<u,v<17p/25$. Its cardinality
+is at least $0.02885p^2$ for $p\ge45000$, when
+$|C(\F_p)|\ge0.99p$ and $\sqrt p\ge212$. It also satisfies
+\eqref{eq:massA}. The twenty columns exploit the extra space near
+the axes.
+
+\paragraph{The shorter prime range.}
+For $X=n^{1/3}\ge(10^{13})^{1/3}>21500$ we again need
+$X<p\le1.01X$. For $X>396738$ use Dusart as above.
+Otherwise, starting at $a=21500$, replace $a$ by the largest prime
+at most $101a/100$ until it exceeds $396738$. The 297 entries used
+here start with $21713,21929,22147$ and end at $398509$.
+The finite certificate in \lean{Projective.Bridge} checks the gap at
+each link and verifies $2\le p\le400000$ and $(p,640!)=1$.
+These tests imply primality, since every composite in the range has
+a divisor between $2$ and $640$. The first entry exceeding $X$ works.
+Maximality at individual steps is unnecessary.
+
+With $l=n-D_p$, the proposition gives $u,v$ satisfying the congruence
+in Lemma~\ref{lem:pair} by the same cancellation and CRT. Indeed,
+$p^3\ge n$ and
+\[
+ D_p+O_u+O_v
+ \le \frac{29}{30}p^3+\frac{19}{6}p
+ <(100/101)^3p^3\le n.
+\]
+All eight indices are positive. Thus the weighted proof meets the
+small positive calculation in Section~\ref{sec:small} without using
+the large sieve table of the next section.

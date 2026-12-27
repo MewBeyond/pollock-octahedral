@@ -1,0 +1,85 @@
+\section{A prime scale for seven positive summands}\label{sec:prime-scale}
+Here we use only the Dirichlet part of G in addition to
+Proposition~\ref{prop:sharp}. A prime scale lets us invert $3$
+in the congruence for the seventh index. Its required interval is
+three times shorter than in the smooth construction.
+
+\begin{lemma}\label{lem:inert}
+Assume GRH for Dirichlet $L$-functions. Let $d$ be a positive integer,
+$x\ge10^{13}$, $y=51x/50$ and $4d\le x^7$. There is a prime
+$x<p\le y$ for which $-d$ is a nonsquare modulo $p$.
+\end{lemma}
+\begin{proof}
+Use the prime ideal theorem of Grenié and Molteni
+\cite[Corollary~1.4]{gm} for $\Q$ and for $\Q(\sqrt{-d})$.
+The latter Dedekind zeta function factors into $\zeta$ and a
+quadratic Dirichlet $L$-function. Its absolute field discriminant
+is at most $4d$. Write $L=\log y$ and $M=\int_x^y du/\log u$.
+For a field of degree $h$ and absolute discriminant at most $D$,
+the deviation of its prime ideal count on $(x,y]$ from $M$ is at most
+\[
+ E(D,h)=\sqrt y\left\{\left(\frac1{2\pi}+\frac{5.8}L\right)\log D+
+   \left(\frac1{8\pi}+\frac3L\right)hL+0.3+\frac{13.3}L\right\}.
+\]
+We have dropped the terms with negative coefficient times $\log L$.
+Both $E(1,1)$ and $E(4d,2)$ are at most $4\sqrt y L$, using
+$L\ge20$, $\log(4d)\le7L$ and $\pi>3$.
+
+There are at most seven primes in the interval dividing $d$, by their
+product. If every other prime split, their two distinct degree-one
+ideals would give
+\[
+ 2(M-E(1,1)-7)\le M+E(4d,2),\qquad M\le12\sqrt y L+14 .
+\]
+But $\sqrt y\ge1000L^2$ throughout this range. Indeed for
+$v=(y/10^{13})^{1/4}\ge1$, we have
+$L\le30+4(v-1)\le30v$, whereas
+$\sqrt y=\sqrt{10^{13}}\,v^2$. Thus $M\ge y/(51L)>12\sqrt y L+14$,
+a contradiction. This argument discards all primes dividing $d$,
+including primes that disappear upon taking the fundamental
+discriminant.
+\end{proof}
+
+\begin{lemma}\label{lem:cubicroot}
+Let $p\ge5$ be prime. If $-(2+243n^2)$ is a nonsquare in $\F_p$,
+the equation $2u^3+u=3n$ has a solution in $\F_p$.
+\end{lemma}
+\begin{proof}
+The discriminant of $2X^3+X-3n$ is $-4(2+243n^2)$, nonzero by
+hypothesis. If there were no root, Frobenius would act without
+fixed points on the three distinct roots, hence by a three-cycle.
+Writing the roots as $a,b,c$, the element $2(a-b)(b-c)(c-a)$
+would be fixed by Frobenius. Its square is $-(2+243n^2)$, a
+contradiction. This also shows there is exactly one rational root,
+since three rational roots would likewise fix the alternant.
+\end{proof}
+
+\begin{theorem}[Improved conditional threshold]\label{th:sharp}
+Under G every integer $n\ge10^{44}$ is the sum of seven positive
+octahedral numbers.
+\end{theorem}
+\begin{proof}
+Let $x=(n/50580)^{1/3}$, $y=51x/50$ and $d=2+243n^2$.
+Then $x\ge1.25\cdot10^{13}$ and
+$4d=8+972\cdot50580^2 x^6\le x^7$.
+By Lemmas~\ref{lem:inert} and~\ref{lem:cubicroot}, we may take
+a prime $p$ in $(x,y]$ admitting a solution of $P(u)\equiv3n\pmod p$.
+As $47500(51/50)^3<50580$,
+\[
+ 47500p^3\le n\le50580p^3 .
+\]
+Set $w=n-C(p)-4p$, which is congruent to $n$ modulo $p$.
+Solve $P(u)\equiv3w\pmod8$ by the dyadic lifting already proved.
+Combine these two solutions by CRT and take $1\le u\le8p$.
+Now $3$ is a unit modulo $8p$, so $O_u\equiv w\pmod{8p}$.
+Consequently
+\[
+ m=\frac{n-C(p)-O_u}{4p}
+\]
+is odd. Using $O_{8p}=(1024p^3+8p)/3$ we get
+\[
+ 3\cdot10^{29}\le2500p^2\le m<3375p^2.
+\]
+Proposition~\ref{prop:sharp} and the same three symmetric pairs as
+in Section~\ref{sec:reduction} give the seven positive indices.
+\end{proof}

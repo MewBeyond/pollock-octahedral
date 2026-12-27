@@ -1,0 +1,222 @@
+\section{Joint estimates by the explicit formula}\label{sec:poisson}
+We now improve the range of Proposition~\ref{prop:ternary}. This
+section uses the same Hypothesis G and the same torus, class set and
+local factors. Its estimates replace the estimates in
+Section~\ref{sec:boundsL}. In particular, the character and adjoint
+reciprocals will have identical prime weights. This makes it possible
+to optimize the four local contributions \emph{together}.
+
+\begin{proposition}\label{prop:sharp}
+Under G the form $\QQ$ represents every odd integer
+$m\ge3\cdot10^{29}$.
+\end{proposition}
+
+\subsection{Minorants and majorants}
+For any one of $L(f,s),L(f\otimes\eta,s),L(\Ad f,s),L(\eta,s)$ write
+the completion as $q^{s/2}\gamma_L(s)L(s)$ and put
+\[
+ C=\tfrac12\log q,\quad G_L=\gamma_L'/\gamma_L,\quad
+ -L'/L(s)=\sum_{n=p^k}(\log p)c_L(n)n^{-s}\quad(\Re s>1).
+\]
+The local power sums $c_L(n)$ are real. All four functions are
+self-dual. For a central value we assume it is nonzero, as we may for
+the periods being bounded. The Hadamard identity from
+Section~\ref{sec:boundsL} gives, for $a>0$,
+\begin{equation}\label{eq:poss}
+ \sum_{\gamma}h_a(\gamma)
+ =C+G_L(1/2+a)+\frac{L'}{L}(1/2+a),\qquad
+ h_a(v)=\frac{a}{a^2+v^2}.
+\end{equation}
+The ordinates $\gamma$ are real under G.
+
+Take $l=\log X$, $r=e^{-al}$ and define
+\[
+ h_{\rm lo}(v)=\frac{1+r^2-2r\cos(lv)}{(1+r)^2}h_a(v),\qquad
+ h_{\rm hi}(v)=\frac{1+r^2-2r\cos(lv)}{(1-r)^2}h_a(v).
+\]
+These are the Poisson kernel extremal functions in
+\cite[Lemma~9]{ccm}, with bandwidth $l/(2\pi)$. The poles cancel,
+and $0\le h_{\rm lo}\le h_a\le h_{\rm hi}$ on the real line.
+Use the transform $F_h(u)=\pi^{-1}\int_{\R} h(v)e^{-\mathrm iuv}\,dv$.
+Thus $F_{h_a}(u)=e^{-a|u|}$. Translating this transform by $\pm l$
+gives, for $0\le u\le l$,
+\begin{equation}\label{eq:ptransform}
+ F_{\rm lo}(u)=\frac{e^{-au}-r^2e^{au}}{(1+r)^2},\qquad
+ F_{\rm hi}(u)=\frac{e^{-au}-r^2e^{au}}{(1-r)^2}.
+\end{equation}
+Both transforms are even and vanish for $|u|\ge l$. Equivalently,
+for a complex argument $v$ one may define the comparator by
+$\int_0^l F_h(u)\cos(uv)\,du$. This convention includes the removable
+singularities. For real $v$, apply the antiderivative
+\[
+ \int e^{bu}\cos(uv)\,du =
+ \frac{e^{bu}}{b^2+v^2}\bigl(b\cos(uv)+v\sin(uv)\bigr)
+\]
+with $b=\pm a$. Since $r^2e^{al}=r$, the two terms involving
+$\sin(lv)$ cancel and the stated comparator results.
+
+Apply the Guinand--Weil formula \cite[Lemma~5]{cf} to either of
+the entire comparators. With our choice of Fourier transform it gives
+\begin{equation}\label{eq:weil}
+ \begin{aligned}
+ \sum_\gamma h(\gamma)&=C F_h(0)+\G(h)
+ -\sum_{n=p^k<X}\frac{(\log p)c_L(n)}{\sqrt n}\,F_h(\log n),\\
+ \G(h)&=\frac1\pi\int_{\R} h(v)\Re G_L(1/2+\mathrm iv)\,dv .
+ \end{aligned}
+\end{equation}
+Indeed the comparators are $O((1+|v|)^{-2})$ in every fixed
+horizontal strip and the two prime sums in the general formula agree.
+There are no polar terms. Alternatively, the form used below follows
+directly from Lemma~\ref{lem:profile} and \eqref{eq:gammaidentity}.
+
+\subsection{The gamma terms with explicit constants}
+Write $\mu$ for the real gamma shifts with multiplicity, and set
+$b_{\mu,j}=1/2+\mu+2j$ for $j\ge0$. For $h_a$ and the two comparators,
+the digamma expansion gives
+\begin{equation}\label{eq:gammaidentity}
+ \G(h)=G_L(1/2) F_h(0)
+ +\sum_{\mu,j}\int_0^\infty e^{-b_{\mu,j}u}
+             \big(F_h(0)-F_h(u)\big)\,du.
+\end{equation}
+In fact each digamma difference contributes
+$1/b_{\mu,j}-\Re(1/(b_{\mu,j}+\mathrm iv))$, the Laplace integral
+with integrand $1-\cos(uv)$ times the exponential. Nonnegativity
+justifies the interchange. In particular $\G(h_a)=G_L(1/2+a)$.
+The identity extends by subtraction to differences of these functions.
+To make the sign conventions explicit, set $\epsilon=1$ for the
+minorant and $\epsilon=-1$ for the majorant. For $u\ge0$ put
+\[
+ D(u)=\epsilon(e^{-au}-F_h(u)),\qquad
+ d\nu(u)=\sum_{\mu,j} e^{-b_{\mu,j}u}\,du.
+\]
+The measure has first moment $G_L'(1/2)$ by monotone convergence.
+Combining \eqref{eq:poss}, \eqref{eq:weil} and \eqref{eq:gammaidentity}
+gives the identity proved in \lean{Poisson.Trace.difference}.
+\begin{align}
+ \sum_\gamma\epsilon\big(h_a(\gamma)-h(\gamma)\big)
+   &=D(0)(C+G_L(1/2))+\int_0^\infty (D(0)-D(u))\,d\nu(u)\notag\\
+   &\quad+\epsilon\frac{d}{da}\log|L(1/2+a)|\label{eq:trace-poisson}\\
+   &\quad+\epsilon\sum_{n=p^k<X}\frac{(\log p)c_L(n)}{\sqrt n}
+                      F_h(\log n).\notag
+\end{align}
+To separate the use of G from the two identities, the formal inputs
+give the sums over complex zeros $\rho$ in the strip. The first uses
+$\Re (1/2+a-\rho)^{-1}$ and the second uses
+$\Re h((\rho-1/2)/\mathrm i)$. Hypothesis G changes these to
+$h_a(\Im\rho)$ and $h(\Im\rho)$, respectively.
+Both sums converge absolutely by the zero counting estimate.
+At zero the integrand is $O(u)$ and the measure has density $O(1/u)$.
+At infinity the density decays exponentially. The log derivative
+is continuous on the relevant closed ray. One may integrate the
+inequality on a finite segment and then use $L(1/2+a)\to1$ as
+$a\to\infty$. This only requires integrability of the majorant.
+
+For the central upper bound $D(0)=2r/(1+r)$ and $D(u)\ge D(0)e^{-au}$ for $u\ge0$,
+by \eqref{eq:ptransform}. Thus $D(0)-D(u)\le aD(0)u$. The stronger
+comparison with the exponential gives
+\[
+ \G(h_a-h_{\rm lo})\le D(0)G_L(1/2+a)
+ \le D(0)\big(-2.41+1.65a\big).
+\]
+For the last step the gamma shifts are $1/2,3/2$.
+Thus $G_L(1/2)=-\gamma_{\rm E}-\log(2\pi)<-2.41$ and
+$G_L'(1/2)=\pi^2/6<1.65$, with $G_L'$ decreasing.
+Here $\gamma_{\rm E}>\sum_{j=1}^{1000}1/j-\log1001>0.576$.
+Integrating $D(0)$ and $aD(0)$ for $0<a<\infty$ gives
+$2\log 2/l$ and $\pi^2/(6l^2)$, respectively. For the second
+integral write
+\[
+ \frac{2a}{e^{al}+1}=\frac{2a}{e^{al}-1}-\frac{4a}{e^{2al}-1}
+\]
+and expand the two terms separately. For $b>0$ the integral of
+$a/(e^{ab}-1)$ is $\sum_{k\ge1}1/(kb)^2=\pi^2/(6b^2)$.
+
+For the reciprocal at one take $X=1600$, $a\ge1/2$ and
+$D(u)=F_{\rm hi}(u)-e^{-au}$. Now $D(0)=2r/(1-r)$. We have
+\begin{equation}\label{eq:lipschitz}
+ D(0)-D(u)\le \frac{2ar}{(1-r)^2}u\qquad(u\ge0).
+\end{equation}
+On $[0,l]$ the negative derivative is
+$a((2r-r^2)e^{-au}+r^2e^{au})/(1-r)^2$, a convex function
+with the stated bound at both ends. On $[l,\infty)$ the function
+$D$ is increasing. For the alternative algebraic verification in
+Lean put $t=e^{-au}\in[r,1]$ for $0\le u\le l$. After multiplying
+the difference in \eqref{eq:lipschitz} by $(1-r)^2t(1+t)$ one obtains
+\[
+ 2rt\big(au(1+t)-2(1-t)\big)+r(1-t)^2(2t-rt-r).
+\]
+Both terms are nonnegative by $-\log t\ge2(1-t)/(1+t)$ and $t\ge r$.
+By \eqref{eq:gammaidentity},
+\[
+ \G(h_{\rm hi}-h_a)\le
+ D(0)G_L(1/2)+\frac{2ar}{(1-r)^2}G_L'(1/2).
+\]
+If the degree is $d_L$, then $G_L(1/2)\le-d_L/2$ and
+$G_L'(1/2)\le0.7d_L$. Indeed the digamma arguments are $3/4$
+or $5/4$. Concavity gives $\psi(5/4)\le-\gamma_{\rm E}+\zeta(2)/4<0$.
+Also $\psi'(3/4)\le(4/3)^2+(4/7)^2+4/7<2.8$.
+For $R=X^{-1/2}=1/40$,
+\[
+ \int_{1/2}^{\infty}D(0)\,da=\frac{-2\log(1-R)}l,\qquad
+ \int_{1/2}^{\infty}\frac{2ar}{(1-r)^2}\,da
+ =\frac2l\left(\frac{R}{2(1-R)}-\frac{\log(1-R)}l\right).
+\]
+Their ratio, second to first, is at most
+$1/(2(1-R))+1/l<2/3$. The integrated gamma contribution to the
+reciprocal bound is therefore nonpositive.
+
+\subsection{The two prime weights}
+For $n=p^k<X$ put $z=\log n/\log X$. Use the normalized integrals
+\[
+ B_j(z)=
+ \frac{\int_0^1 t^{z-1}(1-t)^j/(1+t)\,dt}
+      {\int_0^1 t^{z-1}(1-t)^j\,dt},\qquad z>0 .
+\]
+They are between zero and one, and the beta integral gives
+\[
+ B_j(z)=\tfrac12\left(1+\frac{j+1}{z+j+1}B_{j+1}(z)\right).
+\]
+This follows by writing $2/(1+t)=1+(1-t)/(1+t)$. Iteration gives
+\[
+ B_j(z)=\sum_{k\ge0}2^{-k-1}
+   \prod_{i=0}^{k-1}\frac{j+i+1}{z+j+i+1}.
+\]
+The remainder after $k$ substitutions is at most $2^{-k}$.
+This identifies the bounded solution uniquely and gives the series
+used in \lean{Sharp.Series.concrete}.
+Define
+\begin{align*}
+ A_X(n,k)&=\frac{1-z}{k\sqrt n}
+     \left(B_0(z)+\frac{z}{2-z}B_0(2-z)\right),\\
+ D_X(n,k)&=\frac{1}{kn}\sum_{j\ge0}(j+1)X^{-j/2}
+      \left(\frac{z}{j+z}-\frac nX\frac{z}{j+2-z}\right).
+\end{align*}
+Set both equal to zero for $n\ge X$.
+
+Using the minorant in \eqref{eq:poss} and \eqref{eq:weil} and
+integrating $-L'/L(1/2+a)$ from $0$ to infinity gives
+\begin{equation}\label{eq:centralsharp}
+ \log|L(1/2)|\le
+ \frac{2\log2}{l}(C-2.41)+\frac{1.65^2}{l^2}
+ +\sum_{n=p^k<X} A_X(n,k)c_L(n).
+\end{equation}
+The sharper expression before rounding uses
+$\gamma_{\rm E}+\log(2\pi)$ in place of $2.41$ and $\pi^2/6$
+in place of $1.65$. After the substitution $t=e^{-al}$, the integral of
+$F_{\rm lo}(\log n)$ is
+$l^{-1}\int_0^1(t^{z-1}-t^{1-z})/(1+t)^2\,dt$.
+For $w>0$, integrating the derivative of $t^w/(1+t)$ gives
+$\int_0^1 t^{w-1}/(1+t)^2\,dt=1/2+(1-w)B_0(w)/w$.
+This yields the stated coefficient including $(\log p)/\sqrt n$.
+
+For $X=1600$, use the majorant instead and integrate
+$L'/L(1/2+a)$ from $1/2$ to infinity. This gives
+\begin{equation}\label{eq:edgesharp}
+ -\log|L(1)|\le\frac{2\log(40/39)}l C
+ -\sum_{n=p^k<X}D_X(n,k)c_L(n).
+\end{equation}
+Expand $(1-r)^{-2}$ in \eqref{eq:ptransform} to obtain $D_X$.
+The brackets in its series are in $[0,1]$. The power series converges
+absolutely and the prime sums are finite. In both integrations one can
+first integrate on compact subintervals and pass to the endpoints,
+using the nonvanishing already noted and $L(\sigma)\to1$.

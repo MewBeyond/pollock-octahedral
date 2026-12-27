@@ -1,0 +1,547 @@
+\section{The lattice, a torus and its Hecke translates}\label{sec:lattice}
+We give the construction underlying Proposition~\ref{prop:ternary}.
+For every odd $m>0$ define
+\begin{equation}\label{eq:shape}
+ g=(m,3705),\qquad A=3705/g,\qquad m=gts^2,\qquad
+ \Delta=8At,
+\end{equation}
+where $t$ is squarefree and $s\ge1$. Then $(ts,2A)=1$ and
+$\Delta$ is the absolute discriminant of $K=\Q(\sqrt{-2At})$.
+Let $\eta=\chi_{-\Delta}$ be the associated primitive odd quadratic
+character. We do not require $(t,s)=1$ or $(s,g)=1$.
+
+Here and in Section~\ref{sec:even} we use $\Delta=4w$ with $w$
+positive, squarefree and congruent to $1$ or $2$ modulo $4$. One
+can check the conductor directly. On positive odd units $u$ the
+character is the Jacobi symbol $\bigl(\frac{-w}{u}\bigr)$.
+Quadratic reciprocity shows periodicity modulo $4w$ and oddness.
+For each prime $p\mid4w$ we produce a unit congruent to $1$ modulo
+$4w/p$ on which the value is $-1$. For odd $p$, take a quadratic
+nonresidue modulo $p$ and impose the other congruence by the Chinese
+remainder theorem. The factor from $-w/p$ is $1$, and reciprocity
+gives $-1$ from $p$. For $p=2$ take $u=1+2w$. If $w\equiv1\bmod4$,
+the negative sign comes from $-1$. If $w\equiv2\bmod4$, then
+$u\equiv5\bmod8$ and the sign comes from $2$. The odd part of $w$
+contributes $1$ in both cases. This excludes every proper conductor.
+
+\subsection{An explicit integral embedding}
+Let $B$ be the rational Hamilton quaternion algebra, ramified just at $2$
+and $\infty$. Identify trace-zero quaternions with triples. For pure
+vectors $V,W$ their product is $-V\cdot W+V\times W$ and the reduced
+norm of $V$ is $|V|^2$. Take
+\[
+ I=(17,13,6),\qquad J=(-5,13,-14),\qquad K_0=(-10,8,11).
+\]
+These vectors are orthogonal with squared lengths $494,390,285$,
+respectively. Their cyclic products are $26K_0,15I,19J$. In particular
+the determinant of the three columns is $7410=d$.
+Define $\Lat=\Z aI+\Z bJ+\Z cK_0$. Directly,
+\begin{align}
+ |axI+byJ+czK_0|^2&=d\,\QQ(x,y,z),\label{eq:embed}\\
+ V\in\Lat&\ \Longleftrightarrow\
+ V\in\Z^3,\quad d\mid V\cdot I,\ V\cdot J,\ V\cdot K_0 .
+ \label{eq:lattice}
+\end{align}
+The inverse coordinates are the three dot products divided by $d$.
+In particular, to represent $m$ it suffices to produce
+\begin{equation}\label{eq:goal}
+ V\in\Z^3,\quad |V|^2=2At s^2,\qquad
+ 2A\mid V\cdot I,\ V\cdot J,\ V\cdot K_0.
+\end{equation}
+Indeed $gV\in\Lat$ and $|gV|^2=dm$.
+
+Let $\Ord$ be the Hurwitz maximal order. Its pure lattice is $\Z^3$.
+For each $p\mid d$ the unscaled columns $I,J,K_0$ have rank two modulo $p$, by
+squarefreeness of the determinant. The local lattice $\Lat_p$ is the
+preimage of their perpendicular line $\ell_p$ modulo $p$.
+At $2$ this line is spanned by $(1,1,0)$. For odd $p\mid d$ it is
+isotropic. Exactly one of the three squared lengths is a unit, and a
+nonzero reduction of an axis of norm divisible by $p$ lies on the
+perpendicular line. In coordinates the five lines are spanned by
+\[
+\begin{array}{c|ccccc}
+ p&2&3&5&13&19\\ \hline
+ \ell_p&(1,1,0)&(1,1,1)&(0,1,2)&(1,0,8)&(1,3,16).
+\end{array}
+\]
+Indeed the three dot products vanish on each displayed vector
+modulo its prime. Outside $d$ there are no restrictions.
+
+\subsection{Spinor norms}
+We verify the spinor norm and the equality of genera directly.
+Write $G=B^\times/\Q^\times$ and let $R_q$ be conjugation on the
+pure space, over $\Q$ or any of its completions \cite{voight}.
+For $q=r+W$ the numerator of $qVq^{-1}$ is
+\begin{equation}\label{eq:rotation}
+ (r^2-|W|^2)V+2(W\cdot V)W+2r(W\times V),
+\end{equation}
+with denominator $r^2+|W|^2$. The numerator matrix has determinant
+$(r^2+|W|^2)^3$. Thus $R_q$ is proper, and the kernel consists of
+scalars since a quaternion commuting with the three pure axes is
+central. Reflection in the hyperplane normal to a nonisotropic
+vector $W$ is $-R_W$. A pair of reflections therefore lifts to the
+product of the two normals, of reduced norm the product of their
+squared lengths.
+
+Here is an explicit decomposition, valid also in the split case.
+To send the first column $x$ of a proper isometry to $y=e_1$, reflect
+first in $x-y$ and then in $e_2$ if $|x-y|^2\ne0$. Otherwise
+$|x+y|^2=4$, and reflections in $x+y$ and then $y$ work. Repeat for
+the new second column with $y=e_2$ and auxiliary vector $e_3$.
+This fixes the first column, and the determinant now forces the third.
+Reversing these steps gives a lift of every proper isometry. Two lifts
+differ by a scalar, so the product defining the spinor norm is
+independent of the decomposition modulo squares. The similarity
+\eqref{eq:embed} carries reflections to reflections and multiplies
+this product by $d^2$ per pair. The spinor norm for $\QQ$ is therefore
+exactly reduced norm modulo squares.
+
+If $r\in\Z_p$ and $W$ is in the $\Z_p$-span of the three
+axes, this numerator preserves $\Lat_p$. Indeed $W\cdot V$ is divisible
+by $d$ there, and the span of the axes is closed under cross products.
+The inverse is obtained by replacing $r$ with $-r$. Thus a unit norm
+gives equality of the lattices.
+
+For odd $p$ choose an axis with unit norm $h$, possible since
+$11(4\cdot494-5\cdot390)-285=1$. Every unit $u$ can be written as
+$r^2+h z^2$ over $\Z_p$. Modulo $p$ the two sets of possible values
+$r^2$ and $u-hz^2$ each have size $(p+1)/2$. At least one coordinate
+of a solution is nonzero, so lift that coordinate by Hensel's lemma.
+Use $z$ times the chosen axis for $W$.
+At $2$ take $q=1+x+x(\mathrm i+\mathrm j+\mathrm k)$, with
+$\mathrm i,\mathrm j,\mathrm k$ the standard Hamilton units. Then
+\[
+ \nrd q=1+2x+4x^2.
+\]
+For odd $u$ solve $x+2x^2=(u-1)/2$ by Hensel's lemma. Formula
+\eqref{eq:rotation} reduces to $V$ modulo $2$ for a unit norm, so both
+directions preserve the required line.
+
+These rotations realize every local unit. Consider a lattice in
+the genus, in the same rational space, with completions
+$\Lat'_p=M_p\Lat_p$. Replace an improper $M_p$ by $-M_p$ and
+take $M_p=1$ wherever $\Lat'_p=\Lat_p$, in particular almost
+everywhere. Choose spinor norm representatives $v_p$ equal to $1$
+there. The positive rational
+$a=\prod_p p^{\operatorname{ord}_p v_p}$ removes all valuations.
+It is a reduced norm over $\Q$ by four squares applied to the
+product of its numerator and denominator. Let $R$ be the rational
+rotation so obtained. Choose a stabilizer $Y_p$ of $\Lat_p$
+of spinor norm $v_p/a$. Then
+\[
+ T_p=R^{-1}M_pY_p^{-1},\qquad
+ \operatorname{spin}(T_p)=1,\qquad \Lat'_p=RT_p\Lat_p.
+\]
+Outside the primes dividing $d$ or a denominator of $R$,
+$R$ and its transpose preserve $\Lat_p=\Z_p^3$. Hence $T_p$
+stabilizes $\Lat_p$ almost everywhere. This is the defining
+factorization for the proper spinor genus \cite{omeara}, and
+conversely such a factorization gives a family in the genus.
+The real space is fixed throughout. Thus there is a single proper
+spinor genus. Representation in the specified class will follow
+separately from a positive mass.
+
+\subsection{The compact subgroups}
+At an odd place identify $\Ord_p$ with $M_2(\Z_p)$. More explicitly,
+take $a_0^2+b_0^2=-1$ in $\Z_p$ by the binary argument above.
+The matrix of $r+(x,y,z)$ can be taken to be
+\[
+ \begin{pmatrix}
+ r+a_0 y+b_0 z & x+b_0 y-a_0 z\\
+ -x+b_0 y-a_0 z & r-a_0 y-b_0 z
+ \end{pmatrix}.
+\]
+It has determinant $\nrd(r+(x,y,z))$ and the images of the three
+pure basis elements satisfy the Hamilton relations. Halving the
+trace and the difference of the off-diagonal entries recovers $r,x$.
+The remaining two half-sums or differences are
+$a_0y+b_0z,b_0y-a_0z$, and the matrix of this last transformation
+squares to $-1$. This proves the integral isomorphism.
+The base vertex
+of the tree of $\PGL_2(\Q_p)$ is the homothety class of $\Z_p^2$.
+An isotropic line in traceless matrices modulo $p$ is a nilpotent line.
+Its common kernel and image specify one neighbor. In a basis with this
+line spanned by the elementary matrix $E_{12}$, the inverse image in the
+pure lattice consists of
+\[
+ \begin{pmatrix}p\alpha&\beta\\p\gamma&-p\alpha\end{pmatrix},
+ \qquad \alpha,\beta,\gamma\in\Z_p .
+\]
+Equivalently these matrices send $\Lambda_0=\Z_p^2$ into
+$\Lambda_1=\Z_p e_1+p\Z_p e_2$ and $\Lambda_1$ into $p\Lambda_0$.
+This description is invariant under the full setwise stabilizer of the
+edge, including interchange of its endpoints. For $p\mid A$ use that
+stabilizer as $U_p$. At all other odd places, including $p\mid g$,
+use the base vertex stabilizer.
+
+For clarity, here is the integral calculation even for an element
+which reverses the edge. A vertex fixer has a matrix of unit
+determinant. It preserves the neighbor exactly when its reduction
+preserves the nilpotent line under conjugation. An edge reversal
+can be scaled to send $\Lambda_0$ onto $\Lambda_1$. It then sends
+$\Lambda_1$ onto $p\Lambda_0$ and has determinant valuation one.
+Modulo $p$ its image and kernel are both the specified line in
+$\F_p^2$. Thus in quaternion coordinates $r+W$ its scalar part is
+$r=pa'$ and $W\bmod p$ belongs to $\ell_p$. Conversely these
+conditions and norm $pe'$ for a unit $e'$ give this reversal.
+Indeed reduction has rank one and square zero. The two lattice
+inclusions are equalities by their indices.
+
+If $V\bmod p$ also belongs to $\ell_p$, write $W\cdot V=pt'$.
+Divide \eqref{eq:rotation} by $p$ to obtain the integral vector
+\[
+ (2p(a')^2-e')V + 2t'W + 2a'(W\times V).
+\]
+The cross product vanishes modulo $p$. The remaining division by
+$e'$ preserves the line. For the torus aligned with a pure vector
+$y$ of norm of valuation one, clear the scalar denominator of its
+elements to write $r+zy$ with $r,z$ integral and at least one a unit.
+If $r$ is a unit the rotation preserves the nilpotent line. Otherwise
+$z$ is a unit and the norm has valuation one, giving the reversal
+just described.
+
+Here is a direct description of the action at two. Write a
+projective quaternion with coefficients in $\Z_2$ by clearing
+a common denominator, and let $D$ be its nonzero norm.
+If the rotation numerator in \eqref{eq:rotation} is $Y$ for
+$V\in\Z_2^3$, then $|Y|^2=D^2|V|^2$. A sum of three squares is
+zero modulo four exactly when all three entries are even.
+Removing these factors of two successively shows that $D$ divides
+every entry of $Y$. Applying this also to the inverse gives
+a permutation of the pure lattice. The same test on squared
+distances shows that congruence modulo two is preserved in both
+directions. Thus the three nonzero isotropic vectors modulo two
+are permuted. For the two quaternions $1+\mathrm i+\mathrm j+\mathrm k$
+and $\mathrm i+\mathrm j$ the rotations are
+$(x,y,z)\mapsto(z,x,y)$ and $(x,y,z)\mapsto(y,x,-z)$.
+They induce a three-cycle and a transposition, giving the full
+symmetric group. For integral coefficients and odd norm,
+\eqref{eq:rotation} gives the identity modulo two.
+
+Let $\mathfrak P$ be the radical of $\Ord_2$. Then
+$\Ord_2/\mathfrak P=\F_4$, $\mathfrak P^2=2\Ord_2$, and $G(\Q_2)$
+acts by conjugation on the three parity vectors of weight two.
+A pure integral element reduces modulo $\mathfrak P$ to an element of
+$\F_2$ because its trace is zero. Consequently its commutator with
+$\mathfrak P$ lies in $2\Ord_2$, and $1+\mathfrak P$ acts trivially on
+the parity vectors. The projective quotient by the image of
+$1+\mathfrak P$ has order $2\cdot3$, by the valuation modulo two and
+the residue units. By the computation above this quotient is $S_3$. Let $U_2$ be the inverse image of the
+order-two stabilizer of $\ell_2$. This is a pro-$2$ group because the
+principal unit filtration has $2$-group quotients.
+
+\subsection{Mass and the class set}
+Write $U=\prod_p U_p$ and
+\[
+ X_A=G(\Q)\backslash G(\A_f)/U,\qquad
+ H_0=\prod_{p\mid A}\frac{p+1}{2},\qquad x_*=[1].
+\]
+The empty product is one. Put $\Gamma_x=G(\Q)\cap xUx^{-1}$ for a representative
+of $x$. For the vertex subgroups everywhere odd and full $G(\Q_2)$
+the class set has one element. Here are details of the integral argument,
+including the count of its stabilizer. Write $\mathcal H$ for the Hurwitz
+order with basis $1,i,j,(1+i+j+k)/2$ and $\nu$ for reduced norm
+\cite{voight}. Rounding four rational coordinates to integers gives
+squared distance at most one. Equality puts the original quaternion
+in the other grid, with all four coordinates half-integral. Thus a
+nonzero right ideal has a generator $g$ of least positive norm.
+Indeed for $x$ in the ideal, rounding $g^{-1}x$ in the indicated way
+gives $y$ with $\nu(x-gy)<\nu(g)$, forcing $x=gy$.
+
+\paragraph{Moving the first vertices.}
+At each odd prime choose a basis matrix $A_p$ for the prescribed
+vertex viewed as a homothety class of column lattices. Scale to make
+the matrix integral with at least one unit entry. The determinants
+have valuations $e_p\ge0$, almost all zero. With
+$K=\prod_{p>2}p^{e_p}$ we can arrange $\det A_p=K$ everywhere odd by
+multiplying a column by a unit. Use the integral splittings above
+and the Chinese remainder theorem modulo $K^2$ to obtain a map
+$\rho:\mathcal H\to M_2(\Z/K^2\Z)$ and a single target $A$ of
+determinant $K$. The map is onto since $2$ is invertible and the
+four matrix coordinates have an inverse linear transformation.
+For $K=1$ there is no congruence condition.
+
+The right ideal $\{x:\rho(x)\in A M_2(\Z/K^2\Z)\}$ contains the
+scalar $K$ by the adjugate identity, and a lift $w$ of $A$.
+Its generator $g$ satisfies
+\[
+ K\mid\nu(g),\qquad \nu(g)\mid K^2,\qquad
+ \nu(g)\mid\nu(w),\qquad \nu(w)\equiv K\pmod{K^2}.
+\]
+Consequently $\nu(g)=K$. At $p\mid K$ an error in $K M_2(\Z_p)$
+can be absorbed on the right since $K I=A_p\operatorname{adj}(A_p)$.
+At $p\nmid K$, $p>2$, $A_p$ is invertible over $\Z_p$.
+Hence $g_p=A_p B_p$ at every odd prime with $B_p$ integral of
+determinant one. This proves transitivity, including higher powers
+of primes, without an approximation hypothesis.
+
+\paragraph{Base rotations.}
+Choose an integral representative of least norm for a rational
+projective stabilizer of the base. An odd prime dividing its norm
+would divide every matrix entry locally, since its matrix is a scalar
+times a unit. Inverting the splitting then gives divisibility of all
+four integral basis coefficients, contradicting minimality. The norm
+in those coefficients is
+\[
+ a^2+ad+b^2+bd+c^2+cd+d^2 .
+\]
+Divisibility by four forces $a,b,c,d$ even, as is checked modulo four.
+The norm is therefore one or two. Conversely both shells fix every
+odd base vertex. Norm one gives eight signed coordinate vectors and
+sixteen half-integral units. Norm two gives the twenty-four integral
+vectors with two nonzero entries $\pm1$. The two shells cannot be
+rational multiples of one another, and within each shell only
+simultaneous sign is lost. Thus the stabilizer has order $24$.
+Equivalently it consists of the determinant-one signed permutations
+of the pure integral lattice.
+
+At $p\mid A$ the intersection of the vertex and edge stabilizers has
+index $p+1$ in the former and $2$ in the latter. Replacing the full
+dyadic group by $U_2$ multiplies the mass by $3$. Write
+$w=2^{\omega(A)}$, the number of orientations of the specified edges.
+There are $3 wH_0$ tuples consisting of the chosen dyadic line and
+one direction at each $p\mid A$, after the first vertices are moved
+to the base by class number one. For any class $x$, pair such a tuple
+above $x$ with an isometry from a fixed representative of $x$ to
+the tuple with its orientations forgotten. The number of pairs is
+$24w$. Indeed the isometry pulls the orientations back to the
+representative, and there are $24$ choices for moving the resulting
+first vertices to the base. Conversely each tuple over $x$ occurs
+$|\Gamma_x|$ times. This proves
+\begin{equation}\label{eq:mass}
+ M=\sum_{x\in X_A}|\Gamma_x|^{-1}=\frac{H_0}{8},
+ \qquad \mu(x)=\frac{1}{M|\Gamma_x|}.
+\end{equation}
+In particular the pushforward of the uniform distribution on the
+tuples agrees with normalized Haar measure. Omitting the dyadic
+line replaces $3 wH_0$ by $wH_0$ and $M$ by $H_0/24$.
+
+\paragraph{A congruence argument for stabilizers.}
+Every $\Gamma_x$ is finite by definiteness. We give two arguments
+for the bounds, both formalized. The first uses local characters. If $D\in\GL_3(\Z_p)$ satisfies $D^k=1$
+with $p\nmid k$ and its reduction is upper unitriangular, then $D=1$.
+The sum $\sum_{j=0}^{k-1}D^j$ has determinant $k^3\bmod p$ and
+annihilates $D-1$. All actions below on the trace-zero space are
+faithful because the kernel of quaternion conjugation consists of
+scalars.
+
+At two the pure lattice is preserved, and the marked line can be
+taken to be $(1,1,0)$ modulo two. Every orthogonal matrix over $\F_2$
+fixing this vector has square one. Indeed its columns have odd weight
+and none can have weight three, since it must be orthogonal to a
+second column of odd weight. Thus it is a permutation fixing the third
+coordinate. The congruence argument applied to the square excludes
+every odd prime order. Cauchy's theorem makes $\Gamma_x$ a $2$-group.
+
+At an odd prime use an oriented edge, i.e.\ two adjacent vertices in
+a specified order. The subgroup fixing both vertices reduces at the
+first to conjugation by upper triangular matrices
+$\left(\begin{smallmatrix}a'&b'\\0&d'\end{smallmatrix}\right)$
+with $a'd'\ne0$. This acts on the basis
+$E_{12},\diag(1,-1),E_{21}$ by an upper triangular matrix with diagonal
+$a'/d',1,d'/a'$. The first diagonal entry is a character. Its kernel
+on a finite subgroup has no elements of prime order different from
+$p$ by the congruence argument. In particular the character is
+injective on a $2$-subgroup.
+
+At $3$ take the stabilizer of a neighbor of the specified vertex
+if $3\nmid A$ (index at most four), or orient the specified edge
+if $3\mid A$ (index at most two). The resulting subgroup embeds in
+$\F_3^\times$. Thus $|\Gamma_x|\le8$. If $19\mid A$, the subgroup
+fixing the two endpoints has index at most two and embeds in
+$\F_{19}^\times$ of order $18$, so $|\Gamma_x|\le4$.
+This last edge also excludes order four even for the group without
+the marking. To see this, a projective matrix $D$ of order four
+satisfies $(\tr D)^2=2\det D$. Its determinant therefore has even
+valuation, so it fixes the two endpoints separately. Here the vertex
+type changes by the determinant valuation modulo two. After rescaling
+to unit determinant valuation, reduction requires
+$(a'+d')^2=2a'd'$ with $a'd'\ne0$, impossible over $\F_{19}$.
+
+\paragraph{An orthogonality argument.}\label{sec:orthogonal}
+The second proof will also apply without the dyadic line. For
+each class take an oriented lift with its first vertices moved to
+the base, as above. Choose primitive integral representatives of
+the stabilizer elements. As proved in Section~\ref{sec:class-count}
+by testing just the local lattice conditions, their norms $k$ and
+traces $t$ satisfy
+\[
+ k\mid 2A,\qquad k\mid t,\qquad t^2\le4k .
+\]
+In particular the only possibilities with $t\ne0$ are
+$(k,|t|)=(1,2),(1,1),(3,3),(2,2)$. The first is scalar. At an
+edge for $p\nmid k$ there must be a root modulo $p$ of
+$X^2-tX+k$. The middle two cases have discriminant $-3$ and are
+excluded if $5\mid A$. The last has discriminant $-4$ and is
+excluded if $19\mid A$.
+
+Here is the calculation at two. If $R$ denotes the rotation induced
+by $(t+V)/2$ of norm $k$, conjugation gives
+\[
+ k\,|R w-w|^2=|V|^2|w|^2-(V\cdot w)^2.
+\]
+Take $w$ any permutation of $(1,1,0)$. Its dot product with $V$
+is even by the parity of the Hurwitz coordinates. For $t$ odd,
+$|V|^2=4k-t^2$ is odd. The right hand side is then $2\bmod4$.
+Thus no such element fixes a parity line. This argument works
+directly over $\Z_2$ because the pure lattice is preserved.
+
+Group the representatives by the following two data, when needed.
+\begin{enumerate}
+\item If $19\nmid A$, record the parity of the norm.
+\item If there is no dyadic marking and $5\nmid A$, record the
+image of one fixed parity line under the rotation.
+\end{enumerate}
+Let $x,y$ represent two different elements of one group and let
+$z$ be a primitive lift of the projective quotient $x^{-1}y$.
+The odd-trace cases are excluded by the edge at five or because
+$z$ fixes a parity line. Norm two for $z$ is excluded by the edge
+at nineteen or by the parity test. Indeed
+$\nrd y=c^2\nrd x\,\nrd z$ for some rational $c\ne0$. For
+$\nrd z=2$, the valuations of the squarefree norms of $x,y$ at
+two must differ. Hence $\tr z=0$, so $x,y$ are perpendicular as
+vectors in $\Q^4$. Each group has size at most four. With a dyadic
+marking this gives $|\Gamma_x|\le 8$ and the stronger bound $4$
+when $19\mid A$. Without a marking we have proved
+\begin{equation}\label{eq:no-line}
+ 2^{[19\mid A]}3^{[5\mid A]}|\Gamma_x|\le 24 ,
+\end{equation}
+where brackets denote indicator functions.
+
+Set $H=H_0/2$ if $19\mid A$, and $H=H_0$ otherwise.
+Thus $\mu(x)^{-1}=M|\Gamma_x|\le H$ at every class, and
+\begin{equation}\label{eq:size}
+ |X_A|\le H,\qquad \mu(x_*)^{-1}\le H.
+\end{equation}
+
+\subsection{An orbit with a prescribed target}\label{sec:orbit}
+By three squares choose an integral pure $\xi$ with $|\xi|^2=2At$,
+possible since $2At\equiv2$ or $6\pmod8$. It embeds $K$ in $B$.
+For every odd $p$ use a local basis of $K_p$ in which multiplication by
+$\xi$ preserves $\OO_{K,p}$. In the split quadratic algebra use the
+same regular representation. This is possible by conjugacy of embeddings,
+and only finitely many changes are necessary. At $p\mid A$ the element
+$\xi$ is a uniformizer. The chain
+$\OO_{K,p}\supset\xi\OO_{K,p}\supset p\OO_{K,p}$ gives the required
+edge after a basis change. Its setwise stabilizer contains the entire
+local torus. At $2$ the norm has valuation one, so the integral pure
+vector reduces to a parity vector of weight two. Rotate it onto
+$\ell_2$. Its centralizer then preserves that line.
+Here are explicit choices for this conjugator $h$, with local vectors
+$h_p^{-1}\xi h_p$. At every odd $p\nmid A$ use the identity. Indeed
+$\Z_p[\xi]$ is maximal, since the squarefree norm makes its
+discriminant a unit or of valuation one. At $p\mid A$ lift the vector
+spanning $\ell_p$ to a vector $y$ of norm $|\xi|^2$. Keep the other
+two coordinates fixed and solve for the coordinate congruent to $1$.
+The derivative is a unit, so Hensel lifting applies. The lattice
+chain is then the required one. In fact, on the base lattice the
+matrix of $y$ has determinant valuation one. Its reduction has rank
+one and square zero, hence the image gives exactly the prescribed
+neighbor. At $2$ one can permute coordinates to choose such a $y$.
+
+To realize these choices by rotations, use the pure quaternion
+$y+\xi$. Its conjugation numerator at $y$ is $|y+\xi|^2\xi$.
+If this denominator vanishes replace $y$ by $-y$, which preserves
+the line. The two squared lengths sum to $4|\xi|^2\ne0$.
+These constructions work also for the unmarked variant below,
+where the change of basis at two can be the identity.
+
+\paragraph{A finite average with multiplicity.}
+Use probability Haar measure on
+$K^\times\A^\times\backslash\A_K^\times$ and project by $t'\mapsto[t'_f h]$.
+To specify the weights before projection, let $T$ be the stabilizer of
+$\xi$ in $G$. If a quaternion of nonzero norm fixes $\xi$ by conjugation,
+it commutes with $\xi$. Its pure part $w$ satisfies
+$|\xi|^2w=(w\cdot\xi)\xi$ by the cross product formula. Thus
+$T=K^\times/\Q^\times$ in rational points, with the same description
+over each completion. At all but finitely many places its intersection
+with the vertex stabilizer consists of the classes of local units
+of $\OO_K$. Indeed the stable lattice is free of rank one over the
+maximal quadratic order, also in the split case. It follows that the
+restricted torus product is $T(\A_f)$.
+
+We average over the finite set
+\begin{equation}\label{eq:sites}
+ Z=T(\Q)\backslash T(\A_f)/(T(\A_f)\cap hUh^{-1}).
+\end{equation}
+The map $Z\to X_A$ sends $z$ represented by $u$ to $[uh]$. It need
+not be injective. Here is a direct proof of finiteness. Let $K_{\rm v}$
+be the vertex stabilizer at all odd places, with the full group at two.
+Choose $\gamma\in G(\Q)$ with $\gamma uh\in K_{\rm v}$ by the class
+number one argument. Record the pair
+\[
+ \left(\gamma\xi\gamma^{-1},\ \gamma uh\,U\right).
+\]
+The first entry is integral at every prime, since it is obtained from
+$h^{-1}\xi h$ by the action of $\gamma uh$. Its norm is fixed, so it
+ranges over a finite set of integer vectors. The second entry ranges
+over $K_{\rm v}/(K_{\rm v}\cap U)$, the finite set of directions in
+the mass calculation. If two such pairs agree, the ratio
+$\gamma_1^{-1}\gamma_2$ centralizes $\xi$ and carries $u_2hU$ to
+$u_1hU$. Thus the classes in \eqref{eq:sites} agree. This proves the
+claim without assuming any count of representations by $\QQ$.
+
+Each fiber of the map from the adelic torus quotient to $Z$ is open.
+Translations permute them transitively and preserve measure. The
+archimedean factor acts trivially on the functions in question. Each
+class in $Z$ therefore receives weight $1/|Z|$. One may choose its
+representative to be the identity outside a finite set by dropping
+the unit components where $h$ is trivial and the vertex is unmarked.
+
+Next apply the probability Hecke operator at $s$. At every $p^e\Vert s$
+it averages over all sublattices of $\Z_p^2$ of index $p^e$, represented
+by integral matrices $r_p$ of determinant valuation $e$, up to right
+multiplication by $\GL_2(\Z_p)$. Include the imprimitive sublattices.
+At all other primes take $r_p=1$. The operator is defined at these places
+because $(s,2A)=1$.
+
+For each such place a complete set of right coset representatives is
+\begin{equation}\label{eq:hermite}
+ R(a,d,b)=\begin{pmatrix}p^a&b\\0&p^d\end{pmatrix},
+ \qquad a+d=e,\qquad 0\le b<p^a .
+\end{equation}
+To see this, remove the unit factor in the determinant by scaling
+one column. Of the two bottom entries one divides the other in
+$\Z_p$. Hence unimodular column operations make the first zero.
+The product of the new diagonal entries is $p^e$. Reciprocal unit
+rescalings put both in the indicated form. Adding a multiple of
+the first column reduces the offset modulo $p^a$. If two such
+representatives differ by a right unit matrix, that matrix is
+upper triangular. Its diagonal units force the two valuations to
+agree and then both units to be $1$. The bounded offsets are
+equal as they agree modulo $p^a$.
+
+Use one representative per class of \eqref{eq:sites}.
+Right multiplication of its translated point by a compact stabilizer merely permutes the set of right cosets at each
+Hecke place. Thus the translated measure assigns $1/|Z|$
+divided by $\prod_{p^e\Vert s}\sum_{a=0}^e p^a$ to each resulting
+tuple before coincident targets are combined. At $s=1$ the empty
+tuple has weight one relative to the initial atom.
+
+If the resulting measure $\nu$ charges $x_*$, then
+$t'_fhr=\gamma u$ in $G(\A_f)$ for some $\gamma\in G(\Q)$, $u\in U$.
+The vector $V=s\gamma^{-1}\xi\gamma$ is rational and has squared norm
+$2At s^2$. Locally it equals
+\[
+ s\,u_pr_p^{-1}h_p^{-1}\xi h_p r_pu_p^{-1}.
+\]
+The factor $s$ clears all denominators at primes of $s$, by the
+adjugate identity. At $2$ and at each $p\mid A$, $r_p=1$ and the
+lattice described above is preserved. Elsewhere the vector is integral.
+Thus $V\in\Z^3$ and \eqref{eq:goal} holds. This proves the support
+implication for every $s$, even when $p\mid t$ or $p\mid g$ also divides
+$s$.
+
+Here is the specific form of this implication used in the formal
+proof. An atom landing at $x_*$ gives, for a starting $\xi$, an
+integral quaternion representative of $\gamma^{-1}$ with nonzero
+norm $D_0$ and rotation numerator $v$ from \eqref{eq:rotation}.
+Fix this one integral pure $\xi$ before choosing orbit representatives
+or indexing the Hecke translates. For every $p$ there is
+$d_p\mid s$ in $\Z_p$ and an integral $z_p$ with
+$D_0 z_p=d_p v$ satisfying the dot product conditions of
+\eqref{eq:goal}. Take $d_p=1$ away from $s$ and clear the determinant
+of $r_p$ elsewhere. Thus $D_0$ divides each entry of $sv$ in every
+$\Z_p$. Testing the prime powers of $D_0$ gives divisibility in $\Z$.
+The same local argument verifies the three dot products of $sv/D_0$.
+In the even variant the common modulus is $A$.

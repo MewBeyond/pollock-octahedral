@@ -1,0 +1,115 @@
+import Pollock.Jensen.Data
+
+open Pollock
+#print Jensen.Slow
+#print Jensen.Aligned
+#print Jensen.MatchG
+#print Jensen.Completed
+#print Jensen.Chi.whole
+#print Jensen.LData
+
+#print axioms Pollock.Jensen.Aligned.analytic
+#print axioms Pollock.Jensen.Aligned.not_zero
+#print axioms Pollock.Jensen.Aligned.divisor_eq
+#print axioms Pollock.Jensen.Aligned.at_zero
+#print axioms Pollock.Jensen.Aligned.finite
+#print axioms Pollock.Jensen.Aligned.mean_lower
+#print axioms Pollock.Jensen.denominator
+#print axioms Pollock.Jensen.rational
+#print axioms Pollock.Jensen.square
+#print axioms Pollock.Jensen.pair_bound
+#print axioms Pollock.Jensen.poisson_continuous
+#print axioms Pollock.Jensen.Aligned.integrable
+#print axioms Pollock.Jensen.Aligned.abs_mean
+#print axioms Pollock.Jensen.Aligned.pair_integrable
+#print axioms Pollock.Jensen.Aligned.majorize
+#print axioms Pollock.Jensen.Aligned.boundary_zero
+#print axioms Pollock.Jensen.canon
+#print axioms Pollock.Jensen.factor_neg
+#print axioms Pollock.Jensen.inc_nonneg
+#print axioms Pollock.Jensen.factor_le
+#print axioms Pollock.Jensen.factor_pos
+#print axioms Pollock.Jensen.factor_limit
+#print axioms Pollock.Jensen.Aligned.finite_trunc
+#print axioms Pollock.Jensen.Aligned.poisson
+#print axioms Pollock.Jensen.Aligned.average
+#print axioms Pollock.Jensen.Aligned.triangle
+#print axioms Pollock.Jensen.step_bound
+#print axioms Pollock.Jensen.step_tendsto
+#print axioms Pollock.Jensen.Aligned.step_sum
+#print axioms Pollock.Jensen.Aligned.step_limit
+#print axioms Pollock.Jensen.Aligned.sum_inc_le
+#print axioms Pollock.Jensen.Aligned.sum_inc
+#print axioms Pollock.Jensen.slope
+#print axioms Pollock.Jensen.lower
+#print axioms Pollock.Jensen.envelope
+#print axioms Pollock.Jensen.Aligned.fractions
+#print axioms Pollock.Jensen.slots
+#print axioms Pollock.Jensen.inc_upper
+#print axioms Pollock.Jensen.Aligned.expand
+#print axioms Pollock.Jensen.Aligned.countable
+#print axioms Pollock.Jensen.Aligned.infinite
+#print axioms Pollock.Jensen.Aligned.enumerate
+#print axioms Pollock.Jensen.MatchG.right_zero
+#print axioms Pollock.Jensen.MatchG.aligned
+#print axioms Pollock.Jensen.MatchG.series
+#print axioms Pollock.Jensen.arch_value
+#print axioms Pollock.Jensen.arch_deriv
+#print axioms Pollock.Jensen.arch_step
+#print axioms Pollock.Jensen.arch_rise
+#print axioms Pollock.Jensen.log_limit
+#print axioms Pollock.Jensen.slope_at
+#print axioms Pollock.Jensen.Completed.arch_pos
+#print axioms Pollock.Jensen.Completed.arch_nonzero
+#print axioms Pollock.Jensen.Completed.regular
+#print axioms Pollock.Jensen.Completed.matching
+#print axioms Pollock.Jensen.Completed.formula
+#print axioms Pollock.Jensen.Completed.rise_gamma
+#print axioms Pollock.Jensen.Completed.rise
+#print axioms Pollock.Jensen.Completed.derivative
+#print axioms Pollock.Jensen.Completed.spectrum
+#print axioms Pollock.Jensen.Chi.primitive
+#print axioms Pollock.Jensen.Chi.entire
+#print axioms Pollock.Jensen.Chi.functional
+#print axioms Pollock.Jensen.Chi.symmetry
+#print axioms Pollock.Jensen.Chi.clean
+#print axioms Pollock.Jensen.Chi.singular
+#print axioms Pollock.Jensen.Chi.right
+#print axioms Pollock.Jensen.Chi.no_pole
+#print axioms Pollock.Jensen.Chi.bridge
+#print axioms Pollock.Jensen.Chi.matching
+#print axioms Pollock.Jensen.Chi.pole
+#print axioms Pollock.Jensen.Chi.adjust_deriv
+#print axioms Pollock.Jensen.Chi.adjust_mono
+#print axioms Pollock.Jensen.Chi.shifts
+#print axioms Pollock.Jensen.Chi.arg_pos
+#print axioms Pollock.Jensen.Chi.scaling
+#print axioms Pollock.Jensen.Chi.formula
+#print axioms Pollock.Jensen.Chi.rise
+#print axioms Pollock.Jensen.Chi.derivative
+#print axioms Pollock.Jensen.Chi.produce
+#print axioms Pollock.Jensen.Chi.integrable
+#print axioms Pollock.Jensen.Chi.bound_nonneg
+#print axioms Pollock.Jensen.Chi.vertical
+#print axioms Pollock.Jensen.Chi.even_bound
+#print axioms Pollock.Jensen.Chi.odd_bound
+#print axioms Pollock.Jensen.Chi.merge
+#print axioms Pollock.Jensen.Chi.small
+#print axioms Pollock.Jensen.Chi.shifted
+#print axioms Pollock.Jensen.Chi.strip
+#print axioms Pollock.Jensen.Chi.gamma_upper
+#print axioms Pollock.Jensen.Chi.gamma_real
+#print axioms Pollock.Jensen.Chi.upper_nonneg
+#print axioms Pollock.Jensen.Chi.L_bound
+#print axioms Pollock.Jensen.Chi.gamma_factor
+#print axioms Pollock.Jensen.Chi.polar_bound
+#print axioms Pollock.Jensen.Chi.power_bound
+#print axioms Pollock.Jensen.Chi.outer
+#print axioms Pollock.Jensen.Chi.major_pos
+#print axioms Pollock.Jensen.Chi.scale_lower
+#print axioms Pollock.Jensen.Chi.right_bound
+#print axioms Pollock.Jensen.Chi.limit
+#print axioms Pollock.Jensen.Chi.slow
+#print axioms Pollock.Jensen.Chi.hadamard
+#print axioms Pollock.Jensen.Chi.oddSpectrum
+#print axioms Pollock.Jensen.LData.source

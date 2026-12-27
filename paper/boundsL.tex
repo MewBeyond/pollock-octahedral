@@ -1,0 +1,478 @@
+\section{Explicit estimates under Hypothesis G}\label{sec:boundsL}
+Use the variables
+\[
+ a_0=\log A,\quad y=\log\Delta,\quad S=\log s,\quad Y=y+2S,
+ \qquad Y_0=85.96+2a_0 .
+\]
+In this section $m\ge10^{40}$. Equation~\eqref{eq:shape} gives
+\begin{equation}\label{eq:baseline}
+ Y=\log(8m/3705)+2a_0\ge Y_0,\qquad Y_0\le131.
+\end{equation}
+For a row $v$ indexed by $3,5,13,19$, write
+$W(v)=\sum_{p\mid A}v_p$.
+
+\subsection{Conductors and the central values}
+We use standard completed $L$-functions of unitary automorphic
+representations, with the true adjoint factors, including at ramified
+places \cite{jl,bh,gj,js}. These completions are entire of order one
+and nonzero on the boundary lines of the critical strip. For a dihedral
+form the adjoint lift decomposes into a nontrivial quadratic character
+and the induction of a nontrivial character quotient. The same
+analytic properties follow factor by factor. The local descriptions of
+Section~\ref{sec:periods} give
+\[
+ q_f\le4A,\qquad q_{f\otimes\eta}=\Delta^2,\qquad
+ q_{\Ad f}=\Bigl(\prod_{p\mid q_f}p\Bigr)^2\le(2A)^2\le7410^2 .
+\]
+To see the conductor equality, fix $p\mid\Delta$. At an odd prime,
+the original inertia action on the Weil parameter is trivial, also
+in the Steinberg case where the monodromy is nonzero. At $2$ it is
+tame. In either case some inertia element acts as $-1$ after twisting,
+so the invariant subspace in the kernel of monodromy is zero. Use the
+same lower ramification filtration $I_j$ in the two Artin formulas
+\cite{bh}. Write $e_j$ for the codimension of the character invariants
+under $I_j$ for $j\ge1$. The original Weil parameter is trivial on
+all these groups, hence the twisted codimension is $2e_j$. The two
+exponents are
+\[
+ 1+\sum_{j\ge1}\frac{|I_j|}{|I_0|}e_j,\qquad
+ 2+\sum_{j\ge1}\frac{|I_j|}{|I_0|}2e_j .
+\]
+Thus the twist exponent is two at odd ramified primes and six
+at $2$. It is four at $2$ for the discriminants with $4\parallel\Delta$
+in Section~\ref{sec:even}. All primes of $q_f$ divide $\Delta$, so
+there are no other ramified places of the twist. For the adjoint the
+Steinberg monodromy has a one-dimensional kernel in dimension three,
+and in the tame dyadic case the inertia invariants have dimension one.
+More explicitly, the relevant trace-zero matrices commute with
+$E_{12}$ in the first case and with $\diag(z,z^2)$, for
+$z^3=1$, $z\ne1$, in the second. The commutants in the trace-zero
+space are spanned by $E_{12}$ and $\diag(1,-1)$, respectively.
+There is no positive-depth contribution. Thus each bad adjoint
+exponent is exactly two, including the one at $2$. This gives
+$q_{\Ad f}=q_f^2$ for the dyadic Steinberg case and
+$4q_{\Ad f}=q_f^2$ for the tame supercuspidal case.
+
+For $X\in\{30,4000\}$ put $l_X=\log X$. For $p^k\le X$ set
+\[
+ V_X(p,k)=\frac{2}{k\sqrt{p^k}}
+ \exp\left(-\frac{k\log p}{2l_X}\right)
+ \left(1-\frac{k\log p}{l_X}\right),\qquad
+ W_X(p)=\sum_{\substack{k\ge1\\p^k\le X}} V_X(p,k).
+\]
+We use the pointwise residue identity of Chandee
+\cite[Lemma~2.4]{chandee}, derived in Section~\ref{sec:realray},
+with the shift parameter $\lambda=1/2$.
+The left side of (13) in the proof of that paper is a logarithm,
+omitted in the statement of its Theorem 2.1. We derive the following
+version directly. Write $F$ for either standard or twisted $L$-function
+and $q$ for its arithmetic conductor. Let $c_*(p^k)$ be the sum of the
+$k$th powers of its local roots, each of absolute value at most one.
+Put $l=l_X$, $a=1/(2l)$, $E=e^{-1/2}$ and
+\[
+ P_X=\sum_{p^k\le X}\frac{\Re c_*(p^k)}2 V_X(p,k),\qquad
+ C_*=\tfrac12\log(q/(2\pi^2))-\tfrac12.
+\]
+For $F(1/2)\ne0$ define $H(u)=\log|F(1/2+u)|$, $R=H'$.
+Under G there are no zeros for $u>0$. Write $A(u)$ for the real
+logarithmic derivative of the product of the two gamma factors there.
+Their shifts are $1/2,3/2$, unchanged by a quadratic twist.
+The gamma arguments at $u=0$ are $z_1=1/2,z_2=1$. Set
+$b_{ij}=2(j+z_i)$ for $j\ge0$. The digamma expansion gives
+\[
+ A(0)=-\gamma_{\rm E}-\log(2\pi),\qquad
+ A(u)-A(0)=\sum_{i,j}\frac{u}{b_{ij}(b_{ij}+u)}
+ \le u\,\frac{\pi^2}{6}.
+\]
+Here the $b_{ij}$ enumerate the positive integers exactly once.
+As $l\ge3$, on $0\le u\le a$ this gives
+$\tfrac12\log q+A(u)\le C_*$. By the symmetric Hadamard product,
+for $0<u\le a$,
+\[
+ Z(u)=\tfrac12\log q+A(u)+R(u)
+ =\sum_{\rho=1/2+\mathrm i\gamma}\frac{u}{u^2+\gamma^2}
+ \ge \frac ua Z(a).
+\]
+Consequently $H(0)\le H(a)+aC_*-aZ(a)/2$ and
+$-R(a)\le C_*-Z(a)$.
+
+For $u>a$, write $K_u(w)=X^{w-u}/(w-u)^2$ and
+\[
+ D(u)=\sum_{p^k\le X}
+ \frac{(\Re c_*(p^k))\log p}{(p^k)^{1/2+u}}
+ \left(1-\frac{k\log p}{l}\right).
+\]
+By \eqref{eq:compact} and \eqref{eq:residue-test} with $l=\log X$,
+\[
+ -R(u)=D(u)+\frac1l\left(
+ R'(u)+\sum_\rho\Re K_u(\rho-1/2)+\sum_{i,j}\Re K_u(-b_{ij})
+ \right).
+\]
+The two series are absolutely bounded by $X^{-u}Z(a)/a$
+and $X^{-u}\pi^2/(6X)$, respectively. In the second bound we use
+$b_{ij}\ge1$ before summing, so no geometric tail is discarded.
+Integrating the resulting inequality for $-(H+R/l)'$ from $a$
+gives
+\[
+ H(a)+R(a)/l\le P_X+\frac{E}{l^2}\left(\frac{Z(a)}a+\frac2X\right).
+\]
+Indeed $\int_a^\infty D(u)\,du=P_X$, term by term. One can use
+upper endpoints $\xi_j\in(j,j+1)$ with
+$R(\xi_j)=H(j+1)-H(j)$, which tend in value to zero since $H(u)\to0$.
+Combining, the coefficient of $Z(a)$ is $(2E-5/4)/l<0$. Hence
+\[
+ H(0)\le P_X+\frac{3 C_*}{2l}+\frac{2E}{Xl^2}.
+\]
+We keep the following looser allowance to make comparison with
+\cite[(13)]{chandee} transparent.
+\begin{equation}\label{eq:chandee}
+ \log|F(1/2)|\le P_X
+ +\frac{3\log(q/(2\pi^2))}{4l_X}
+ +\frac{3}{2l_X^2}+\frac{8e^{-1/2}}{\sqrt X\,l_X^2}.
+\end{equation}
+
+For the untwisted form take $X=30$. From the two local types at $2$
+the Euler contribution there is bounded above by
+\[
+ \frac12\sum_{k=1}^4 V_{30}(2,k)2^{-k/2}<0.5.
+\]
+For the twist use $X=4000$. Its Euler contribution vanishes at every
+prime of $2A$. Define
+\[
+ C_X=\sum_{\substack{p\le X\\p>2}} W_X(p)
+ +\frac{3\log(2/\pi^2)}{4l_X}
+ +\frac{3}{2l_X^2}+\frac{8e^{-1/2}}{\sqrt X\,l_X^2}
+ +\tfrac12\,\mathbf 1_{X=30}.
+\]
+The following are outward upper bounds. The second column omits two,
+and the third includes all the displayed constant terms.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$X$& $\sum_{p>2}W_X(p)$ & $C_X$ & $3/(4l_X)$\\
+\midrule
+30&1.709341&2.063584&0.221\\
+4000&9.638966&9.517538&0.091\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the coefficient of $y$ we use $3/(2l_{4000})<0.181$ directly.
+For the untwisted value the conductor estimate contributes $0.221a_0$
+in addition to $C_{30}$. For the twist we use the looser conductor
+$4\Delta^2$ to fit the same definition of $C_X$.
+
+\subsection{Values at one}
+We give details since an unspecified lower bound for the adjoint value
+would leave the threshold ineffective. Let $L$ denote either the adjoint
+or the primitive odd character $L$-function. Write the completion as
+$q^{z/2}\gamma_L(z)L(z)$, set $C=\tfrac12\log q$ and
+$G_L=\gamma_L'/\gamma_L$. Its real gamma shifts are $1,1,2$ for the
+adjoint and $1$ for $\eta$, with
+$\Gamma_{\R}(z)=\pi^{-z/2}\Gamma(z/2)$. Denote the degree by $d_L$.
+By the symmetric Hadamard product under G, for real $\sigma>1/2$,
+\[
+ Z(\sigma)=C+G_L(\sigma)+\frac{L'}{L}(\sigma)
+ =\sum_{\rho=1/2+\mathrm i\gamma}
+ \frac{\sigma-1/2}{(\sigma-1/2)^2+\gamma^2}.
+\]
+This follows by pairing opposite ordinates in the order-one product
+centred at $1/2$. Self-duality and the functional equation kill the
+linear exponential term, with central zeros counted separately.
+
+Take $u=1/5$, $b=1+u$ and $J=\tfrac7{10}\log(7/5)$.
+Each summand on $[1,b]$ is at most $(7/10)/(\sigma-1/2)$ times its
+value at $b$, so the integral of $Z$ is at most $JZ(b)$.
+Also $G_L(b)\le0$ and $0\le G_L'(\sigma)\le d_L/2$ on this interval.
+Indeed each digamma argument is in $[1,2]$,
+$\psi(2)=1-\gamma_{\rm E}<\log\pi$ and
+$\psi'(x)=\sum_{j\ge0}(x+j)^{-2}\le\zeta(2)<2$ there.
+Equivalently, subtract the two digamma series for $1\le x\le y$
+to obtain
+\[
+ \psi(y)-\psi(x)=\sum_{j\ge0}\frac{y-x}{(j+x)(j+y)}
+ \le 2(y-x).
+\]
+This last comparison suffices for the kernel proof.
+Since $J\ge u$, integration gives, with room in the last term,
+\begin{equation}\label{eq:edge}
+ -\log|L(1)|\le-\log|L(b)|+(J-u)C+
+ J\frac{L'}{L}(b)+0.02d_L .
+\end{equation}
+In detail the gamma contribution is
+$(J-u)G_L(b)+\int_1^b(G_L(b)-G_L(\sigma))\,d\sigma\le d_Lu^2/4$.
+
+At an unramified prime the adjoint root-power sum is
+$1+2\Re(\alpha^{2k})\ge-1$. At the other primes it is $p^{-k}$ or,
+in the tame dyadic case, $(-1)^k$. Hence $-\log|L(b)|\le\log\zeta(b)$
+and $L'/L(b)\le-\zeta'/\zeta(b)$. We use
+\[
+ \zeta(1.2)<5.61,\qquad \zeta(2.4)>1.37,\qquad
+ -\zeta'/\zeta(1.2)<4.5 .
+\]
+For the first and third compare the tails after $20$ terms with the
+integrals from $20$ and $21$ of $x^{-b}$, and from $20$ of
+$(\log x)x^{-b}$ for the numerator of the third. For the second the
+first $20$ terms suffice. With $C\le\log7410$, \eqref{eq:edge} yields
+\begin{equation}\label{eq:adj}
+ -\log|L(\Ad f,1)|\le
+ \log5.61+(J-u)\log7410+4.5J+0.06<3.17 .
+\end{equation}
+
+For $\Delta<10^{10}$, the factor at $2$ is absent from $L(\eta,z)$.
+The Euler product bounds the reciprocal at $b$ by
+$\zeta(b)/(\zeta(2b)(1+2^{-b}))$, by taking $1+p^{-b}$ at every
+odd prime. Likewise the upper bound for $L'/L(b)$ decreases by
+$(\log2)/(2^b-1)>0.5$ from $4.5$. Thus \eqref{eq:edge} gives
+\[
+ -\log|L(\eta,1)|\le
+ \log\frac{5.61}{1.37\cdot1.43}+(J-u)5\log10+4J+0.02<\log13.
+\]
+This step also covers the small fundamental discriminants that arise
+when most of $m$ is a square. For a second check, in the two comparisons
+with $\zeta$ at $b$ one can simply remove the four terms at $2^j$,
+$1\le j\le4$. Using $w=2^{-b}>0.43$ saves
+$\sum w^j/j>0.55$ in the logarithm and $(\log2)\sum w^j>0.5$ in the
+logarithmic derivative. With $J<0.236$ the resulting upper bound is
+$1.175+0.036\cdot11.515+4\cdot0.236+0.02<2.56$. This is the variant
+verified in Lean.
+
+For $\Delta\ge10^{10}$ use the Dirichlet part of G and
+Lamzouri--Li--Soundararajan
+\cite[Theorem~1.5]{lls}. With $y=\log\Delta>23$ it gives
+\[
+ |L(\eta,1)|^{-1}\le 2.18\,G_0(y),\qquad
+ G_0(y)=\log y-0.19+\frac1{\log y}+\frac{14\log y}{y}.
+\]
+Here $12e^{\gamma_{\rm E}}/\pi^2<2.18$ and
+$1/2-\log2<-0.19$. On $[23,131]$ the maximum occurs at an endpoint,
+since the derivative of $yG_0'(y)$ is
+$2/(y\log^3 y)+14(\log y-2)/y^2>0$. At both endpoints
+$2.18G_0<13$. For $y\ge131$ we have $G_0>4$ and $G_0'\le1/y$.
+Since $2/(4\cdot131)<0.004$ and $2\log13<5.14$, the two ranges together give
+\begin{equation}\label{eq:eta}
+ -2\log|L(\eta,1)|\le5.14+0.004\max(0,y-131).
+\end{equation}
+
+\subsection{Using the same Euler roots in the three estimates}
+Adding independent worst cases for the standard, twisted and adjoint
+values loses a substantial factor. We retain specific nonnegative terms
+in \eqref{eq:adj}. For $n=p^k$ write
+\[
+ d(n)=n^{-b}(1/k+J\log p),\qquad
+ D(n)=(1+c_{\Ad}(n))d(n),
+\]
+where $c_{\Ad}(n)$ is the adjoint root-power sum. Both Euler series at
+$b$ converge absolutely, and $c_{\Ad}(n)\ge-1$. Subtracting the two
+Euler expansions from their zeta majorants gives, for any finite set
+$\mathcal S$ of prime powers,
+\begin{equation}\label{eq:jointadj}
+ -\log|L(\Ad f,1)|+\sum_{n\in\mathcal S} D(n)\le3.17.
+\end{equation}
+Use $\mathcal S=\{2,4\}\cup\{p: 2<p\le4000\}$. Here and in prime sums
+the variable $p$ always denotes a prime.
+
+At $2$ the Steinberg case gives $c_{\Ad}(2)=1/2$, so
+$D(2)\ge1.5\cdot0.43(1+0.235\cdot0.69)>0.70$.
+In the tame case the untwisted sum at $2$ vanishes, saving $0.5$, and
+$c_{\Ad}(4)=1$ gives
+$D(4)\ge2\cdot0.43^2(1/2+0.235\cdot0.69)>0.20$.
+In either case subtract $0.70$ from the combined bound.
+
+\paragraph{Spherical primes outside $2A$.}
+For $2<p\le4000$, $p\nmid A$, put $z=\Re c_{f\otimes\eta}(p)/2$.
+This is either zero or $\pm\lambda_p/2$, so
+$1+c_{\Ad}(p)=\lambda_p^2\ge4z^2$. In the twisted sum the first
+power saves $(1-z)V_{4000}(p,1)$. With $v=V_{4000}(p,1)$ and
+$c=4d(p)$, the joint saving is at least
+\begin{equation}\label{eq:credit}
+ G(p)=\min_{z\le1}\{(1-z)v+cz^2\}
+ =\begin{cases}v-v^2/(4c),&v\le2c,\\ c,&v>2c.\end{cases}
+\end{equation}
+This is increasing in each nonnegative input. On all $549$ odd primes
+through $4000$ the sum of these numerical minima is greater than
+$5.308$. This sum includes the four primes of $3705$ just as numerical
+terms. We subtract their contributions when they divide $A$.
+
+\paragraph{Primes dividing $A$.}
+Here the twist vanishes locally, saving $W_{4000}(p)$. Combine the
+first-power term in the untwisted sum with $\log b_p$ and $-D(p)$.
+Put $v=V_{30}(p,1)$, $\rho=2\sqrt p/(p+1)$ and $u=\Re c_f(p)/2$.
+In the spherical case $u=\lambda_p/2$ and $1+c_{\Ad}(p)=4u^2$.
+The correction to the upper estimate $v$ is
+\begin{equation}\label{eq:correction}
+ C(u)-4u^2d(p),\qquad
+ C(u)=\log\frac{2}{1+\rho u}+(u-1)v.
+\end{equation}
+The function $C$ is convex. Use the two chords with common endpoint
+$u=0$. The next table gives bounds $d^-\le d(p)$, $v^-\le v$,
+$C(-1)\le b^+$, $G(p)\le c^+$ and an upper bound $z^+$ for the
+whole correction. All the comparisons use the displayed formulas.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$&$d^-$&$v^-$&$b^+$&$c^+$&$z^+$\\
+\midrule
+3 &0.336&0.6650&1.38&0.775&0.38\\
+5 &0.199&0.3710&1.32&0.521&0.65\\
+13&0.073&0.0935&1.24&0.238&0.96\\
+19&0.049&0.0399&1.19&0.171&1.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $u\ge0$ use $C(0)\le0.694-v^-$ and $C(1)\le0.35$ since
+$\rho\ge0.43$. For $u=-t$ with $0\le t\le1$ maximize
+\[
+ tb^++(1-t)(0.694-v^-)-4t^2d^-.
+\]
+Its four maxima are at most $0.369,0.636,0.948,0.994$, respectively.
+For Steinberg with $\epsilon=1$, $\log b_p\le0.694$ and
+$u=1/(2\sqrt p)\le0.34$. With $\epsilon=-1$ we have
+$\log b_p\le\log(8/3)<1$ and $u<0$. Even discarding $D(p)$,
+the two upper bounds $0.694-0.66v^-$ and $1-v^-$ are at most $z^+$.
+
+For the final sum we use the following additional columns. Here $h^+$
+bounds twice the logarithm of the local factor in $H$ from above,
+$w^-$ and $a^-$ bound $W_{4000}(p)$ and $\log p$ from below, and $r^-$
+is for the square part.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$&$h^+$&$w^-$&$r^-$&$a^-$\\
+\midrule
+3&1.39&1.24&0.83&1.09\\
+5&2.20&0.77&0.60&1.60\\
+13&3.90&0.35&0.31&2.56\\
+19&3.22&0.25&0.22&2.94\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the primes used for \eqref{eq:credit} and those used for
+\eqref{eq:correction} are disjoint. Adding the estimates gives
+\begin{equation}\label{eq:joint}
+\begin{aligned}
+ \log\left|\frac{L(f,1/2)L(f\otimes\eta,1/2)}{L(\Ad f,1)}\right|
+ +\sum_{p\mid A}\log b_p
+ &\le 2.07+9.52+3.17-0.70-5.308\\
+ &\quad+0.221a_0+0.181y+W(z^++c^+-w^-).
+\end{aligned}
+\end{equation}
+No individual Hecke eigenvalue has been evaluated.
+
+\subsection{Uniform control of the square part}
+For $p$ odd and $j\ge0$ put
+\[
+ R(p,j)=2\log\frac{j+1}{1+p^{-1}+\cdots+p^{-j}}-0.36j\log p.
+\]
+The ratio of successive numerators is $(j+2)/(j+1)$ and the denominator
+is increasing. Thus $R(p,j+1)\le R(p,j)$ whenever $j\ge4$ or $p\ge49$,
+using $6^{50}\le5^{50}3^9$ or $2^{50}\le49^9$, respectively.
+The maxima for $j=0,\ldots,4$ at the remaining primes have the following
+upper bounds in units of $10^{-4}$.
+\begin{center}
+\small
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+$p$&3&5&7&11&13&17&19\\
+Charge&8342&6083&4938&3491&3147&2521&2238\\
+\midrule
+$p$&23&29&31&37&41&43&47\\
+Charge&1724&1063&866&331&13&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Writing $G_j=1+p+\cdots+p^j$, each entry $r$ can be verified without
+logarithms by the integer comparison
+\[
+ 10^{6r}\big((j+1)p^j\big)^{20000}
+ \le2718281^r G_j^{20000}p^{3600j}.
+\]
+Indeed $2.718281<e$. The charges sum to $34757$ and the primes of $A$
+are excluded from $s$, saving at least $W(r^-)$ in the rounded bound.
+Consequently \eqref{eq:deligne} implies for $h_i\ne0$
+\begin{equation}\label{eq:loss}
+ \log |h_i|^2\le -S+0.36S+3.48-W(r^-).
+\end{equation}
+This accounts for every exponent in $s$, with no cutoff on $s$.
+
+\paragraph{A second choice of exponent.}
+Use $0.42$ in place of $0.36$ in $R(p,j)$. The same monotonicity inequalities
+still hold. In the same integer test replace $3600j$ by $4200j$.
+For odd primes below $49$ and $0\le j\le4$ the following upper bounds,
+again in units of $10^{-4}$, suffice.
+\begin{center}
+\begin{tabular}{@{}r|rrrrrrrr@{}}
+$p$ & 3 & 5 & 7 & 11 & 13 & 17 & 19 & $23\le p<49$\\
+\midrule
+Charge &6030&4160&3020&2060&1610&830&480&0
+\end{tabular}
+\end{center}
+They sum to $18190$. Removing the primes of $A$ gives
+\begin{equation}\label{eq:sharph}
+ \log|h_i|^2\le -0.58S+1.82-W(0.60,0.41,0.16,0.04)
+\end{equation}
+when $h_i\ne0$, with $S=\log s$ as before.
+
+\subsection{Closing the estimate}
+\begin{proof}[Proof of Proposition~\ref{prop:ternary}]
+We may suppose $P_i h_i\ne0$. By \eqref{eq:toric},
+$\log(\pi^3/12)<0.95$ and the preceding estimates,
+\begin{align*}
+ \log\big(H^2|P_i h_i|^2\big)
+ &\le18.322+0.221a_0-0.319y-0.64S+0.004\max(0,y-131)\\
+ &\qquad+W(h^++z^++c^+-w^--r^-).
+\end{align*}
+Here $18.322=0.95+2.07+9.52+3.17-0.70-5.308+5.14+3.48$.
+By \eqref{eq:baseline}, $\max(0,y-131)\le Y-Y_0$, and
+$-0.319y-0.64S\le-0.319Y$. Substitution and $a_0\ge W(a^-)$ give
+\[
+ \log\big(H^2|P_i h_i|^2\big)
+ \le18.322-0.319\cdot85.96+
+ W(h^++z^++c^+-w^--r^--0.417a^-)\le-1.67947.
+\]
+The four coefficients inside the last $W$ are
+$0.02047,1.33380,3.37048,2.69502$. All are positive, so the
+largest upper bound occurs at $A=3705$. This proves \eqref{eq:target}.
+By \eqref{eq:expand}, the measure charges $x_*$, giving \eqref{eq:goal}
+and hence a representation of $m$ by $\QQ$.
+\end{proof}
+
+\paragraph{A second proof without the large-discriminant estimate.}
+One can bypass \cite[Theorem~1.5]{lls} in the proof of
+Proposition~\ref{prop:ternary}. This is the route used by the Lean
+theorem for seven terms. For every $\Delta$, the logarithm and
+logarithmic derivative at $b$ both omit $2,4,8,16$ and the first
+power of every $p\mid A$, since all these primes divide $\Delta$.
+The sets are disjoint. Removing the four powers saves at least
+$0.55$ and $0.5$, respectively, as above. At each odd $p\mid A$
+the combined saving in \eqref{eq:edge} is $d(p)\ge d_p^-$.
+Thus
+\[
+ -2\log|L(\eta,1)|
+ \le 2(1.175+0.236\cdot4+0.02)+0.036y-2W(d^-)
+ =4.278+0.036y-2W(d^-).
+\]
+Use \eqref{eq:sharph} in place of \eqref{eq:loss}, writing
+$r'=(0.60,0.41,0.16,0.04)$. The preceding calculation now gives
+\begin{align*}
+ \log\big(H^2|P_i h_i|^2\big)
+ &\le15.800-0.283 y-0.58 S+0.221a_0\\
+ &\quad+W(h^++z^++c^+-w^--r'-2d^-)\\
+ &\le15.800-0.283\cdot85.96\\
+ &\quad+W(-0.34305,1.24100,3.55880,2.98870)\\
+ &\le-0.73818 .
+\end{align*}
+Here $-0.58S\le-0.566S$ and the coefficient of $a_0$ after
+substitution is $-0.345$. The largest upper bound now occurs at
+$A=5\cdot13\cdot19$. This proof uses the critical-line hypothesis
+for the character in its Hadamard identity, as in \eqref{eq:edge}.
+
+\paragraph{Numerical verification.}
+The file \lean{constants.py} uses integer intervals on a grid of step
+$10^{-24}$, rounding outwards. Square roots use integer square roots.
+It reduces logarithms to $1\le x\le2$ using powers of two and sums
+$2\sum_{j=0}^{29}z^{2j+1}/(2j+1)$ for $z=(x-1)/(x+1)$, with tail at
+most $3/(61\cdot3^{61})$. The exponential on $[-1,1]$ uses degree $32$
+and error $3/33!$. Machin's identity with alternating arctangent tails
+bounds $\pi$, and $\gamma_{\rm E}\le\sum_{j=1}^{1000}1/j-\log1000$.
+Thus the prime sums, local comparisons and rounding in this section can
+be checked without a floating-point library.

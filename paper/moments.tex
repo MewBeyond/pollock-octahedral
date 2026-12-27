@@ -1,0 +1,134 @@
+\subsection{A first moment on a band of primes}\label{sec:band}
+It remains to treat $A=3705$. Here the dimension and the mass
+by themselves would give too large an error at the new threshold.
+We retain a square from the estimates of the Euler products, then
+use \eqref{eq:firstwalk}.
+
+Take $\mathcal I$ to be the $65$ primes $121<p\le499$. There
+is just one power of each in the explicit formula. With the
+lower endpoints of Section~\ref{sec:poisson} we have $a=0$,
+$b=b_p^*>0$ and $c=c_p^*>0$. In this subsection $b,c$ always
+denote these lower endpoints, with the prime understood.
+The rational checks give
+\begin{equation}\label{eq:weights-band}
+ b<4c,\qquad B=\sum_{\mathcal I} b/2\ge0.415,\qquad
+ C=\sum_{\mathcal I} c\le0.227.
+\end{equation}
+The sums after taking floors of $10^6b/2$ and ceilings of $10^6c$
+are $415692$ and $226150$.
+
+Set $e=\eta(p)$, $\rho=b/(2c)$ and
+\[
+ z_{ip}=\rho+\frac{1-e}2 x_{ip},\qquad
+ D_i=\sum_{p\in\mathcal I}c z_{ip}^2,\qquad
+ v_i=\sum_{p\in\mathcal I}c z_{ip}.
+\]
+For $|e|\le1$, $X=x_{ip}$,
+\[
+ beX-c(X^2-1+2e)+c z_{ip}^2\le 3c+c\rho^2 .
+\]
+Indeed after division by $c$ the difference is
+\[
+ \frac{1+e}{2}\big((X-\rho)^2+4-\rho^2\big)
+ +\frac{1-e^2}{4}X^2.
+\]
+The right side before division is covered by the first maximum
+in \eqref{eq:goodcost}, since $b<4c$. Interval errors are unchanged.
+Thus $D_i$ can be subtracted from the previous logarithmic bound
+on $|P_i|^2$.
+
+We claim
+\begin{equation}\label{eq:weighted-discount}
+ \sum_i u_i^2 e^{-D_i}\le51.
+\end{equation}
+First, $|z_{ip}|\le4$ gives $v_i\le4C\le0.91$ and
+$v_i^2\le CD_i\le D_i/4$. In this range
+\[
+ e^{-D_i}\le1.07-v_i .
+\]
+For $v=v_i\le0.75$ use $e^{D_i}\ge1+4v^2$ and the identity
+\[
+ (1.07-v)(1+4v^2)-1
+ =4(0.75-v)(v-0.15)^2+0.08(v-1/16)^2+7/3200.
+\]
+For $0.75<v\le0.91$ use $e^{-D_i}\le e^{-2}<0.16$.
+At each prime of the band \eqref{eq:firstwalk} gives
+$\sum_i u_i^2 x_{ip}\ge-(p+1)/\sqrt p\ge-23$.
+It is important here that $(1-e)/2\in[0,1]$ is the same for every
+$i$. Therefore
+\[
+ \sum_i u_i^2 v_i\ge69B-23C,\qquad
+ \sum_i u_i^2 e^{-D_i}\le(1.07-0.415)\,69+23\cdot0.227<51 .
+\]
+
+\subsection{The square part at the full level}\label{sec:full-square}
+Write $R(s)=\tau(s)^2s/\sigma_1(s)^2$. We have $(s,7410)=1$.
+For a prime $p$ put $j_p=\operatorname{ord}_p(s)$, and define
+\[
+ E(s)=0.302\,\mathbf1_{\{1\le j_7\le3\}}
+ +0.206\,\mathbf1_{\{j_{11}=1\}}
+ +0.083\,\mathbf1_{\{j_{17}=1\}}.
+\]
+Then
+\begin{equation}\label{eq:charged}
+ \log R(s)\le-0.58S+E(s).
+\end{equation}
+In the table preceding \eqref{eq:sharph} the only possible
+charges are at $7,11,17$. In addition, the integer comparison
+\[
+ ((j+1)p^j)^{100}
+ \le (1+p+\cdots+p^j)^{100} p^{21j}
+\]
+holds at $(7,4)$ and at $p=11,17$ with $2\le j\le4$.
+Monotonicity from exponent four onward gives \eqref{eq:charged}.
+Here $R$ allows all exponents, including repeated factors of $t$.
+
+For $A=3705$ the period calculation of Section~\ref{sec:even},
+with \eqref{eq:charged} and the retained square, yields
+\begin{equation}\label{eq:moment-bound}
+ (69\cdot23)|P_i|^2 R(s)\le\exp(0.29+E(s)-D_i).
+\end{equation}
+Indeed $8.21\le\log3705\le8.22$, $y+2S\ge54.94$ and
+$\log(69\cdot23)\le7.37$. Apart from $E(s)-D_i$ the logarithmic
+upper bound for a nonzero term is at most
+\begin{align*}
+ &7.37+0.95+0.46+0.241+6.85-0.945\\
+ &\qquad -0.289\cdot54.94-0.15\cdot0.68+1.293
+ =0.23934<0.29.
+\end{align*}
+Here $1.293$ is the sum of the four local corrections. We have
+discarded the nonpositive term $-0.002S$.
+
+If $p\mid s$ with $j=j_p\le3$, \eqref{eq:deligne} sharpens to
+\[
+ |h_i|^2\le R(s) B_j(x_{ip}),\qquad
+ B_1(X)=B_3(X)=X^2/4,\qquad B_2(X)=(2X^2+1)/9.
+\]
+In the selected factor use the actual normalized Hecke polynomials
+$X,X^2-1,X^3-2X$ in place of the bounds $2,3,4$.
+Their squared ratios satisfy the stated inequalities by $0\le X^2\le4$.
+At all other primes keep \eqref{eq:deligne}. From the return counts,
+\[
+ \sum_i u_i^2 B_1(x_{ip})\le0.28\cdot69\quad(p=11,17),
+ \qquad
+ \sum_i u_i^2 B_j(x_{i7})\le0.47\cdot69\quad(1\le j\le3).
+\]
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:moment}]
+It suffices at the full level to show
+$23\sum_i u_i^2 |P_i h_i|^2<1$, by Cauchy--Schwarz in
+\eqref{eq:expand}. There are three cases.
+\begin{enumerate}
+\item If $j_{11}=1$ or $j_{17}=1$, choose one such prime.
+Here $E(s)\le0.60$ and $D_i\ge0$. The return estimate and
+\eqref{eq:moment-bound} bound the required expression by
+$0.28e^{0.89}<1$.
+\item Otherwise, if $1\le j_7\le3$, then $E(s)\le0.31$.
+Use the return estimate at seven, giving $0.47e^{0.60}<1$.
+\item In all other cases $E(s)=0$. Use \eqref{eq:weighted-discount}
+and $|h_i|^2\le R(s)$ to obtain $51e^{0.29}/69<1$.
+\end{enumerate}
+The mass of the target class is positive, and the orbit construction
+gives the desired representation. This proves the proposition for
+every admissible square part.
+\end{proof}

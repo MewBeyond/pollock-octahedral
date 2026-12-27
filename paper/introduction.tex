@@ -1,0 +1,124 @@
+\noindent\textbf{Abstract.}
+We prove unconditionally that every positive integer is a sum of at most
+eight octahedral numbers. Exactly eight positive terms suffice from $221$
+onwards, and $220$ is the last exception. The proof in Lean uses a
+composite modulus, a simultaneous lift and Gauss's theorem on three
+triangular numbers. We give a second proof using plane cubics.
+For seven terms we verify $1\le n\le B_7$ unconditionally, where
+\[
+ B_7=\Bseven.
+\]
+Under explicit generalized Riemann hypotheses (G), the single ternary
+form $\qform$ gives seven positive terms for
+$n>\Nzero=46900\cdot2^{189}-1$. The three main theorems leave the
+finite interval $(B_7,\Nzero]$ open. A separate refinement under a weaker GRH assumption
+uses even residuals and Hecke moments to reach $n\ge56\cdot10^{29}$.
+A kernel-checked finite interval then gives, under that assumption, seven terms for
+all $n\ge1$, with all indices positive for $n\ge251$.
+The larger sieve and the analytic inputs are external to Lean.
+We distinguish these results from the regular-form approach in
+Chen's preprint \cite{chen}.
+
+\section{Statements and scope}\label{sec:statements}
+Let $\N=\{0,1,\ldots\}$ and put
+\[
+ O_j=\frac{2j^3+j}{3},\qquad
+ \Rep_k=\left\{\,\sum_{i=1}^{k}O_{j_i}\ \middle|\ j_i\in\N\,\right\}.
+\]
+Terms may repeat. As $O_0=0$, membership in $\Rep_k$ means that at most
+$k$ positive terms suffice. Pollock's conjecture is $\Rep_7=\N$
+\cite{pollock,brady}. The integer $17$ requires seven terms, since the
+only positive choices at most $17$ are $1$ and $6$.
+
+\begin{theorem}[Unconditional]\label{th:eight}
+Every integer $n\ge1$ belongs to $\Rep_8$. Exactly eight positive
+terms suffice for every $n\ge221$. There are precisely $68$ positive
+integers without such a strictly positive representation, the largest
+being $220$.
+\end{theorem}
+
+The claim about $\Rep_8$ also holds for $0$. Sections~\ref{sec:pairs} and
+\ref{sec:elementary} prove the result without analytic estimates, GRH or
+any external numerical input. Section~\ref{sec:curves} gives an independent
+large-number argument based on \cite[Section~9]{bdsz}. Its weighted
+version in Section~\ref{sec:weighted} reaches $10^{13}$ while keeping
+all eight indices positive.
+
+\paragraph{Hypothesis G.}
+Assume GRH for Dirichlet $L$-functions and for the standard $L$-functions
+of all normalized holomorphic newforms $f$ of weight two, trivial character
+and level dividing $14820$. Also assume GRH for all their quadratic twists
+and their symmetric squares. In the unitary normalization this means that
+all zeros in $0<\Re s<1$ have real part $1/2$. We use the primitive
+automorphic $L$-functions, including the local factors at bad primes.
+For trivial central character $\Ad f=\Sym^2 f$.
+
+Write $\mathrm G_{\rm sf}$ for the restriction to even levels dividing
+$7410$, keeping the same Dirichlet hypothesis. These levels are squarefree.
+G implies $\mathrm G_{\rm sf}$.
+
+\begin{theorem}[Conditional]\label{th:seven}
+Under Hypothesis G, every integer $n>\Nzero$ is a sum of seven positive
+octahedral numbers and hence belongs to $\Rep_7$, where
+\[
+ \Nzero=46900\cdot 2^{189}-1 < 3.68\cdot 10^{61}.
+\]
+\end{theorem}
+
+\begin{theorem}[Unconditional finite computation]\label{th:finite}
+Every integer $1\le n\le B_7$ belongs to $\Rep_7$, where
+\[
+ B_7=\Bseven.
+\]
+The four-term computation has inclusive endpoint $B_4=\Bfour$.
+All seven indices can be chosen positive throughout $251\le n\le B_7$.
+Exactly $85$ positive integers in this finite range $[1,B_7]$ lack
+a seven-positive-term representation. The last is $250$.
+\end{theorem}
+
+Brady \cite[Theorem~3]{brady} proved unconditionally that seven
+\emph{positive} terms suffice for $n>\exp(10^7)$. For scale,
+$10^7/\log(46900\cdot 2^{189})>70500$.
+The comparison concerns the logarithms of the thresholds. Theorem~\ref{th:seven}
+has the same positivity requirement and uses G. The three main theorems
+leave the finite gap $(B_7,\Nzero]$ open for seven terms. In particular
+they give no unconditional conclusion for seven terms on that interval.
+
+\paragraph{Three refinements under G.}
+Estimating four $L$-functions together and using a prime as the
+scale gives seven positive terms for $n\ge10^{44}$ (Theorem~\ref{th:sharp}).
+Since $10^{44}\le B_7$, this covers the range above Theorem~\ref{th:finite}.
+Choosing the even residual in two prescribed classes brings the
+threshold down to $n\ge135\cdot10^{32}$ (Theorem~\ref{th:even}).
+A weighted second-moment argument and a short prime interval give
+$n\ge56\cdot10^{29}$ (Theorem~\ref{th:moment}), with
+$10^7/\log(56\cdot10^{29})>141000$.
+
+The last two thresholds overlap intervals verified entirely by the Lean kernel.
+Their respective endpoints are
+\[
+ \Bbatch\qquad\text{and}\qquad\Bstrict.
+\]
+The full-range conclusions of Corollaries~\ref{cor:conditional}
+and~\ref{cor:short} both require only $\mathrm G_{\rm sf}$.
+
+\paragraph{Prior work.}
+Henriksson \cite{henriksson} gives an extensive finite verification.
+Chen \cite{chen} reports a computer-assisted proof for all $n$,
+including the same sharp positive-index cutoff $251$, using many
+regular ternary forms. Chen's Lean reduction takes regularity
+and a finite cover as inputs. In a companion note we prove the 95
+regularity statements in Lean and check the cover with two independent
+implementations. The gap above concerns just our three main theorems.
+We make no assertion of priority or of a gap in Chen's argument.
+None of our three proofs uses that cover or a table from either work.
+
+The proof of Theorem~\ref{th:seven} separates the additive construction
+from a representation problem for odd integers. We work directly with a
+torus in the Hamilton quaternions. This makes the measure at $2$ and the
+effect of square factors explicit. Section~\ref{sec:waibel} gives a
+separate upper bound for the Petersson norm of the cuspidal theta
+difference. The threshold comes from the torus calculation alone.
+Section~\ref{sec:audit} lists the exact verification boundaries.
+All logarithms are natural. Terminating decimals in inequalities denote
+rational numbers.

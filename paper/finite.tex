@@ -1,0 +1,185 @@
+\section{Finite intervals and the seven-term lower bound}\label{sec:finite}
+\subsection{The full table through one hundred million}
+For $0\le n\le10^8$ we enumerate the sums of three terms in nondecreasing
+order and apply the shift recurrence of Section~\ref{sec:small} four
+times, discarding exponents above the endpoint after each step. Every
+summand is nonnegative and all indices with $O_j\le10^8$ are included.
+Thus both the set and the absence of a bit are meaningful. The table is
+reproduced from scratch by a second implementation starting from $b_0=1$
+and generating $O_j$ by adding two consecutive square pyramids.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$k$ & Count outside $\Rep_k$ & Last missing integer\\
+\midrule
+3&83873999&99999998\\
+4&46431&65285683\\
+5&180&11579\\
+6&12&309\\
+7&0&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exactly $168$ integers in the table need six terms, the largest being
+$11579$. Those needing seven are
+\[
+ 17,\ 35,\ 55,\ 61,\ 73,\ 79,\ 80,\ 200,\ 206,\ 213,\ 225,\ 309.
+\]
+Set $a=65285684$. Lean proves every count and last omission in this
+table. For $k=3,4,5$ a proof generator proposes intermediate natural
+numbers in blocks. The proof of each update is reflexivity, so the
+kernel recomputes shifts, unions and truncations. A set bit corresponds
+to a representation in both directions. For the count of missing values,
+complement within the requested width and group adjacent bits by adding
+their counts, doubling the lane width at each step. At width $32$ the
+integer modulo $2^{32}-1$ equals the sum of its lanes modulo $2^{32}-1$.
+The sum is strictly smaller than this modulus. The kernel checks the
+absence of carries, the count and the last omission. For $k=6,7$ the
+smaller tables and interval extensions suffice.
+
+Starting at $10^8$, Lemma~\ref{lem:interval} keeps the left endpoint $a$
+fixed. The successive steps and right endpoints are
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$k$ & $j$ & Right endpoint in $\Rep_k$\\
+\midrule
+5&4166&48302165586\\
+6&155301&2497122790041287\\
+7&35334988&$\Bkernel$\\
+8&121268167048&1188910550135063535623538391963875\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final endpoint exceeds $10^{31}$, completing the second proof of
+Theorem~\ref{th:eight}. The third row gives seven terms through
+$\Bkernel$ after adjoining the initial interval from
+Section~\ref{sec:small} using two extensions of its five-term row.
+
+\subsection{The larger four-term sieve}
+For $a\le n\le B_4$ the larger verification uses only \emph{positive}
+indices. It need only prove membership, so a subset of the possible
+triples suffices. Define
+\[
+ T=\{O_x+O_y+O_z:1\le x\le y,\ O_x+O_y\le O_z\}.
+\]
+The word array represents the indicator of $T$. At each tile $[l,r)$
+enumerate terms $c=O_z$ with $\lceil l/2\rceil\le c<r$ and all sorted pair
+sums $P=O_x+O_y$ in
+\[
+ [\max(0,l-c),\,\min(c+1,r-c)).
+\]
+The bit at $P+c-l$ in the tile is set. These bounds are equivalent to
+$P\le c$ and $l\le P+c<r$. This also shows that no pair above half
+the segment endpoint is required to construct $T$.
+
+Let $w_i$ be the word for $[64i,64i+63]$ with the low bit first.
+For an index $j\ge1$ write $O_j=64q+r$ with $0\le r<64$.
+The shifted word is
+\[
+ \begin{cases}
+ w_{i-q},&r=0,\\
+ (w_{i-q}\ll r)\ \vee\ (w_{i-q-1}\gg(64-r)),&r>0.
+ \end{cases}
+\]
+Here negative subscripts mean zero, and words are truncated to $64$ bits.
+The cases avoid shifting a machine word by $64$.
+The code processes inclusive segments split at multiples of $2^{30}$.
+The implementation for large endpoints stores each pair in a bucket
+of width $2^{27}$ using a 32-bit offset. If $P=2^{27}i+t$, it sorts
+$t$ within bucket $i$. Its two binary searches select the intersection
+of that bucket with the half-open interval above. Tiles have at most
+$2^{24}$ positions. Storage begins $2^{25}$ positions before the first aligned word of the
+segment, truncated at zero. It therefore includes every required source
+bit for $1\le j\le369$, since $O_{369}\le2^{25}<O_{370}$.
+For each output word, take the union of the shifted words until it contains
+every requested bit. A final mask discards positions outside the interval.
+Any remaining position must be checked by an individual search, or the
+computation fails. The one point resolved separately has the certificate
+\[
+ 172398398=O_{14}+O_{379}+O_{428}+O_{501}.
+\]
+The verification directory contains the source, exact segment endpoints,
+hit counts and fingerprints. Fingerprints facilitate comparisons.
+Coverage follows from the bit tests and the displayed point certificate.
+Lean checks the implication from these tests to four-sum coverage,
+including the cross-word shift and the point certificate. The large run
+itself is external. As a control we also use an implementation allowing
+zero, on the interval from $10^8+1$ to $3\cdot10^{13}$. This control
+is kept separate from the positive-index chain.
+
+\subsection{Three interval extensions}
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+Start with the four positive terms supplied by the sieve for each
+integer in $[a,B_4]$. Write $l,b$ for the current endpoints. With
+$l=a$ and $b=B_4$ initially, repeat the following update three times,
+\[
+ j=\left\lfloor\frac{1+\sqrt{1+2(b-l)}}{2}\right\rfloor,\qquad
+ (l,b)\longleftarrow (l+1,b+O_j).
+\]
+Indeed, translations by $O_1,\ldots,O_j$ start at $l+1$, and the
+largest intervening gap is at most $b-l+1$. This proves the positive
+version of Lemma~\ref{lem:interval}.
+The exact integer comparisons in Lemma~\ref{lem:interval} give
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$k$ & $j$ & Right endpoint with $k$ positive terms\\
+\midrule
+5&$\jone$&$\Bone$\\
+6&$\jtwo$&$\Btwo$\\
+7&$\jthree$&$\Bseven$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This gives seven positive terms on $[a+3,B_7]$.
+As a direct endpoint check, $B_4=O_{302}+O_{981}+O_{7184}+O_{53089}$.
+Adding the terms with the three listed indices gives $B_7$.
+Direct positive-index tables give seven terms on $[251,1509]$ and
+six on $[1509,500000]$, using indices through $13$ and $90$
+respectively. The latter extends with $j=499$ beyond $a+2$.
+For $1\le n\le250$ the unrestricted row already suffices and the
+positive seven-term row with indices through $7$ is exact since
+$O_8>250$. Its $85$ missing entries include $250$.
+\end{proof}
+
+\subsection{Two intervals checked entirely by the kernel}\label{sec:strict}
+For clarity we describe two proofs with no dependence on a transcript.
+They establish four positive terms from $a$ through $10^{10}$ and
+$10^{11}$ respectively. A layer of tiles encodes the assertion
+that every set bit $j$ in a tile of origin $u$ gives a positive-index
+sum for $u+j$. The initial layer consists of the empty sum for zero.
+For a source tile of origin $u$, destination of origin $v$ and new
+term $O_i$ with $i\ge1$, shift the tile by $u+O_i-v$ (right if
+negative). Take unions and truncate to the new width. These operations
+preserve the assertion. The proof generator can drop parts of layers
+or stop on an all-ones tile. The kernel checks the support implications
+and every final mask, so termination of the search alone proves nothing.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Tile width & Layer 1 & Layer 2 & Layer 3 & Final bound\\
+\midrule
+$2^{22}$ &$10^8$ &$480000000$ &$2400000000$ &$10^{10}$\\
+$2^{21}$ &$600000000$ &$2600000000$ &$13500000000$ &$10^{11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three layer bounds are exclusive and the final bounds inclusive.
+The second computation shares its pair supports among $14$ groups
+of triple tiles. It then proves $44$ consecutive four-term intervals.
+The positive greedy steps with
+\[
+ (70479,10802847,20499665322),\quad
+ (223534,61017958,275185716287)
+\]
+give respectively
+\[
+ \begin{aligned}
+ B_{\mathrm{K},1}&=\Bstrict,\\
+ B_{\mathrm{K},2}&=\Bbatch.
+ \end{aligned}
+\]
+Both proofs include the strict seven-term interval from $251$ and
+the unrestricted initial table.

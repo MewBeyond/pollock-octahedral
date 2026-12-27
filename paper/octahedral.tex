@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=29mm,bottom=30mm,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,array,enumitem}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont=texgyrepagella-bold.otf,
+  ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\newfontfamily\chinese{FandolSong-Regular.otf}[Script=CJK]
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{sea}{HTML}{11645F}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Eight octahedral numbers suffice},
+  pdfsubject={An elementary proof and explicit bounds for seven summands},
+  pdfauthor={}]{hyperref}
+\urlstyle{same}
+\input{bounds}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} Eight octahedral numbers suffice}
+\fancyhead[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\sffamily\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .3ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex minus .2ex}{.8ex}
+\setlist{leftmargin=1.7em,itemsep=.18em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\brokenpenalty=10000
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\N}{\mathbb N}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Rep}{\mathcal R}
+\newcommand{\Lat}{\mathcal L}
+\newcommand{\Ord}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nrd}{\operatorname{nrd}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\QQ}{Q'}
+\newcommand{\qform}{15x^2+19y^2+26z^2}
+\newcommand{\Nzero}{N_0^{(7)}}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\credit}{{\chinese 由} \textbf{Gemini 4 Neon} {\chinese 与} \textbf{GPT-6.3 Astra} {\chinese 一起完成}}
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{sea} ADDITIVE NUMBER THEORY}\par
+\vspace{6pt}
+\noindent{\color{ink}\bfseries\fontsize{24}{28}\selectfont Eight octahedral numbers suffice}\par
+\vspace{2pt}
+\noindent{\large An elementary proof and explicit bounds for seven summands}\par
+\vspace{10pt}
+\noindent{\color{sea}\rule{\linewidth}{.8pt}}\par
+\vspace{4pt}
+\input{introduction}
+\input{elementary}
+\input{curves}
+\input{finite}
+\input{reduction}
+\input{lattice}
+\input{periods}
+\input{laplace}
+\input{boundsL}
+\input{poisson}
+\input{joint}
+\input{inert}
+\input{even}
+\input{classes}
+\input{coupling}
+\input{tent}
+\input{walks}
+\input{moments}
+\input{waibel}
+\input{audit}
+\input{references}
+\end{document}

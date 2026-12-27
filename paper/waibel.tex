@@ -1,0 +1,190 @@
+\section{An independent Petersson norm bound}\label{sec:waibel}
+This section evaluates the finite cusp sum for the same form.
+Let $B_0=2\diag(15,19,26)$, with determinant $D=59280$ and level
+$N=29640$, the least positive integer making $NB_0^{-1}$ even integral.
+For a genus member $B'$ write $q_{B'}(x)=x^{\mathsf T}B'x/2$.
+Set $C_{\QQ}=\theta_{B_0}-\theta_{\mathrm{gen}}$, with the usual positive
+genus weights of sum one. Use the unnormalized integral
+\[
+ \langle C_{\QQ},C_{\QQ}\rangle=
+ \int_{\Gamma_0(N)\backslash\mathfrak H}|C_{\QQ}(x+\mathrm i y)|^2
+ y^{3/2}\,\frac{dx\,dy}{y^2}.
+\]
+We show unconditionally that
+\begin{equation}\label{eq:waibel}
+ \langle C_{\QQ},C_{\QQ}\rangle<1890000000 .
+\end{equation}
+
+\subsection{The level and the transformation}
+Here is a derivation that also explains the normalization used in
+the formal proof. Write $B'=2H$. To justify division by two, polarize
+the local isometry modulo $2$. The polarization of $q_{B_0}$ vanishes
+there, so every entry of $B'$ is even. Local isometries combine by the
+Chinese remainder theorem. Evaluating the polarization on images of
+the three coordinate vectors shows that the determinants divide one
+another. Indeed, reduce modulo the absolute value of either determinant
+and take the determinant of the corresponding matrix congruence.
+Consequently $\det H=7410$ by positivity. Put
+\[
+ k(v)=v^{\mathsf T}\operatorname{adj}(H)v,\qquad
+ q_{(B')^{-1}}(v)=\frac{k(v)}{29640}.
+\]
+The first expression is a positive integer for $v\ne0$ since
+$q_{B'}(\operatorname{adj}(H)v)=7410\,k(v)$.
+For the diagonal member the values at the three basis vectors are
+$494,390,285$. Their gcd is one, proving minimality of the level.
+
+Let $M=\left(\begin{smallmatrix}a'&b'\\c'&d'\end{smallmatrix}\right)$
+have determinant one and $c'>0$. For $z=t+\mathrm i y$ with $y>0$, put
+$J=c'z+d'$, $\lambda=2\mathrm i c'/J$ and
+$\mathrm e(s)=\exp(2\pi\mathrm i s)$. Thus $\Re\lambda>0$,
+$\Re(\lambda^{-1})=y/2$ and $Mz=a'/c'-1/(c'J)$. Splitting the theta
+sum by $r\bmod c'$ and applying Poisson to each translate gives
+\begin{align*}
+ \theta_{B'}(Mz)
+ &=\frac{1}{(\sqrt{\lambda})^3\sqrt{7410}}
+   \sum_{v\in\Z^3} G_{B'}(v)
+   \exp\left(-\frac{\pi k(v)}{7410\lambda}\right),\\
+ G_{B'}(v)
+ &=\sum_{r\bmod c'}\mathrm e\left(
+       \frac{a'q_{B'}(r)+v^{\mathsf T}r}{c'}\right).
+\end{align*}
+Here the square root has positive real part.
+Completing squares gives
+\[
+ H=U^{\mathsf T}\diag(r_1,r_2,r_3)U,\qquad r_1,r_2,r_3>0
+\]
+with $U$ upper triangular unipotent. In each variable use
+\begin{align*}
+ &\sum_{n\in\Z}\exp(-\pi a(n+x)^2)\,\mathrm e(s(n+x))\\
+ &\hspace{15mm}=\frac1{\sqrt a}\sum_{j\in\Z}
+   \exp(-\pi(j-s)^2/a)\,\mathrm e(jx),\qquad \Re a>0 .
+\end{align*}
+A shift of the Gaussian by an additional $h$ contributes
+$\mathrm e((j-s)h)$ on the right. Applying this in order gives dual
+coordinates $U^{-\mathsf T}v$ and the constant above because
+$\sqrt{\lambda r_i}=\sqrt\lambda\sqrt{r_i}$.
+The sums converge absolutely. After removing the integer part of
+each shift, $(n+x)^2\ge n^2/2-1$ for $0\le x<1$ gives a uniform
+summable majorant in that variable.
+
+\subsection{Gauss sums before diagonalization}
+We now follow the Poisson argument in Waibel's Lemma~12
+\cite[(17)--(18)]{waibel} and the coset decomposition in (22) there.
+For a matrix in $\SL_2(\Z)$ with first column $(a',c')^{\mathsf T}$,
+we can arrange $c'>0$ in every coset. Negate the matrix if needed.
+When $c'=0$ one has $a'=\pm1$ and left multiplication by
+$\left(\begin{smallmatrix}1&0\\\pm N&1\end{smallmatrix}\right)$
+can make the lower entry positive without changing the coset.
+The transformed series has frequencies $q_{(B')^{-1}}(x)$, $x\in\Z^3$.
+After dividing by $|J|^{3/2}$ the modulus of the multiplier on the
+$x$th term is
+\[
+ \frac{1}{(c')^{3/2}\sqrt{D}}
+ \left|\sum_{v\bmod c'}\exp\left(
+ \frac{2\pi\mathrm i}{c'}\big(a'q_{B'}(v)+v^{\mathsf T}x\big)\right)\right|.
+\]
+On squaring the absolute value of the sum, translation by a difference
+$w$ gives an inner character sum of zero unless $B'w=0\bmod c'$,
+since $(a',c')=1$. The surviving inner sums have modulus $(c')^3$.
+By local equivalence the kernel size is
+\[
+ D_{c'}=\prod_{r\in\{30,38,52\}}\gcd(c',r).
+\]
+Thus each multiplier has modulus at most $\sqrt{D_{c'}/D}$. At $c'=0$
+the same estimate holds with $D_0=D$ by using the original series
+on the subset $x\in B'\Z^3$ of dual coordinates. The constant term
+is identical throughout the genus by equivalence modulo $2c'$ for
+$c'\ne0$, and is one at infinity. It cancels in $C_{\QQ}$.
+
+\subsection{Invariance of the density}
+We give the details for $N\mid c'$. The argument avoids any need to
+choose a common sign for different square-root multipliers.
+If $G_{B'}(v)\ne0$, then $v\in B'\Z^3$. To prove this, translate the
+summation variable by
+\[
+ w=2(c'/N)\operatorname{adj}(H)e_j.
+\]
+Here $B'w=c'e_j$ and $q_{B'}(w)=(c'^2/N)k(e_j)$ is divisible by $c'$.
+The translation multiplies the sum by $\mathrm e(v^{\mathsf T}w/c')$,
+so $14820$ divides the $j$th coordinate of $\operatorname{adj}(H)v$.
+Varying $j$ proves the assertion, since $B'\operatorname{adj}(H)=14820I$.
+
+For $v=B'u$ the change of variable $r\mapsto r+d'u$ gives
+\[
+ G_{B'}(0)=\mathrm e(d'q_{B'}(u)/c')G_{B'}(B'u).
+\]
+As $k(B'u)=29640\,q_{B'}(u)$, the phase cancels the corresponding
+factor in the dual exponential. Thus
+$\theta_{B'}(Mz)/|J|^{3/2}$ is $\theta_{B'}(z)$ times a common scalar
+of modulus at most one. This holds also for $C_{\QQ}$.
+Consequently the density $|C_{\QQ}(z)|^2 y^{3/2}$ cannot increase
+under $M$. Negation of the matrix handles $c'<0$ and periodicity
+handles $c'=0$. Applying the same inequality to the inverse proves
+invariance. The resulting integral over the modular domain therefore
+depends only on the right coset $\Gamma_0(N)M$.
+
+\subsection{A uniform bound on the nonconstant Gaussian}
+On the usual fundamental domain $y\ge\sqrt3/2>y_0=43/50$.
+The nonzero dual frequencies are at least $1/N$ since
+$N(B')^{-1}$ is even integral. Apply Poisson summation once more,
+this time to the positive Gaussian at $y_0$. We obtain
+\begin{align*}
+ \sum_{x\ne0}e^{-2\pi y q_{(B')^{-1}}(x)}
+ &\le e^{-2\pi(y-y_0)/N}
+   \sum_{x\in\Z^3}e^{-2\pi y_0q_{(B')^{-1}}(x)}\\
+ &= e^{-2\pi(y-y_0)/N}\sqrt D\,y_0^{-3/2}
+   \sum_{x\in\Z^3}e^{-2\pi q_{B'}(x)/y_0}.
+\end{align*}
+The primal minimum in the norm $\sqrt{q_{B'}}$ is at least one.
+For $k\ge1$ reduce vectors of squared norm $k$ modulo
+$r=1+\lfloor2\sqrt k\rfloor$. Two different vectors $u,v$ with the
+same reduction would have $q_{B'}(u-v)\ge r^2>4k$. But the
+parallelogram law gives $q_{B'}(u-v)=4k-q_{B'}(u+v)\le4k$.
+The reduction is injective. Hence the number of such vectors
+is at most $r^3\le(1+2\sqrt k)^3\le27k^2$.
+Since $2\pi/y_0>7.3$ and $e^{7.3}>1400$, the nonconstant primal sum
+is at most
+\[
+ 27\sum_{k\ge1} k^2\,1400^{-k}
+ =\frac{27\cdot1400\cdot1401}{1399^3}<\frac1{50}.
+\]
+The triangle inequality, using weights of sum one for the genus average,
+now bounds the transformed cuspidal difference by
+\[
+ 2\sqrt{D_{c'}}\,y_0^{-3/2}(51/50)e^{-2\pi(y-y_0)/N}.
+\]
+
+\subsection{The exact coset sum}
+Cosets correspond to primitive bottom rows modulo $N$ up to scaling
+by units. For $d'=(c',N)$ the multiplicity is
+\[
+ m(d')=\frac{N\varphi(d')\varphi(N/d')}{d'\varphi(N)} .
+\]
+To see that every primitive row $(x,y)$ lifts, fix $c'=x+N$ for
+$0\le x<N$. Lift $y\bmod d'$ to a unit modulo $c'$ by surjectivity
+of the reduction on units. The Chinese remainder theorem gives an
+integer congruent to that unit modulo $c'$ and to $y$ modulo $N$.
+Complete the resulting coprime row by B\'ezout. Two such matrices
+represent the same coset precisely when their rows differ by a unit
+modulo $N$, as is seen by multiplying one by the inverse of the other.
+There are $\varphi(N/d')$ choices for the first entry,
+$N\varphi(d')/d'$ for the second, and a free action of the unit group.
+These local counts multiply. For each odd $p\mid N$, the two counts
+are $p,1$ and the two kernel sizes are $1,p$. At $2$, with the valuation
+of $d'$ equal to $0,1,2,3$, the counts are $8,2,1,1$ and the kernel
+sizes are $1,8,16,16$. Therefore
+\[
+ \sum_{d'\mid N}m(d')=80640,\qquad
+ \sum_{d'\mid N}m(d')D_{d'}=56\cdot16\cdot3705=56D.
+\]
+The fundamental domain has horizontal width at most one, and
+\[
+ \int_{y_0}^\infty e^{-4\pi(y-y_0)/N}y^{-1/2}\,dy
+ \le\int_0^\infty e^{-4\pi u/N}u^{-1/2}\,du
+ =\frac{\sqrt N}{2}<87 .
+\]
+Squaring the bound and summing the integrals gives
+$4\cdot56D(50/43)^3(51/50)^2\cdot87<1890000000$, as asserted.
+In particular no implicit constant from an asymptotic norm estimate
+is needed.

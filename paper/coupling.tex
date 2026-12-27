@@ -1,0 +1,157 @@
+\subsection{Conductor and prime powers for the even residual}
+Return to the notation of the joint estimate in
+Section~\ref{sec:poisson}. Use $y=\log\Delta$ and $S=\log s$
+in what follows. The coefficient of $\log q_f$ in the
+archimedean cost is
+\[
+ \frac{\log 2}{\log121}+R_*\ge0.15 .
+\]
+Put $\mathcal S=\{p\mid A:p\nmid q_f\}$, the spherical bad places.
+Since $q_f\prod_{p\in\mathcal S}p\mid 2A$, the bound
+\eqref{eq:cost} improves to
+\[
+ 0.46+0.211y-0.15(8.90-\log A)-0.15\sum_{p\in\mathcal S}\log p,
+\]
+using $\log7410>8.90$. We incorporate the last term in the
+corresponding local bounds below.
+
+\paragraph{Two and the special representations.}
+The dyadic prime power traces at $n=2^k$ for the standard and adjoint
+factors are $n^{-1/2}$ and $1/n$. Subtract $c/n$ from the previous
+Steinberg bound on that power. For an odd bad prime of Steinberg type
+the contribution at $k=1$, including $\log b_p$, is at most
+\[
+ \max\left\{\log(2(1-1/p)) + a'/\sqrt p,\,
+            \log(2(1+1/p)) - a/\sqrt p\right\}-c/p .
+\]
+At higher powers keep only the upper bound $a'/\sqrt n$.
+Use the square-root intervals from Section~\ref{sec:poisson} except
+in the displayed maximum, where $1/\sqrt p$ lies between $j/1000$
+and $(j+1)/1000$. The logarithms in order are bounded by $u/1000$
+and $v/1000$. The last column includes all powers and rounds each
+upper bound upwards to a nonnegative multiple of $10^{-6}$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $j$ & $u$ & $v$ & Sum in millionths\\
+\midrule
+2 & \multicolumn{3}{c}{untwisted} &240319\\
+3 &577&288&981&657812\\
+5 &447&471&876&714950\\
+13&277&614&768&725839\\
+19&229&640&745&720961\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $\log(2(1+1/p))\le v/1000$ is checked by
+$(2(p+1))^{1000}10^{6v}\le p^{1000}2718281^v$.
+For spherical $p=5,13,19$ subtract $0.15\log p$ from the bounds
+on $Z_p$ above. This gives the required respective bounds
+$0.74,0.73,0.73$ for either type.
+
+\paragraph{Spherical at three.}
+Write $a,b,c$ for the lower endpoints at $k=1$ and $d,e,f$ at $k=2$.
+The trace at $k=2$ is $x^2-2$, where $x$ is the first trace.
+With $\eta(3)=0$, the lower-endpoint expression for the two powers is
+\[
+ F_3(x)+ax-c(x^2-1)+d(x^2-2)-f((x^2-2)^2-1).
+\]
+Keep the interval errors of Section~\ref{sec:poisson} throughout.
+Subdivide the first chord at $-7/4$. Use the five heights
+$2.704,2.112,1.265,0.694,0.350$ in increasing order of the nodes.
+Indeed $\rho\le0.8661$ at three
+and the first two heights dominate $\log(20000/1339)$ and
+$\log(160000/19373)$. For each successive chord for $F_3$, use
+$\lambda=2,0,-3/2,-1$ respectively and
+$-(x^2-2)^2\le\lambda^2-2\lambda(x^2-2)$.
+Set $z=d-2f\lambda$. If the chord is $\alpha+\beta x$ the resulting
+quadratic is bounded by
+\[
+ \alpha+(c-z)+\frac{(a+\beta)^2}{4(c-z)}+f(1+\lambda^2)-z,\qquad c-z>0 .
+\]
+The maximum of the four bounds saves at least $0.308$ relative
+to the sum of the previous two unrounded allowances. Indeed, using
+the rational intervals above and subtracting this maximum from the
+old first chord maximum plus $f+J(d,f)$ gives more than $0.30996$.
+Thus the bad-prime total at three is at most
+$1.197-0.308-0.15\log3<0.73$ for the spherical type. This also bounds
+the special type by the table.
+
+\paragraph{Good primes three, five, seven and eleven.}
+For such a prime use the same two sets of lower endpoints. Put
+$\epsilon=\eta(p)\in\{-1,0,1\}$. For $\epsilon=0,1$ we can replace
+the first maximum in \eqref{eq:goodcost} by
+$\max\{c+J(a,c),-c+J(a+b,c)\}$.
+For $\epsilon=-1$ we have $\eta(p^2)=1$ and second trace $x^2-2$.
+Drop the nonpositive term $-f(x^2-2)^2$ in the sum, obtaining
+\[
+ 3c-f-2(d+e)+J(a-b,c-d-e),\qquad c>d+e.
+\]
+The following table gives lower bounds on the amounts saved by
+either rule. In the first case subtract the replacement from the
+old first maximum. In the second subtract the displayed bound from
+the sum of the two old maxima. The interval errors cancel.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$p$ & 3 & 5 & 7 & 11\\
+\midrule
+$\epsilon=0,1$ &0.53&0.30&0.18&0.058\\
+$\epsilon=-1$ &0.61&0.26&0.14&0.058\\
+Retained saving &0.50&0.25&0.14&0.055\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are exact rational comparisons, reproduced in
+\lean{even.py}. The Lean checks use the retained row directly.
+
+\paragraph{Putting the bounds together.}
+The odd good-prime budget decreases to $6.85-0.945$.
+At a prime of $A$ give back its retained saving, remove the old
+$G_p$ and add the new bad-prime bound. The same sum in millionths as
+before gives lower bounds $1.247,0.701,0.257,0.182$ on $G_p$ in order,
+and $Z_3\le1.197$. Thus the net correction is at most
+$W(-0.017,0.289,0.473,0.548)$. In particular, the rebate for
+spherical $p\mid A$ has already been used.
+
+\begin{proof}[Proof of Proposition~\ref{prop:even}]
+The period bound from the preceding calculation is
+\begin{align*}
+ \log |P_i|^2
+ &\le 0.95+0.46+0.241+6.85-0.945-0.289y\\
+ &\quad -0.15(8.90-\log A)+W(-0.017,0.289,0.473,0.548)
+\end{align*}
+for nonzero periods. The Hecke estimate \eqref{eq:sharph} applies
+unchanged since $s$ is odd and coprime to $A$. We now have
+\[
+ y+2S=\log(2m/3705)+2\log A\ge43+2\log A .
+\]
+For $P_i h_i\ne0$ substitution, with the same bounds for $2\log H$
+and $\log A$, gives
+\begin{align*}
+ \log\left(H^2|P_i h_i|^2/\kappa_A\right)
+ &\le -4.386 -\log\kappa_A\\
+ &\quad+W(0.30648,1.39420,3.11732,2.46968)\\
+ &\le -0.34832 .
+\end{align*}
+For the last comparison use $\log3\ge1.09$, $\log7\ge1.94$ and
+$\log26\ge3.25$. The largest of the sixteen upper bounds occurs at
+$A=3705$. This proves \eqref{eq:even-target} for all square factors
+and gives the required orbit point. It completes the proof of the
+proposition and hence of Theorem~\ref{th:even}.
+\end{proof}
+
+\begin{corollary}\label{cor:conditional}
+Under $\mathrm G_{\rm sf}$, every integer $n\ge1$ belongs to $\Rep_7$.
+For $n\ge251$ all seven terms can be taken positive.
+The exceptional set for exactly seven positive terms consists of
+$85$ positive integers, the largest being $250$.
+\end{corollary}
+\begin{proof}
+By Section~\ref{sec:strict} we have verified the assertion up to
+\[
+ B_{\mathrm{K},2}=\Bbatch>135\cdot10^{32}.
+\]
+Apply Theorem~\ref{th:even} above
+that endpoint. The finite list through $250$ is exhaustive.
+\end{proof}

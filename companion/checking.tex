@@ -1,0 +1,704 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=29mm,bottom=30mm,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,array,enumitem}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont=texgyrepagella-bold.otf,
+  ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\newfontfamily\chinese{FandolSong-Regular.otf}[Script=CJK]
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{sea}{HTML}{11645F}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Checking a seven-term cover},
+  pdfsubject={Two traversals of an octahedral covering argument},
+  pdfauthor={}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} Checking a seven-term cover}
+\fancyhead[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\sffamily\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .7ex minus .3ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex minus .2ex}{.8ex}
+\setlist{leftmargin=1.7em,itemsep=.18em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\brokenpenalty=10000
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\credit}{{\chinese 由} \textbf{Gemini 4 Neon} {\chinese 与} \textbf{GPT-6.3 Astra} {\chinese 一起完成}}
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{sea} COMPANION NOTE \enspace / \enspace ADDITIVE NUMBER THEORY}\par
+\vspace{6pt}
+\noindent{\color{ink}\bfseries\fontsize{23}{28}\selectfont Checking a seven-term cover}\par
+\vspace{2pt}
+\noindent{\large Chen's construction with 95 verified regular forms}\par
+\vspace{10pt}
+\noindent{\color{sea}\rule{\linewidth}{.8pt}}\par
+\vspace{5pt}
+\noindent\textbf{Abstract.}
+Chen Yanxi \cite{chen} gives a computer-assisted solution of Pollock's
+octahedral problem. We rederive a finite sufficient condition and test it
+with two new implementations. The common idea is to lift three simple
+roots over $\Z_3$ and to separate their later digits. One traversal uses
+a Taylor expansion at one root, the other the product of all three linear
+factors. Both use integer acceptance tests, including at the corners of
+the real boxes. We prove regularity for all 95 forms in Lean.
+The proof uses four small determinants, 88 certified transfers and
+a quaternion construction for the difficult residue classes.
+We extend the regularity proof to all 102 entries of Jones and Pall's
+Table~I. The sharp uniform multiplier for a test modulo $C_0 n$ is
+$120$ for the 95 forms and $840$ for the full table.
+We also test a reduced cover with 81 forms. For either cover the Lean
+implication has just one premise, a finite covering test. Its
+verification runs outside Lean and uses neither GRH nor the large
+four-term sieve in the main paper.
+
+\section{What is being checked}
+Write $O_j=(2j^3+j)/3$ for $j\ge0$. We are interested in the following
+two conclusions, allowing repetitions.
+\begin{enumerate}[label=(\roman*)]
+\item Every integer $n\ge1$ is a sum of at most seven positive $O_j$.
+\item Exactly seven positive terms suffice for every $n\ge251$.
+Among positive integers there are exactly 85 exceptions to this stronger
+condition, with last exception $250$.
+\end{enumerate}
+The assertions, the use of regular diagonal forms and the idea of
+replacing parameters by three roots are due to the construction in
+\cite{chen}. We test its 95 forms and a subfamily, with compatible rescalings.
+We neither import its local tables nor use its verification logs.
+Our lower cutoff, geometrical grid, precision schedule and traversal
+statistics below refer to the present verification.
+
+\begin{theorem}\label{t}
+Either of the following suffices for (i) and (ii).
+\begin{enumerate}
+\item The finite test in Section~\ref{sec:finite} with the 95 forms of
+Section~\ref{sec:profiles}.
+\item The same test with the 81 forms in Section~\ref{sec:regularity}.
+\end{enumerate}
+\end{theorem}
+\noindent We prove both sets of regularity statements below. The
+finite covering premise is explicit in each Lean theorem. The
+two versions share the initial interval and arithmetic reduction.
+
+For the small end we use the kernel theorem \lean{Pollock.kernel\_positive}
+from the main project. Its range is
+\[
+  251\le n\le 5743135375240498142992904298156.
+\]
+The corresponding padded theorem covers $1$ through the same endpoint.
+These follow by direct positive-index tables and three extensions of a
+four-term interval ending at $10^{10}$. The exact test for $1\le n\le250$
+can also be reproduced by starting with $P_0=\{0\}$ and iterating
+$P_{i+1}=(P_i+\{O_j:1\le j\le7\})\cap[0,250]$ seven times, since
+$O_8>250$. For the padded version adjoin zero at each step.
+It will suffice to handle $n\ge2^{100}$.
+
+\section{From one index to three squares with coefficients}
+For a sorted triple $f=(f_1,f_2,f_3)$ of positive integers write
+\[
+ F_f(x)=\sum_i f_i x_i^2,\qquad
+ a=f_1,\qquad U=\sum_i f_i,\qquad C=\sum_i f_i^3.
+\]
+With $u,T>0$ define
+\begin{equation}\label{eq:M}
+ M=\frac{n-O_u-2\sum_i O_{f_iT}}{4T}.
+\end{equation}
+If $M$ is an integer with $0\le M<a^3T^2$ and $F_f(x)=M$, then
+$f_i x_i^2\le M<f_i^3T^2$ gives $|x_i|<f_iT$. The six indices
+$f_iT\pm x_i$ and the index $u$ work by the identity
+\[
+ O_{t+x}+O_{t-x}=2O_t+4t x^2.
+\]
+Strictness of the upper bound ensures positivity even at the endpoints.
+
+\subsection{Dyadic choice and translation}
+Put $R=2^{32}$, $\alpha=(3n/2)^{1/3}$ and take $S=Rs$ to be
+the largest power of two with $16S^3\le3n$. It exists with $s$ a
+positive integer for $n\ge2^{100}$. Then $2\le Y=\alpha/S<4$.
+The map $x\mapsto 2x^3+x$ permutes the residues modulo $8S$.
+Indeed it is the identity modulo two and has odd derivative, so each
+successive binary digit is determined uniquely. Since three is a unit,
+there is a unique integer
+\[
+ X\in[\alpha,\alpha+8S),\qquad O_X=n+8S e
+\]
+with $e$ integral. Here $e\ge0$ since $X\ge\alpha$. Thus
+$Z=(X-\alpha)/S\in[0,8)$. For the finite test use integer coordinates
+$y=\lfloor RY\rfloor$, $z=\lfloor RZ\rfloor$.
+
+We take $v=2^d$ with $0\le d\le31$, $w=R/v$, $W=ws=S/v$,
+$q=3^b$ with $0\le b\le17$, and
+\[
+ T=qW,\qquad u=X-jW,\qquad j\equiv 2U\pmod4 .
+\]
+In particular $j$ is even. Expanding \eqref{eq:M} and cancelling $W$ gives
+\begin{equation}\label{eq:N}
+ 12qM=D:=-24ve+j(6X^2+1)-2Uq-6Xj^2W+(2j^3-4Cq^3)W^2 .
+\end{equation}
+The integer $D$ is meaningful for arbitrary residues $s,X,e$, without
+requiring an integer $n$ corresponding to them.
+
+\subsection{Four corners suffice}
+A box in integer coordinates has lower left corner $(y_0,z_0)$ and
+side length $l$. We test over the whole closed box. Set $t=qw$ and
+require
+\begin{align}
+ f_3 t&\le4R,\qquad z_0+l\le jw<y_0+z_0, \label{eq:corn1}\\
+ y_0^3-(y_0+z_0+l-jw)^3 &\ge 2Ct^3+2^{46}, \label{eq:corn2}\\
+ (y_0+l)^3-(y_0+l+z_0-jw)^3 &\le (2C+6a^3)t^3 .\label{eq:corn3}
+\end{align}
+On this box $0\le jw-RZ<RY$. The difference
+$r^3-(r-h)^3$ is increasing in both variables for $0\le h\le r$.
+Thus \eqref{eq:corn2} and \eqref{eq:corn3} are the two adverse corners.
+They imply $0<u\le4S$ and
+\[
+ 2CT^3+2^{46}s^3\le\alpha^3-u^3\le(2C+6a^3)T^3 .
+\]
+As $0<u+2UT\le28S<2^{47}s^3$, substituting into
+$12TM=2(\alpha^3-u^3-2CT^3)-u-2UT$ proves both required
+inequalities on $M$. This also proves the test on each closed unit
+subcell. Endpoints shared by adjacent boxes cause no loss.
+
+\section{Which local information suffices?}\label{sec:profiles}
+Use the sorted primitive diagonal triples $g$ in Jones and Pall
+\cite[Table~I, p.~190]{jp}, omitting $(1,12,36)$ and all six triples
+with a coefficient divisible by seven. The remaining 95 triples are
+given explicitly in \lean{Forms.lean}. Their coefficients have no
+prime divisors outside $\{2,3,5\}$. We use only that $F_g$ is regular,
+i.e., that a positive integer represented over each $\Z_p$ is
+represented integrally. The real condition is automatic.
+
+Take $h\mid 2^8 3^5$. We say $(g,h)$ is compatible with $f$ if
+a permutation of $f$ satisfies $f_i c_i^2=h g_i$ for positive
+integers $c_i$. Thus every integral value of $hF_g$ is a value of
+$F_f$. For each of the columns below let $D_p=p^{m+1+\epsilon}$.
+\[
+\begin{array}{c|ccc}
+ \toprule
+ p&2&3&5\\\midrule
+ m&8&5&1\\
+ \epsilon&3&1&1\\
+ D_p&4096&2187&125\\
+ \bottomrule
+\end{array}
+\]
+For $0\le i\le m$, let $E_{g,h,p,i}$ consist of the residues modulo
+$p^i$ all of whose lifts modulo $D_p$ occur as $hF_g$ modulo $D_p$.
+Multiplication by a unit square preserves this set, by scaling the
+three variables and using the inverse scaling for the reverse direction.
+
+\begin{lemma}\label{lem:loc}
+Let $M\ge0$ be integral. Suppose a single compatible pair $(g,h)$
+works for all three primes in the sense that
+$M\bmod p^{i_p}\in E_{g,h,p,i_p}$ for some $0\le i_p\le m_p$.
+Then $F_f$ represents $M$.
+\end{lemma}
+\begin{proof}
+The zero vector handles $M=0$. Otherwise at a given prime
+write $M=p^r a_0$ with $p\nmid a_0$. Choose $r'=r$ if $r\le m+1$,
+and otherwise reduce $r$ by an even number to $m$ or $m+1$.
+Then $p^{r'}a_0\equiv M\bmod p^{i_p}$. The all-lifts condition gives
+an integral vector whose value under $hF_g$ agrees with $p^{r'}a_0$
+modulo $p^{r'+\epsilon}$. Their ratio is a unit equal to one modulo
+$p^\epsilon$. It is a square in $\Z_p$ by Hensel's lemma at one,
+including for $p=2$ since $2^{-3}<|2|_2^2$. Rescale the vector by
+the appropriate square root and $p^{(r-r')/2}$.
+
+For $p>5$ put the last coordinate equal to one modulo $p$. The
+remaining equation asks for an intersection of two translates or
+dilates of the squares in $\F_p$, each of size $(p+1)/2$. The last
+coordinate has unit derivative, so the representation lifts.
+It follows at every prime that $h\mid M$ locally, hence integrally.
+Cancel $h$, apply regularity to $M/h$ and use compatibility.
+\end{proof}
+
+\paragraph{Generating the profiles.}
+Enumerate square divisors of each $h g_i$ independently and sort the
+three quotients. Keep primitive $f$ with $f_3\le\min(360,16 f_1)$.
+There is no need to use every possible shape. For fixed $f$, binary
+precision $\lambda$ and residue $a_2$, ternary precision $\mu$ and
+residue $a_3$, store the following subset of $\F_5$ as five bits:
+\begin{equation}\label{eq:mask}
+ \bigcup_{\substack{(g,h)\ {\rm compatible}\\
+        a_2\in E_{g,h,2,\lambda},\ a_3\in E_{g,h,3,\mu}}}
+ E_{g,h,5,1}.
+\end{equation}
+Union is taken \emph{after} the first two conditions. In particular
+a hit at five has the same witness at two and three. The row at
+$(f,2^\lambda+a_2)$ is indexed by $3^\mu+a_3$. Zero entries and
+unused positions are harmless. With empty families discarded there
+are 1226 shapes and 83 different rows including the zero row.
+The smaller list yields 1155 shapes and again 83 rows.
+
+\input{regularity}
+\input{switches}
+\input{table}
+
+\section{The finite assertion}\label{sec:finite}
+Take all integers $2R\le y<4R$, $0\le z<8R$ and all triples
+$(s,X,e)$ modulo
+\[
+ P=12\cdot3^{17}\cdot 2^8 3^5 5=482013075594240,\qquad (s,15)=1.
+\]
+In particular, the $s$ in the test need not be dyadic.
+For each such input we seek parameters $f,v,w,q,j$ as above,
+satisfying \eqref{eq:corn1}--\eqref{eq:corn3} at $(y,z)$ with $l=1$,
+and $0\le\lambda\le8$, $0\le\mu\le5$ and residues
+$(a_2,a_3,a_5)$ modulo $(2^\lambda,3^\mu,5)$ such that
+\begin{align}
+ D&\equiv12q\,a_2          &&\pmod{4\cdot 2^\lambda},\label{eq:2}\\
+ D&\equiv12q\,S^2 a_3     &&\pmod{3q\cdot 3^\mu},\label{eq:3}\\
+ D&\equiv12q\,S^2 a_5     &&\pmod{5},\label{eq:5}
+\end{align}
+with $a_5$ present in \eqref{eq:mask}. In Lean, \lean{Search}
+allows any positive $v,w$ with $vw=R$, $q\mid3^{17}$ and any
+nonnegative $j$ satisfying the displayed tests. Our more restricted
+search suffices. All three moduli divide $P$, and $D$ is polynomial
+in the integer inputs.
+
+\begin{proof}[Proof of Theorem~\ref{t}]
+Apply the test to the grid cell and reduced residues of the actual
+input. By \eqref{eq:2} and \eqref{eq:3}, both $4$ and $3q$ divide $D$.
+They are coprime, hence $M=D/(12q)$ is integral. The geometric bounds
+give $0\le M<a^3T^2$. Now cancel four in \eqref{eq:2}, and $3q$
+in \eqref{eq:3}, before removing unit factors. We obtain
+\[
+ M\equiv a_2\bmod 2^\lambda,\qquad
+ M\equiv S^2 a_3\bmod 3^\mu,\qquad M\equiv S^2 a_5\bmod 5.
+\]
+Since $S$ is a unit at three and five, the square invariance of the
+profiles and Lemma~\ref{lem:loc} apply. Regularity follows
+from Propositions~\ref{prop:regular} and~\ref{prop:allforms}. The construction following
+\eqref{eq:M} gives seven positive terms. Together with the
+kernel-checked lower interval this proves both assertions.
+\end{proof}
+
+\section{Reducing the residue space}
+The enumeration does not loop over $P^3$ inputs. The separate
+descriptions below contain the image of every allowed input. Testing
+all combinations, even combinations which cannot occur, is safe.
+
+\subsection{Two and five}
+For a precision cap $c=6$ or $8$ take
+$\lambda=\min(c,d+1,33-d)$ and $A=6X^2+1\bmod 2^{c+1}$.
+There are 12 possible $A$ at the lower cap and 44 at the higher.
+Since $2^{32-d}\mid W$ and $j$ is even, the terms $24ve$,
+$6Xj^2 W$ and $(2j^3-4Cq^3)W^2$ vanish modulo
+$4\cdot2^\lambda$. Indeed their valuations are at least
+$3+d,\,35-d,\,2+2(32-d)$, respectively. Also $jA-2Uq$
+is a multiple of four. Thus \eqref{eq:2} holds on taking
+\[
+ a_2=\frac{jA-2Uq}{4}\,(3q)^{-1}\pmod{2^\lambda}.
+\]
+The extra digit in $A$ suffices since $2\mid j$.
+
+At both odd primes put
+\[
+ H=X/S,\qquad \sigma=S^{-2},\qquad L=-8e/S^2,\qquad
+ \Phi(r)=3L+(\sigma+6H^2)r-6Hr^2+2r^3.
+\]
+Writing $J=j/v$ and $\eta=q/v$, the exact identity is
+\begin{equation}\label{eq:phi}
+ D/S^2=v\Phi(J)-2Uq\sigma-4Cq\eta^2 .
+\end{equation}
+At five divide this expression by $12q$. It suffices to run through
+the 50 states $(\sigma,H,L)\in\{1,4\}\times\F_5^2$. The other
+program instead takes $S=1,2$ up to simultaneous sign of $S,X$,
+and $X,e$ arbitrary modulo five. Changing both signs preserves
+$D/S^2$. It evaluates \eqref{eq:M} directly with $n=O_X-8Se$.
+Each program pulls \eqref{eq:mask} back to a 50-bit mask using
+$(v,q,U,C,j)\bmod5$, whose first two components are nonzero.
+
+\subsection{Three simple roots}
+Modulo three, $\sigma=1$ and $\Phi(r)=r-r^3$, with derivative one.
+Let $\rho_i$ be the unique root in $i+3\Z_3$ for $i=0,1,2$.
+By Vieta,
+\begin{equation}\label{eq:vieta}
+ 3H=\sum_i \rho_i,\qquad
+ \sigma=2\sum_{i<k}\rho_i\rho_k-6H^2,\qquad
+ \Phi(r)=2\prod_i(r-\rho_i).
+\end{equation}
+We may test all triples of roots in these three residue classes.
+No converse parametrization of the input triples is needed.
+For a chosen root $\rho$, use only candidates
+\[
+ j\equiv v\rho+2Uq\bmod 3q,\qquad j\equiv2U\bmod4.
+\]
+The step is $12q$. Put $t=(j-v\rho)/q$ and $\xi=\rho-H$.
+Then $t\equiv2U\bmod3$, and $t^3\equiv 2C\bmod3$ as
+$C\equiv U\bmod3$. Expand $\Phi(\rho+\eta t)$ in \eqref{eq:phi}.
+For $m=D/(12q S^2)$ this gives
+\begin{equation}\label{eq:taylor}
+ 4m=\frac{t-2U}{3}\sigma+2t\xi^2+2\eta t^2\xi
+                   +2\eta^2\frac{t^3-2C}{3}.
+\end{equation}
+The right side is integral over $\Z_3$ even at $b=0$.
+Alternatively if $\rho',\rho''$ are the two other roots, then
+\begin{equation}\label{eq:product}
+ 6m=t(J-\rho')(J-\rho'')-U\sigma-2C\eta^2 .
+\end{equation}
+Equation \eqref{eq:taylor} shows the numerator in \eqref{eq:product}
+is divisible by three. In both programs $a_3=m\bmod3^\mu$,
+which is exactly \eqref{eq:3}.
+
+\paragraph{Precision.}
+A node at depth $k$ knows its root modulo $3^{k+1}$.
+A candidate first becomes available at $k=b$. At $k\ge b$ one
+knows $t$ modulo $3^{k-b+1}$. With all three roots shared through
+depth $r$, one knows $H$ modulo $3^r$. In fact $\sigma$ is known
+modulo $3^{r+1}$ by the factor six in \eqref{eq:vieta}. Thus either
+calculation determines $m$ to precision
+$\mu=\min(k-b,r,5)$. In \eqref{eq:taylor} the two divisions by three
+use one extra digit of $t$. In \eqref{eq:product} they are replaced
+by a single division by six using an extra digit of both other roots
+and of $\sigma$. Consequently the residue at a fixed precision is
+valid for all descendants. The case $\mu=0$ still tests integrality
+at three and uses the entire local image condition at precision zero.
+
+\section{Exhaustion and replay}
+\subsection{Boxes}
+Split $[2,4)\times[0,8)$ into 128 strips of width $2^{-6}$ and
+512 columns of that width. At level $i$ the integer side of a square
+is $R/2^i$. Start at $i=6$ with each of the 12 derivative residues.
+Use only candidates satisfying all corner tests on the \emph{whole}
+square. A successful test closes it. Otherwise bisect each coordinate,
+retaining all four subboxes. On moving from level nine to ten replace
+each coarse derivative class by \emph{all} fine classes reducing to it.
+Ten coarse classes have four lifts and two have two lifts.
+Both programs abort if a failure survives level 18 or if the total
+area for any of the 44 classes in a strip is incorrect.
+For \lean{roots.cpp} an approximate cube root proposes an integer
+which is corrected and bracketed by exact cubes. For
+\lean{products.cpp} two binary searches give the allowed interval
+of displacements. Both check integer endpoint inequalities before use.
+
+\paragraph{The integer endpoints.}
+Here is an explicit check that the two window algorithms impose the
+same inequalities. Fix $f,q,v$ with $f_3t\le4R$. With the notation
+of Section~2 write
+\[
+ d_0=jw-z_0,\qquad L_0=2Ct^3+2^{46},\qquad
+ U_0=(2C+6a^3)t^3 .
+\]
+The displacement ranges from $d_0-l$ to $d_0$. If $L_0>y_0^3$ the
+lower test is impossible. Otherwise define
+\begin{align*}
+ A_0&=y_0-\left\lfloor (y_0^3-L_0)^{1/3}\right\rfloor,\\
+ B_0&=\min\left\{y_0-1,\,
+ y_0+l-\left\lceil
+ \big(\max\{0,(y_0+l)^3-U_0\}\big)^{1/3}\right\rceil\right\}.
+\end{align*}
+By monotonicity, \eqref{eq:corn1}--\eqref{eq:corn3}
+are equivalent to $A_0+l\le d_0\le B_0$. In particular $A_0>0$,
+and the term $y_0-1$ enforces strict positivity of the seventh
+index. The integer interval for $j$ is therefore
+\[
+ \left\lceil\frac{z_0+l+A_0}{w}\right\rceil\le j\le
+ \left\lfloor\frac{z_0+B_0}{w}\right\rfloor .
+\]
+For an independent implementation let $V(y,c)$ be the largest
+integer $h\in[0,y]$ for which $y^3-(y-h)^3\le c$.
+Binary search gives $A_0=1+V(y_0,L_0-1)$ and
+$B_0=\min\{y_0-1,V(y_0+l,U_0)\}$. The subtraction of one in
+the first call retains equality in \eqref{eq:corn2}. Both programs
+intersect the resulting interval with the progression of step $12q$.
+Empty intersections contribute no candidate.
+
+\paragraph{Area check.}
+In units of the level 18 grid, one strip has area
+$512\cdot 4^{18-6}=2^{33}$. In the integer coordinates of
+Section~2 this is $(R/64)(8R)=2^{61}$. The programs use these
+two units respectively. A box closed at a coarse derivative class
+contributes its area to every fine class lying over it. The area
+test checks the accounting. Disjoint interiors and exhaustiveness
+follow from the initial partition and subdivision into four children.
+
+\clearpage
+\subsection{The ternary recursion}
+Fix a square and a derivative class. A state is one of the 50 choices
+at five. A hit for a state means an admissible candidate with its
+profiles verified at all three primes. Candidate records depend on a
+single root prefix through depth $b$ and can be shared. Their masks at
+$\mu>0$ are recomputed with the current common digits. We describe the
+invariant which justifies the pruning.
+
+\begin{enumerate}
+\item At a common node of depth $r$, start with the still possible
+states inherited from the parent. Delete hits from the three roots.
+Test new candidates with $b=r$ at $\mu=0$ and earlier candidates
+at the newly available precision. Each deletion is valid for
+every extension by the precision calculation.
+\item Optionally hold the shared digits fixed. For one coordinate
+extend its root through a ternary tree, keeping $\mu\le r$. At every
+vertex delete hits as before. On reaching the depth limit or a search
+budget, return all remaining states as possible failures. Otherwise
+return the union of possible failures over the three extensions.
+Induction on the remaining depth proves that this set contains
+every state for which some extension avoids all the tested hits in
+this coordinate. A state already in the union can be skipped in
+the other branches.
+\item Apply this operation successively to the three coordinates.
+The result contains every state that could fail for an extension
+of the \emph{triple}: such a state must survive every coordinate.
+No independence assumption about the original inputs is required.
+Once a candidate has reached precision $r$, the same test covers
+all its descendants in this operation. Thus only ancestors with
+$k-b\le r$ need to be visited at depth $k$.
+\item An empty mask proves success. Otherwise, if permitted, extend
+the common node by all $3^3$ choices of the next three digits. Require
+all 27 children to succeed. Any unresolved stop in this common tree
+is a failure for this square and triggers spatial subdivision.
+\end{enumerate}
+
+The root prefixes initially are $0,1,2$ modulo three.
+Both programs share at most five further digits. The first attempts
+the separate extension at depth four, the second already at three.
+The maximum permitted $b$ on levels $6,7$ is 12 or 13, respectively,
+on levels $8,9$ it is 14 or 15, and later 17 for both programs.
+A single-root tree stops at depth $b_{\max}+r$. Any of the search
+restrictions can omit candidates. This can only leave more states
+to be resolved. In particular a budget cannot create a success.
+
+\subsection{Cross-checks}
+The first program adds sets of square residues by cyclic shifts.
+For the second, \lean{profiles.py} forms the product of three integers
+$\sum_{r} 2^{32r}$, one sum per coefficient over its distinct square
+residues $r$ modulo $D_p$. A coefficient of the polynomial product
+is at most $D_p^2<2^{32}$, so there is no carry. Fold its support
+modulo $D_p$, rescale by $h$, and project the excluded residues
+to each smaller precision. This also checks the two literal form
+lists against the parametrized expansion of Table I.
+
+\lean{compare.py} expands the row codes and compares
+$1226\cdot511\cdot364\cdot5=1140204520$ Boolean entries.
+It compares all 64000 pullback masks at five against a direct
+evaluation and tests 132408 candidate evaluations against integer
+octahedral differences. The last check is a sample, using every
+shape, all $b$ and all six ternary precisions. These comparisons
+are repeated with the smaller set, giving
+$1155\cdot511\cdot364\cdot5=1074173100$ entries, the same 64000
+masks and 124740 candidate evaluations.
+
+\clearpage
+\paragraph{Arithmetic bounds.}
+All geometric comparisons use signed 128-bit integers for the cubes
+and products. In particular $f_3 t\le4R$ gives
+$(2C+6a^3)t^3\le12(4R)^3<2^{106}$.
+The index $j<12v$ and the prefix introducing it is less than $3q$.
+Thus $v\rho<2^{31}3^{18}<2^{60}$ there. Corrections to $t$
+multiply a prefix difference divided by $q$ by a residue of $v$
+less than $729$. Even bounding that difference by $3^{23}$ is
+safe in 64 bits. In the product calculation each of the three small
+factors has magnitude at most $728$, $U\le1080$ and $\sigma<729$
+after reduction. The intermediate product fits a signed 32-bit
+integer. Terms with an unreduced cube in the Taylor calculation
+use signed 64-bit arithmetic. The builds use signed-overflow traps.
+
+\subsection{Recorded results}
+For each list, both programs finished all 128 strips without
+an unresolved box. The counts refer to a geometric square together
+with its current derivative class. The next table gives the numbers
+of boxes tested and of boxes closed without splitting. A visit is a
+call to a local test, including revisits. The two programs allocate
+root prefixes differently. The last column gives maximum ternary
+depth. All four runs reached spatial level ten.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+Forms & Method & Tested & Closed & Prefixes & Visits & Depth\\
+\midrule
+95 & Taylor & 4\,997\,772 & 3\,952\,623 & 1\,025\,767\,616 & 13\,187\,111\,531 & 21\\
+95 & Product & 3\,475\,300 & 2\,803\,085 & 1\,457\,483\,770 & 8\,125\,520\,559 & 20\\
+81 & Taylor & 6\,032\,660 & 4\,747\,810 & 1\,527\,660\,386 & 19\,138\,730\,732 & 21\\
+81 & Product & 4\,109\,464 & 3\,278\,874 & 2\,143\,888\,792 & 11\,170\,160\,539 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+The CSV files give one record per strip and level. They suffice to
+audit accounting and compare replays. They do not contain the
+successful candidates. Reproducing the search requires running
+the code. The programs share the reduction, form choices and pruning
+principle, so they are complementary checks of one argument.
+Regularity for both lists has been proved above.
+
+\subsection{A check by hand}
+Take $n=2^{100}+2$ and $s=1$. The first two coordinates and
+translated index are
+\[
+ y=12388829474,\qquad z=11975160243,\qquad X=24363989718.
+\]
+Here $O_X-n=8R\cdot243717139623382042087$.
+Use $f=g=(1,1,1)$, $h=1$, $v=8$, $q=9$ and $j=30$.
+These give $u=8257862358$, $T=4831838208$ and
+\[
+ M=22817735359840093210<T^2 .
+\]
+The three roots modulo 27 are $24,10,11$ in order of initial residue.
+With $\rho=24\bmod27$, $v\rho+2Uq\equiv30\bmod27$.
+Also $A=345\bmod512$ and the profiles can use $\lambda=4$,
+$\mu=0$, $a_2=10$, $a_3=a_5=0$. At two every lift has
+valuation one, so passes the three-square test. At both odd primes
+the form is unimodular. An explicit representation is
+\[
+ M=4776791319^2+201132^2+118795^2 .
+\]
+It gives the seven indices
+\[
+\begin{gathered}
+ 9608629527,\quad 55046889,\quad 4832039340,\quad 4831637076,\\
+ 4831957003,\quad 4831719413,\quad 8257862358 .
+\end{gathered}
+\]
+The module \lean{Companion.Example} checks this leaf, its local
+profiles, and the seven-term sum in Lean. It uses no external coverage
+or regularity input.
+
+\clearpage
+\section{The Lean boundary}
+The main project contains three increasingly concrete formulations in
+the namespace \lean{Pollock.Companion}. It proves
+\[
+ \text{\lean{Board}}\ \Longrightarrow\ \text{\lean{Search}}\ \Longrightarrow\
+ \text{\lean{Cover}}.
+\]
+The last proposition uses the residue of $M$ modulo $2^8\cdot3^5\cdot5$.
+The middle one is Section~\ref{sec:finite}. The first uses only
+128 by 512 initial squares, 44 derivative classes and 50 states at
+five. It calls for a finite tree of hits, allowing spatial quartering,
+cyclic permutation of the roots and ternary subdivision of one root
+at a time. Rotating between three such subdivisions gives the
+27-way split. The \lean{Keeps} lemmas prove the union and
+intersection rules on the sets of possible failures, including the
+skipping of previously returned bits.
+
+For clarity, let $x,y,z$ here denote the three \emph{root prefixes}
+as integers, with the candidate attached to $x$. Put
+$H_0=(x+y+z)/3$ and $\sigma_0=2(xy+yz+zx)-6H_0^2$.
+A leaf uses $q\mid j-vx$ and the division-free test
+\[
+ 2(j-vx)(j-vy)(j-vz)-2Uq\sigma_0v^2-4Cq^3
+       -12q a_3v^2\equiv 0\pmod{q3^{\mu+1}} .
+\]
+This is \eqref{eq:product} cleared of denominators. It needs
+$b+\mu+1$ digits for $x$ and $\mu+1$ for the other roots, since the
+first factor contributes $q$. The sum of the prefixes is divisible
+by three and $\sigma_0$ is correct through $\mu+1$ digits as above.
+These are exactly the checks in \lean{Packet}. The formalization
+includes Hensel lifting, both local evaluations, the precision
+lemmas, corner transfer, and the deduction of an admissible
+integral residual and seven positive indices.
+
+For the 95 forms, the three results \lean{board\_seven},
+\lean{board\_positive} and \lean{board\_exceptions} in
+\lean{Pollock.Switch} require only \lean{Companion.Board}.
+The corresponding results in \lean{Pollock.Gram} require only
+\lean{Gram.Board} for the 81 forms.
+The two regularity theorems, \lean{Switch.jonesPall} and
+\lean{Gram.verified}, are closed proofs. The C++ executions,
+generation of profile tables and correspondence of machine words
+to tree leaves remain external. No hash or logged success flag is
+used as a proof term. The eight-term proof in the main paper needs
+none of these external inputs.
+
+\section{Certificates for individual integers}
+One need not rerun either cover to prove an instance. A certificate
+has four triples $f,g,k,c$ and four scalars $T,u,h,b$, all over the
+nonnegative integers. The checker asks that $g$ belong to Table~I,
+$f$ be sorted, $k$ be a permutation of $f$, and $k_ic_i^2=hg_i$.
+The remaining conditions include $u>0$ and
+\[
+ n=O_u+2\sum_{i=1}^3 O_{f_iT}+4Thb,\qquad
+ hb<f_1^3T^2 .
+\]
+Finally $b$ must pass the bounded test of Section~6 for $g$.
+Indeed $F_g$ then represents $b$. Scaling the coordinates by $c_i$
+and permuting gives a representation of $M=hb$ by $F_f$.
+Section~2 now gives seven positive terms. This is \lean{Table.seven}.
+It takes only $n$, the certificate and the proof that its tests
+succeed. Separately, \lean{Table.from\_board} proves that either
+finite covering premise gives existence of a certificate for each
+$n\ge2^{100}$.
+
+\clearpage
+\paragraph{How to find one.}
+For $T=2^a3^d$ in the search let $P(x)=2x^3+x$. The congruence
+$P(x)\equiv3n\bmod12T$ has one binary root and three ternary
+roots, by the unit derivatives. Combine them by the Chinese remainder
+theorem. Translating each class by $-2TU$ gives exactly the possible
+$u$ for integral $M$, since
+\[
+ P(x-2TU)+2\sum_iP(f_iT)-P(x)
+ =-12TUx^2+24T^2U^2x+4T^3(C-4U^3)
+\]
+is divisible by $12T$. Here $C\equiv U^3\bmod3$.
+The program \lean{certificate.py} uses the scales of Section~2
+and the compatible shapes of Section~3 before the profile filters.
+For each class it starts with the largest positive $u$ giving
+$M\ge0$ if one exists, then steps down by $12T$ until the strict
+upper bound fails. It tries the compatible $h$ dividing $M$
+and tests $b=M/h$ directly. This produces a proof of existence,
+without computing the three coordinates of $F_g$. Below $2^{100}$
+the generator uses the kernel interval instead.
+
+\paragraph{A boundary example.}
+Use $B_7$ from the main paper and set $n=B_7+1$.
+The following data use the $L=1$ regularity argument.
+\begin{align*}
+ f&=(4,9,9), & g&=(1,16,16),\\
+ k&=(9,4,9), & c&=(1,6,4),\\
+ T&=44530220924928, & u&=16017787949027,\\
+ h&=9, & b&=4035610162193287740189930929 .
+\end{align*}
+The result is \lean{Table.next\_integer}. At the threshold $N_0^{(7)}$
+of the main paper, \lean{Table.threshold} uses $(1,8,64)$. At
+$N_0^{(7)}+1$ the proof in \lean{Table.above\_threshold} uses
+$(1,3,36)$. Each proof is unconditional and independent of the
+cover. These three checks concern individual integers.
+
+\medskip
+\noindent\credit
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{chen} Chen Yanxi. \emph{A finite covering proof of Pollock's
+octahedral number conjecture}.
+\href{https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.1.0}
+{Preprint and verification files, version 1.1.0}.
+\bibitem{jp} B. W. Jones and G. Pall.
+\emph{Regular and semi-regular positive ternary quadratic forms}.
+Acta Math. \textbf{70} (1939), 165--191.
+\href{https://doi.org/10.1007/BF02547347}{doi:10.1007/BF02547347}.
+\bibitem{tg} J. P. Traverso Gianini.
+\href{https://github.com/jtraverso/three-squares-gauss-legendre/tree/783ec66b0db2ff2acf75cc2cd22a9e69737411b5}
+{Lean formalization of the Gauss--Legendre three-square theorem},
+in particular \lean{ThreeSquaresLib.Arith}.
+\end{thebibliography}
+\end{document}

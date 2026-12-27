@@ -1,0 +1,44 @@
+// Compiled by compare.py in place of the main function of roots.cpp.
+// Dump all profile bytes and the inverse-image masks, then answer
+// deterministic, one-candidate queries with the production traversal.
+#include <iostream>
+int main(int argc, char** argv) {
+  need(argc==1 || argc==2);
+  if(argc==2){need(string_view(argv[1])=="--reduced");reduced=true;}
+  std::ios::sync_with_stdio(false);
+  std::cin.tie(nullptr);
+  setup();
+  init5();
+  std::cout<<rows.size()<<" "<<shapes.size()<<"\n";
+  for(const auto& row:rows) {
+    for(auto x:row)std::cout<<int(x)<<" ";
+    std::cout<<"\n";
+  }
+  for(const auto& s:shapes) {
+    for(auto x:s.f)std::cout<<x<<" ";
+    for(auto x:s.code)std::cout<<x<<" ";
+    std::cout<<"\n";
+  }
+  for(int v=1;v<5;v++)for(int q=1;q<5;q++)for(int u=0;u<5;u++)
+  for(int c=0;c<5;c++)for(int j=0;j<5;j++){
+    for(int m=0;m<32;m++) std::cout<<five[v][q][u][c][j][m]<<" ";
+    std::cout<<"\n";
+  }
+  int f,d,b,cap,A,H,sigma,mu;
+  i64 j,root;
+  while(std::cin>>f>>d>>b>>cap>>A>>j>>root>>H>>sigma>>mu){
+    need(f>=0 && size_t(f)<shapes.size() && 0<=d && d<=31 && 0<=b && b<=B);
+    need(0<=mu && mu<=K && 0<=root && root<P[b+mu+1] && (cap==6 || cap==8));
+    Bands test;
+    test[b].push_back({j,j,&shapes[f],d});
+    Cover cover(test,A,cap,b,2000);
+    bits live=all5;
+    Node *p=nullptr;
+    for(int i=0;i<=b+mu && live;i++){
+      p=cover.get(p,int(root/P[i]%3));
+      live=cover.leftover(p,H,sigma,mu,live);
+    }
+    std::cout<<(all5^live)<<"\n";
+  }
+  return 0;
+}

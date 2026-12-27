@@ -1,0 +1,116 @@
+\section{The complete first table of Jones and Pall}\label{sec:full}
+We record a consequence of the same argument. This section verifies
+the entries of the table. It makes no assertion about forms outside
+the table. Neither covering computation uses the additional entries.
+
+\begin{proposition}
+Every one of the 102 triples in Table~I of \cite{jp} is regular.
+For this list, the least positive multiplier in the single-modulus
+criterion of Proposition~\ref{prop:single} is $840$.
+\end{proposition}
+\begin{proof}
+Beyond the 95 entries, $(1,12,36)$ was proved in the course of
+the argument for $(1,48,144)$. For the other six use
+$B(X,Y,Z)=X^2+Y^2+21Z^2$. The reduction and construction of
+Section~\ref{sec:regularity} at determinant 21 give regularity of
+$B$ using just the places $2,3,7$.
+
+For a triple $g$ in the next table, let $n>0$ be represented by
+$F_g$ to arbitrary precision at these three places. The third
+column satisfies $B(X,Y,Z)=kF_g(x,y,z)$ identically.
+\begin{center}
+\begin{tabular}{rcl}
+\toprule
+$g$ & $k$ & $(X,Y,Z)$\\
+\midrule
+$(1,1,21)$ & 1 & $(x,y,z)$\\
+$(1,21,21)$&21 & $(21y,21z,x)$\\
+$(1,9,21)$ & 1 & $(x,3y,z)$\\
+$(3,7,63)$ & 7 & $(7y,21z,x)$\\
+$(3,3,7)$  & 3 & $(3x,3y,z)$\\
+$(3,7,7)$  & 7 & $(7y,7z,x)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently $kn=B(X,Y,Z)$ for some integers $X,Y,Z$.
+Since $-1$ is a nonsquare modulo both $3$ and $7$, each prime
+dividing $k$ divides both $X$ and $Y$. Write $X=ka$ and $Y=kb$.
+Then
+\[
+ n=k(a^2+b^2)+(21/k)Z^2.
+\]
+Only rows three and four still require an extra divisibility.
+In those rows the local condition gives $n\equiv0,1\bmod3$,
+whereas if both $a,b$ were units, $n\equiv2\bmod3$.
+Interchange $a,b$ as needed to have $3\mid b$. All six rows can
+now be inverted integrally. This proves the regularity assertion.
+See \lean{Table.regular} for the local ring formulation.
+
+Thus powers of $2,3,5,7$ suffice throughout Table~I. The unit square
+argument now gives the single modulus $840n$ and any multiple.
+Conversely, a universal multiplier $C_0$ is divisible by $120$
+by Proposition~\ref{prop:single}. If $7\nmid C_0$, take
+$g=(1,21,21)$ and $n=241$. The residue $3$ of $n$ modulo $7$
+is a nonsquare. But one can choose $t\ge0$ with
+$241(1+C_0t)\equiv1\bmod7$, and the same congruence already
+holds modulo $120$. As before $g$ represents this larger number,
+giving a false positive modulo $C_0n$. This proves optimality.
+The formal results are \lean{Table.single} and \lean{Table.optimal}.
+\end{proof}
+
+\subsection{A test with at most 432 residue triples}
+There is no need to enumerate residues modulo $840n$. For $n>0$
+and $g=(a_1,a_2,a_3)$ in Table~I, take $p=2,3,5,7$ in turn.
+Write $v=v_p(n)$, and let $e=3$ at two and $e=1$ elsewhere.
+For each $\max(0,v-e-1)\le r\le v$ try
+\[
+ x_i=p^{d_i}u_i,\qquad
+ d_i=\max\{0,\lceil(r-v_p(a_i))/2\rceil\},\qquad
+ u_i\in
+ \begin{cases}
+ \{0,1,2\}&p=2,\\
+ \{0,\ldots,(p-1)/2\}&p>2.
+ \end{cases}
+\]
+Accept this prime if some trial satisfies
+\[
+ F_g(x)\equiv n\pmod{p^{r+e}},
+ \qquad \min_i v_p(a_ix_i^2)=r,
+\]
+where $v_p(0)=+\infty$. The number of trials over the four primes
+is at most $5\cdot3^3+3(2^3+3^3+4^3)=432$. This counts triples,
+not bit operations. The target zero is represented separately.
+
+\begin{proposition}
+A positive integer is represented by $F_g$ if and only if all four
+primes are accepted.
+\end{proposition}
+\begin{proof}
+If a trial succeeds, write a minimal term as $p^r b$, $p\nmid b$.
+The required change in this term is $p^{r+e}c$. Multiplying its
+coordinate by a square root of $1+p^e c/b$ in $\Z_p$ supplies an
+exact solution. This uses the unit square criterion also at two.
+
+Conversely, reduce a $p$-adic solution to nonnegative integer
+coordinates modulo $p^{v+e}$. Their sum of weighted squares $N$
+has valuation $v$. If the smallest term valuation is $s$, then
+$s\le v$. Multiply every coordinate by $p^j$, where
+$j=\max\{0,\lfloor(v-s-e)/2\rfloor\}$. Now $r=s+2j$ lies in the
+prescribed range. When $j>0$, both $p^{2j}N$ and $n$ vanish
+modulo $p^{r+e}$. When $j=0$ the congruence holds by construction.
+Divide each coordinate by $p^{d_i}$ and replace the quotient by
+a listed $u_i$ with the same square modulo $p^e$. This preserves
+each term modulo $p^{r+e}$ and hence also the minimum valuation.
+This proves the local equivalence. Regularity at the four places
+gives the result. See \lean{Table.local\_iff} and \lean{Table.bounded}.
+\end{proof}
+
+The same local equivalence applies to scaled triples. In the profile
+test, one may require acceptance for every nonzero lift in the
+specified class. Indeed, a successful full profile gives a local
+solution for each such lift by the lifting argument, and conversely
+a local solution reduces to the required congruence. This is
+\lean{Table.profile\_iff}. The program \lean{digits.py} reproduces
+all $95\cdot54\cdot3=15390$ local profiles by this method, including
+scalings later discarded. For the 102 forms it also agrees with
+direct integer sums at every target from 0 to 4096.

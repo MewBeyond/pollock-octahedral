@@ -1,0 +1,22 @@
+# Local build products
+.lake/
+font-cache/
+__pycache__/
+*.py[cod]
+*.olean*
+*.ilean
+*.o
+*.obj
+*.exe
+*.pdb
+/sieve
+/dense
+/sweep
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex*
+*.fls
+*.fdb_latexmk

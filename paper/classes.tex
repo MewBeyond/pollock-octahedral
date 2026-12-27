@@ -1,0 +1,135 @@
+\subsection{The dimension in the spectral expansion}\label{sec:class-count}
+Write $X'_A$ for the new class set and $h_A$ for its cardinality.
+We use $H_0,H$ as in Section~\ref{sec:lattice}, so the new mass is
+$H_0/24$. Apply \eqref{eq:no-line} directly to the full stabilizer.
+With $J_A=3$ for $5\mid A$ and $J_A=1$ otherwise, this gives
+\begin{equation}\label{eq:marked}
+ \mu(x)^{-1}\le H/J_A,\qquad h_A\le H/J_A.
+\end{equation}
+
+We need a more precise dimension only when $247=13\cdot19$ divides
+$A$. Here is a direct count. Let $w=2^{\omega(A)}$, where $\omega$
+counts distinct prime factors. At each $p\mid A$ orient the edge by
+specifying its first vertex. Having chosen all first vertices and all
+ordinary vertices, use class number one to move them to the base
+vertices. We are left with tuples
+\[
+ \mathcal T=\prod_{p\mid A}\mathbb P^1(\F_p)
+\]
+under the group of $24$ base rotations. For $T\in\mathcal T$ let
+$\Gamma(T)$ be the full rational stabilizer of its \emph{unoriented}
+edges, with the ordinary vertex conditions elsewhere. Then
+\begin{equation}\label{eq:trace}
+ 24w h_A=\sum_{T\in\mathcal T}|\Gamma(T)|.
+\end{equation}
+To see this, take one unoriented class with stabilizer $\Gamma$.
+Its $w$ choices of orientations break up into $\Gamma$-orbits.
+An orientation with stabilizer $\Gamma_o$ gives $24/|\Gamma_o|$
+based tuples, each with full stabilizer of order $|\Gamma|$.
+Summing gives $24w$ for that class.
+
+Instead count the right hand side of \eqref{eq:trace} by rational
+elements. Take a primitive integral Hurwitz representative $\gamma$
+of norm $k$ and trace $t$. At an ordinary odd vertex primitivity
+gives determinant valuation zero. At an edge write $X$ for the
+matrix of $\gamma$ and $J$ for a basis of the index-$p$ lattice,
+with determinant $p$. Modulo $p$ its columns are a vector spanning
+the chosen line $\ell$ and zero. The two lattices are represented by
+$I,J$. The following tests are up to change of integral basis on
+the right.
+\begin{itemize}
+\item If $X$ fixes both endpoints then $\det X$ is a unit and
+$\bar X\ell=\ell$. Conversely this line condition says that
+$J^{-1}XJ$ is integral, and its determinant is a unit.
+\item For exchange the tests are $X=JB$ and $XJ=pC$ with
+$B,C\in\GL_2(\Z_p)$. Indeed the first homothety factor is a unit
+by primitivity, and the second has valuation one by determinants.
+Equivalently $v_p(k)=1$, the image of $\bar X$ is contained in
+$\ell$ and $\bar X$ kills $\ell$. For the converse,
+$J^{-1}X$ and $p^{-1}XJ$ are integral by the two line conditions
+and both determinants are units.
+\end{itemize}
+The exchange condition forces $p\mid t$. At two the norm cannot be
+divisible by four by the integral basis calculation in
+Section~\ref{sec:lattice}, and even norm forces even trace. Thus
+$k\mid 2A$ and, since $2A$ is squarefree, $k\mid t$.
+Conversely for these two divisibilities all ordinary vertex
+conditions hold, and the edge tests reduce to invariance of $\ell$
+under $\bar X$. Indeed, at a prime dividing $k$, $\bar X$ is
+nonzero nilpotent, and its only invariant line is its kernel and
+image. A rational rescaling between representatives of squarefree
+norm has square equal to a quotient of squarefree integers. Hence
+the norms are equal and the scale is $\pm1$.
+
+Put $j=t^2/k$. The identity gives $j=4$ and contributes
+$\prod_{p\mid A}(p+1)$. The case $j=2$ is order four, already
+excluded at $19$. The inequalities $k\mid t$, $t^2\le4k$ and
+$4\nmid k$ leave precisely the following possibilities for positive
+trace,
+$(k,\tr\gamma)=(1,2),(1,1),(2,2),(3,3)$, with the third pair
+eliminated at $19$. For $j=0$ there are $r_3(k)/2$ projective
+elements of norm $k$, where $r_3$ counts signed ordered representations
+by three squares. They are precisely the pure elements.
+
+If $p\mid k$ the image of the base vertex is a unique neighbor.
+It gives a stabilized edge because the square is scalar for a pure
+quaternion. For $p\nmid k$ there are $1+(\frac{-k}{p})$ stabilized
+neighbors, by the two distinct eigenlines over the algebraic closure.
+Thus the total involution contribution is
+\[
+ I_A=\frac12\sum_{k\mid 2A} r_3(k)
+   \prod_{\substack{p\mid A\\p\nmid k}}
+    \left(1+\left(\frac{-k}{p}\right)\right).
+\]
+
+It remains to count $j=1,3$. Primitivity and squarefreeness give
+respectively $(k,\tr\gamma)=(1,1)$ and $(3,3)$ after choosing the
+sign. The second case requires $3\mid A$. In each case the three
+pure coordinates are independently $\pm1/2$. At $p\ne3$ in the
+tuple the discriminant is $-3$, so there are two neighbors if
+$p=13,19$ and none if $p=5$. At $3$ in the norm-one case there is
+one eigenline. The reduction is nonscalar, since the pure part has
+norm $3/4$ of valuation one. In the norm-three case the square is
+$3(\gamma-1)$ with $\nrd(\gamma-1)=1$, so the unique adjacent image
+is interchanged with the base vertex. Thus the combined contribution
+is $8w$ if $5\nmid A$ and zero otherwise.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$A$ & $w$ & Identity & $I_A$ & $j=1$ & $j=3$ & $h_A$\\
+\midrule
+247  & 4 & 280  & 264  & 32 & 0 & 6\\
+741  & 8 & 1120 & 928  & 32 & 32 & 11\\
+1235 & 8 & 1680 & 816  & 0  & 0 & 13\\
+3705 &16 & 6720 & 2496 & 0  & 0 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries can be obtained using two loops through
+$0\le x\le\sqrt k$ and $0\le y\le\sqrt{k-x^2}$, testing the remaining
+square and counting signs. The independent check in \lean{even.py}
+enumerates doubled coordinates with their parities and uses the
+characteristic polynomial modulo each prime. The formal calculation
+uses the same characteristic polynomials. It counts both signs for
+the pure elements and doubles the entries of positive trace. The
+four resulting counts, before division by $48w$, are
+$1152,4224,4992,18432$.
+
+Define
+\[
+ \kappa_A=
+ \begin{cases}
+ 26 & 247\mid A,\ 5\mid A,\\
+ 7  & 247\mid A,\ 5\nmid A,\\
+ J_A& 247\nmid A .
+ \end{cases}
+\]
+In all cases $\kappa_A(h_A-1)\le J_A H$ by the table and
+\eqref{eq:marked}. Hence in place of \eqref{eq:target} it suffices
+to prove
+\begin{equation}\label{eq:even-target}
+ H^2 |P_i h_i|^2 <\kappa_A .
+\end{equation}
+Indeed, for a nonempty sum the squared error in \eqref{eq:expand}
+is strictly less than $(H/J_A)(h_A-1)\kappa_A/H^2\le1$.

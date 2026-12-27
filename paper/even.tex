@@ -1,0 +1,102 @@
+\section{Removing the parity line}\label{sec:even}
+A further reduction in the analytic threshold allows a smaller finite
+calculation. There are two changes. First we choose the dyadic part of
+the residual, so that the full group at two can be used. Then we count
+the classes that enter Cauchy--Schwarz and couple two prime powers in
+the explicit formula.
+
+\begin{theorem}[Even residuals]\label{th:even}
+Under $\mathrm G_{\rm sf}$, every integer $n\ge135\cdot10^{32}$ is a sum of seven
+positive octahedral numbers.
+\end{theorem}
+
+\subsection{A shorter prime interval at the required scale}
+Let $n\ge135\cdot10^{32}$ and set
+\[
+ x=(n/50580)^{1/3},\qquad y=1.023x,\qquad d=2+243n^2,\qquad L=\log y.
+\]
+We have $x\ge x_0=6400000000$, $22.5<\log x_0<22.6$,
+$4d\le 2.5\cdot10^{12}x^6$ and hence $\log(4d)\le7.3\log x$.
+For $v=(y/x_0)^{1/4}\ge1$ one has $L\le22.6+4(v-1)\le22.6v$.
+Consequently $\sqrt y=80000v^2\ge156 L^2$.
+
+Use the same two prime ideal counts as in Lemma~\ref{lem:inert}.
+Retain both negative terms in \cite[Corollary~1.4]{gm}. The error
+for degree $h$ and absolute discriminant at most $D$ is bounded by
+\[
+ E'(D,h)=\sqrt y\left[
+ \left(\frac1{2\pi}+\frac{5.8-(\log L)/\pi}{L}\right)\log D+
+ \left(\frac L{8\pi}+3-\frac{\log L}{2\pi}\right)h+0.3+\frac{13.3}L\right].
+\]
+The coefficient of $\log D$ is positive since $L/2-\log L>0$.
+As $\log L>3$, the two coefficients are at most $0.376$ and
+$0.04L+2.525$. Therefore
+\[
+ 2E'(1,1)+E'(4d,2)
+ \le\sqrt y\left(0.376\cdot7.3L+4(0.04L+2.525)+2.7\right)
+ \le3.48\sqrt y\,L .
+\]
+At most eight primes above $x$ divide $d$. If all the remaining primes
+in $(x,y]$ split, then
+\[
+ \frac{23y}{1023L}\le M\le 3.48\sqrt y\,L+16.
+\]
+This is impossible since $23\cdot156/1023>3.48+16/2000$ and
+$\sqrt y\,L>2000$. By Lemma~\ref{lem:cubicroot} we obtain a prime $p$
+with $47240p^3\le n\le50580p^3$ and a solution of $P(u)\equiv3n\pmod p$.
+
+\subsection{Three representatives}
+As before choose $1\le u\le8p$, now with $O_u\equiv n-C(p)\pmod{8p}$.
+Take $u_j=u+8pj$ for $j=0,1,2$. The three numbers
+\[
+ m_j=\frac{n-C(p)-O_{u_j}}{4p}
+\]
+are even integers, since $3$ is invertible modulo $8p$. For $j=0,1$,
+\[
+ 3(m_j-m_{j+1})=12u_j^2+2+8(12pu_j+32p^2)\equiv12u^2+2\pmod8 .
+\]
+The step modulo eight is thus constant and equal to $2$ or $-2$.
+Three distinct even residues must meet $\{2,4\}$. Choose such an $m$.
+From $u_j\le24p$ and the window for $p$ we have
+\[
+ 9\cdot10^{21}\le230p^2\le236p^2-12\le m<3375p^2.
+\]
+The same six paired indices as in Section~\ref{sec:reduction} now prove
+Theorem~\ref{th:even} given the next proposition.
+
+\begin{proposition}\label{prop:even}
+Assume $\mathrm G_{\rm sf}$. Every $m\ge9\cdot10^{21}$ with $m\equiv2$ or $4\pmod8$
+is represented by $\QQ$.
+\end{proposition}
+
+\subsection{The modified orbit}
+Write $m=2b r$, where either $b=1$ and $r\equiv1\pmod4$ or $b=2$
+and $r$ is odd. In this section $b$ denotes this dyadic parameter.
+Use \eqref{eq:shape} for $r=gts^2$ with $A=3705/g$, but now take
+\[
+ K=\Q(\sqrt{-bAt}),\qquad \Delta=4bAt.
+\]
+If $b=1$ then $At\equiv gt\equiv r\equiv1\pmod4$ since
+$gA=3705\equiv1\pmod4$. If $b=2$, $At$ is odd. Thus $bAt$
+is squarefree, $-\Delta$ is fundamental and $2$ ramifies in $K$.
+In both cases $bAt$ is represented by three squares.
+
+Use the orbit and the Hecke average of Section~\ref{sec:orbit} with
+$|\xi|^2=bAt$, and take the full group $G(\Q_2)$ at two. The conditions
+at odd places are unchanged. All dyadic conjugations preserve the
+unique maximal order and hence its pure lattice. If the target has
+positive mass, we get $V\in\Z^3$ with $|V|^2=bAt s^2$ and
+$A\mid V\cdot I,V\cdot J,V\cdot K_0$. Now $2gV$ satisfies
+\eqref{eq:lattice} and has norm $7410m$.
+
+The only dyadic transfer is untwisted Steinberg. The quadratic twist
+has trivial Euler factor at two since the character is ramified of
+conductor exponent two or three. Its conductor exponent there is
+twice that of the character. The normalized multiplier is again
+$b_2=1$, with $|\Delta|_2^{1/2}$ retained. Formula~\eqref{eq:toric}
+holds verbatim with this new $\Delta$. The possible levels satisfy
+$q_f\mid2A\mid7410$ and the conductors of the twist and adjoint
+are $\Delta^2$ and $q_f^2$ respectively. Indeed the odd local
+parameters are spherical or special, and every special prime
+ramifies in $K$. These facts also follow place by place from the
+conductor calculations in Section~\ref{sec:boundsL}.

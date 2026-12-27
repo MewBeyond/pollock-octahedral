@@ -1,0 +1,202 @@
+\section{Two free indices and three pairs}\label{sec:pairs}
+Write $P(X)=2X^3+X$ and $T_x=x(x+1)/2$. The identity
+\begin{equation}\label{eq:gap}
+ O_{j+1}-O_j=2j(j+1)+1=4T_j+1
+\end{equation}
+both proves integrality by induction and gives $O_j\equiv j\pmod4$.
+Oddness of the polynomial extends the congruence to integral arguments.
+
+Let $p=2r+1>0$ be odd and write $D_p=p(p^2+5)/2$. Direct expansion gives
+\begin{align}
+ 6(O_{r+1+x}+O_{r-x})&=p(p^2+5)+24pT_x,\label{eq:onepair}\\
+ \sum_{i=1}^3(O_{r+1+x_i}+O_{r-x_i})
+   &=D_p+4p\sum_{i=1}^3 T_{x_i}.\label{eq:pairs}
+\end{align}
+Replacing $x$ by $-1-x$ exchanges the paired indices. We may take
+$x\ge0$.
+
+\begin{lemma}[Pair reduction]\label{lem:pair}
+Suppose $u,v\in\N$ and
+\[
+ D_p+O_u+O_v\equiv n\pmod{4p},\qquad
+ D_p\le n-O_u-O_v\le p^3+2p.
+\]
+Then $n\in\Rep_8$.
+\end{lemma}
+\begin{proof}
+Write $n-D_p-O_u-O_v=4pk$. The bounds give
+$0\le k\le(p^2-1)/8$. By Gauss's theorem, $k=T_x+T_y+T_z$ for
+some $x,y,z\in\N$. Equivalently, apply the three-squares theorem to
+$8k+3$. The three squares must all be odd modulo $8$ and
+$(2x+1)^2=8T_x+1$. Each of the three odd roots is at most $p$, so
+$x,y,z\le r$. All six paired indices in \eqref{eq:pairs} are
+nonnegative, and adding $O_u+O_v$ gives the assertion.
+If the upper bound is strict, $8k+1<p^2$, and all six paired indices
+are positive.
+\end{proof}
+
+\begin{lemma}[Interval extension]\label{lem:interval}
+For integers $0\le a\le b$ suppose $[a,b]\cap\Z\subseteq\Rep_k$.
+If $j\in\N$ and $2j(j-1)\le b-a$, then
+$[a,b+O_j]\cap\Z\subseteq\Rep_{k+1}$.
+\end{lemma}
+\begin{proof}
+The $j+1$ translates by $O_i$ for $0\le i\le j$ have consecutive
+left endpoints at distance at most $2j(j-1)+1$ by \eqref{eq:gap}.
+There is no missing integer between two consecutive translates.
+For an interval of sums of exactly $k$ positive terms, take $1\le i\le j$
+with $j\ge1$. The same proof covers $[a+1,b+O_j]$ by sums of exactly
+$k+1$ positive terms.
+\end{proof}
+
+\section{An elementary proof of the eight-term theorem}\label{sec:elementary}
+Primality is unnecessary in Lemma~\ref{lem:pair}. We choose an odd
+multiple of a power of $3$. Two short shifts then solve the last part of
+the congruence at a cost of less than $0.32p^3$.
+
+\subsection{Starting residues}
+Let $D=3^b c$ with $b\ge3$, $1\le c\le93$ odd. Absorb all factors of
+$3$ from $c$ into the power of $3$, writing $D=3^e d$ with
+$e\ge3$ and $(d,6)=1$. For every integer $l$ there are
+$0\le x,y<D$ satisfying
+\begin{equation}\label{eq:start}
+ P(x)+P(y)\equiv3l\pmod D,\qquad
+ y^2\equiv205x^2+34\pmod{27}.
+\end{equation}
+Indeed, use the following seeds modulo $27$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$l\bmod9$&0&1&2&3&4&5&6&7&8\\
+\midrule
+$x$&3&6&0&6&15&9&15&0&18\\
+$y$&4&4&13&23&4&13&23&14&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k\ge3$, adding $3^k i$ to $x$ adds $3^k i$ to $P(x)$ modulo
+$3^{k+1}$, since $P'(x)\equiv1\pmod3$. This lifts the first congruence to
+$3^e$ while preserving the second.
+
+For completeness, the table gives $|P(\Z/q\Z)|$ for all possible
+prime powers $q>1$ in $d$. Each entry is obtained by listing
+$(2i^3+i)\bmod q$ for $0\le i<q$ and counting distinct residues.
+\begin{center}
+\small
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+$q$&5&7&11&13&17&19&23&25&29&31&37&41\\
+$|P|$&3&5&7&9&11&13&15&15&19&21&25&27\\
+\midrule
+$q$&43&47&49&53&59&61&67&71&73&79&83&89\\
+$|P|$&29&31&35&35&39&41&45&47&49&53&55&59\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every size exceeds $q/2$, so $P(\Z/q\Z)$ intersects its reflection
+about any prescribed sum. Combining the two coordinates by the Chinese
+remainder theorem proves \eqref{eq:start}, including $d=1$. The formal
+check tests the sumsets for every allowed $d$ directly.
+
+\subsection{Controlling the last two digits and the factor four}
+Put $p=27D$ and $U(x)=163+168x^2$. For nonnegative $i$ we have
+\begin{equation}\label{eq:slope}
+ \frac{P(x+Di)-P(x)}{D}
+ =(6x^2+1)i+6xDi^2+2D^2i^3
+ \equiv U(x)i\pmod{324}.
+\end{equation}
+Modulo $81$, the last two terms vanish and $U(x)\equiv6x^2+1$.
+Working modulo $4$, use $P(x)\equiv3x$ and invert the odd $D$.
+The two moduli are coprime. In particular $U(x)$ is a unit.
+By \eqref{eq:start}, $U(y)\equiv205U(x)\pmod{324}$, since
+$324\mid168\cdot27$ and $163+168\cdot34\equiv205\cdot163$.
+
+Before lifting, choose the representatives in $1\le x,y\le D$:
+a zero representative may be replaced by $D$ because $27\mid D$.
+This preserves both congruences in \eqref{eq:start}.
+
+Every residue modulo $324$ occurs as $i+205j$ with
+\begin{equation}\label{eq:moves}
+ 0\le i,j\le20,\qquad (i+1)^3+(j+1)^3\le9331.
+\end{equation}
+Here is a direct certificate. The interval for a fixed $j$ begins at
+$r_j=205j\bmod324$ and ends at $r_j+m_j$, where $m_j$ is the largest
+allowed $i$. The following pairs $(r_j,m_j)$ are sorted by start,
+with the intervals interpreted cyclically.
+\[
+\begin{array}{rrrrrrr}
+(0,20)&(7,10)&(20,19)&(40,15)&(53,19)&(73,17)&(86,20)\\
+(106,19)&(126,12)&(139,19)&(159,16)&(172,19)&(192,18)&(205,20)\\
+(212,3)&(225,19)&(245,14)&(258,19)&(278,17)&(291,20)&(311,18)
+\end{array}
+\]
+The union contains all integers from $0$ to $323$. Choose the residue
+\[
+ i+205j\equiv U(x)^{-1}\frac{3l-P(x)-P(y)}{D}\pmod{324}
+\]
+and put $u=x+Di$, $v=y+Dj$. Then
+$P(u)+P(v)\equiv3l\pmod{324D}$. Dividing the congruence and its modulus
+by $3$ gives
+\begin{equation}\label{eq:shortpair}
+ O_u+O_v\equiv l\pmod{4p},\qquad
+ 3(O_u+O_v)\le18662D^3+42D.
+\end{equation}
+The bound uses $0<u\le(i+1)D$, $0<v\le(j+1)D$ and \eqref{eq:moves}.
+
+\subsection{Matching the size of the integer}
+For $n\ge10^{13}$ choose the largest
+\[
+ p=27\cdot3^b c,\qquad b\ge3,\quad c\in\{31,33,\ldots,93\},
+ \qquad 41p^3\le50n.
+\]
+The first value $22599$ works. There is always a larger scale $q$ with
+$q/p\le33/31$, using $93=3\cdot31$ at the join. Maximality and
+$41\cdot33^3<50\cdot31^3$ give $n\le p^3$.
+Apply \eqref{eq:shortpair} with $l=n-D_p$. Since $D=p/27\ge837$,
+\[
+ D_p+O_u+O_v\le
+ \left(\frac12+\frac{18662}{3\cdot27^3}\right)p^3
+ +\left(\frac52+\frac{14}{27}\right)p
+ <\frac{41}{50}p^3\le n.
+\]
+The upper inequality of Lemma~\ref{lem:pair} is strict since $n\le p^3$.
+The two free indices are positive, so this already gives eight positive
+terms throughout the large range.
+
+\subsection{The small calculation}\label{sec:small}
+For $J,k\ge0$ define bit vectors by
+\[
+ b_0=1,\qquad b_{i+1}=\bigvee_{j=0}^{J}(b_i\ll O_j).
+\]
+Here $\vee$ is bitwise union, and $\ll$ moves a bit to the left by the
+specified number of places. By induction, bit $n$ of $b_k$ witnesses
+$n\in\Rep_k$. The two checks below simply compare
+$b_k$ masked to $[a,b]$ with $(2^{b-a+1}-1)\ll a$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$J$&$k$&$a$&$b$\\
+\midrule
+26&7&0&11579\\
+46&5&11580&65535\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Lean kernel evaluates both comparisons. Three applications of
+Lemma~\ref{lem:interval} to the second row with $j=164,1224,24754$
+keep $a=11580$ and give the successive endpoints
+\[
+ 3006219,\qquad1225518243,\qquad10113408068537.
+\]
+The last exceeds $10^{13}$. Padding the first row with zero and adjoining
+the large range proves the at-most-eight assertion.
+
+For the stronger assertion start each shift loop at $j=1$. The same
+test with $(J,k,a,b)=(27,8,221,14176)$ and $(53,5,14174,100000)$
+succeeds. Extending the second interval by the positive version of
+Lemma~\ref{lem:interval} with $j=207,1732,41652$ gives right endpoints
+$6013231$, $3469810587$ and $48177870464343$, with last left endpoint
+$14177$. For $1\le n\le220$ it suffices to use $J=6$, as $O_7=231$.
+The exact eight-term mask has $68$ omissions on this interval, including
+$220$. The full list is \lean{Strict.exceptions8}. This proves all of
+Theorem~\ref{th:eight}.

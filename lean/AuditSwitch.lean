@@ -1,0 +1,135 @@
+import Pollock.Switch.Result
+open Pollock.Switch
+#print Pollock.Companion.JonesPall
+#print Pollock.Companion.BoardFor
+#print Test
+#print Drop
+#print Turn
+#print Target
+#print Branch
+#print extra
+#print triples
+
+#print axioms Pollock.Switch.Target.bounds
+#print axioms Pollock.Switch.Target.sign
+#print axioms Pollock.Switch.choose_prime
+#print axioms Pollock.Switch.W.assoc
+#print axioms Pollock.Switch.W.cancel
+#print axioms Pollock.Switch.W.wt_times
+#print axioms Pollock.Switch.W.wt_scale
+#print axioms Pollock.Switch.W.times_sub
+#print axioms Pollock.Switch.W.times_scale
+#print axioms Pollock.Switch.W.zero_times
+#print axioms Pollock.Switch.W.times_zero
+#print axioms Pollock.Switch.W.scale_eq_zero
+#print axioms Pollock.Switch.W.red_sub
+#print axioms Pollock.Switch.W.red_scale
+#print axioms Pollock.Switch.W.red_times
+#print axioms Pollock.Switch.W.red_wt
+#print axioms Pollock.Switch.W.lift_zero
+#print axioms Pollock.Switch.orient
+#print axioms Pollock.Switch.both
+#print axioms Pollock.Switch.doubled
+#print axioms Pollock.Switch.point_inj
+#print axioms Pollock.Switch.wt_pos
+#print axioms Pollock.Switch.side
+#print axioms Pollock.Switch.box_bound
+#print axioms Pollock.Switch.pairs
+#print axioms Pollock.Switch.special_residue
+#print axioms Pollock.Switch.transfer_split
+#print axioms Pollock.Switch.reg_1_6_16
+#print axioms Pollock.Switch.reg_1_16_24
+#print axioms Pollock.Switch.reg_2_3_48
+#print axioms Pollock.Switch.reg_3_8_48
+#print axioms Pollock.Switch.reg_1_4_16
+#print axioms Pollock.Switch.reg_1_8_32
+#print axioms Pollock.Switch.reg_1_1_16
+#print axioms Pollock.Switch.reg_1_2_32
+#print axioms Pollock.Switch.reg_1_8_64
+#print axioms Pollock.Switch.reduce_four
+#print axioms Pollock.Switch.binary_residue
+#print axioms Pollock.Switch.ternary_residue
+#print axioms Pollock.Switch.descend
+#print axioms Pollock.Switch.divide_first
+#print axioms Pollock.Switch.drop_1_2
+#print axioms Pollock.Switch.drop_1_3
+#print axioms Pollock.Switch.drop_2_2
+#print axioms Pollock.Switch.drop_2_3
+#print axioms Pollock.Switch.drop_2_4
+#print axioms Pollock.Switch.drop_2_5
+#print axioms Pollock.Switch.drop_3_2
+#print axioms Pollock.Switch.drop_3_3
+#print axioms Pollock.Switch.drop_3_4
+#print axioms Pollock.Switch.drop_3_5
+#print axioms Pollock.Switch.drop_3_6
+#print axioms Pollock.Switch.drop_3_7
+#print axioms Pollock.Switch.remove_factor
+#print axioms Pollock.Switch.two_coordinates
+#print axioms Pollock.Switch.isotropic
+#print axioms Pollock.Switch.residual_norm
+#print axioms Pollock.Switch.shorten
+#print axioms Pollock.Switch.eigen
+#print axioms Pollock.Switch.reg_1_5_25
+#print axioms Pollock.Switch.reg_1_48_144
+#print axioms Pollock.Switch.rotate_three
+#print axioms Pollock.Switch.divisibility
+#print axioms Pollock.Switch.unbounded
+#print axioms Pollock.Switch.nine
+#print axioms Pollock.Switch.reg_1_4_36
+#print axioms Pollock.Switch.nonresidue
+#print axioms Pollock.Switch.progress
+#print axioms Pollock.Switch.take_turn
+#print axioms Pollock.Switch.one_1_1_16
+#print axioms Pollock.Switch.one_1_2_32
+#print axioms Pollock.Switch.one_1_8_64
+#print axioms Pollock.Switch.proved_1_1_16
+#print axioms Pollock.Switch.proved_1_2_32
+#print axioms Pollock.Switch.proved_1_8_64
+#print axioms Pollock.Switch.proved_1_4_16
+#print axioms Pollock.Switch.proved_1_8_32
+#print axioms Pollock.Switch.search_positive
+#print axioms Pollock.Switch.search_exceptions
+#print axioms Pollock.Switch.search_seven
+#print axioms Pollock.Switch.board_positive
+#print axioms Pollock.Switch.board_exceptions
+#print axioms Pollock.Switch.board_seven
+#print axioms Pollock.Switch.sandwich
+#print axioms Pollock.Switch.rotation_norm
+#print axioms Pollock.Switch.integral
+#print axioms Pollock.Switch.rotate
+#print axioms Pollock.Switch.valD
+#print axioms Pollock.Switch.repD
+#print axioms Pollock.Switch.squareD
+#print axioms Pollock.Switch.via
+#print axioms Pollock.Switch.shape
+#print axioms Pollock.Switch.sq8
+#print axioms Pollock.Switch.sq3
+#print axioms Pollock.Switch.sq5
+#print axioms Pollock.Switch.reg_1_16_16
+#print axioms Pollock.Switch.Near.right
+#print axioms Pollock.Switch.Near.norm
+#print axioms Pollock.Switch.twice
+#print axioms Pollock.Switch.Near.doubled
+#print axioms Pollock.Switch.Near.out
+#print axioms Pollock.Switch.drop_of_test
+#print axioms Pollock.Switch.half
+#print axioms Pollock.Switch.reg_1_3_36
+#print axioms Pollock.Switch.reg_1_12_36
+#print axioms Pollock.Switch.flip
+#print axioms Pollock.Switch.Turn.second
+#print axioms Pollock.Switch.Turn.third
+#print axioms Pollock.Switch.Turn.even_last
+#print axioms Pollock.Switch.Turn.six
+#print axioms Pollock.Switch.complete
+#print axioms Pollock.Switch.additional
+#print axioms Pollock.Switch.jonesPall
+#print axioms Pollock.Switch.three_places
+#print axioms Pollock.Switch.at_powers
+#print axioms Pollock.Switch.congruences
+#print axioms Pollock.Switch.equivalent
+#print axioms Pollock.Switch.single_place
+#print axioms Pollock.Switch.single
+#print axioms Pollock.Switch.principal
+#print axioms Pollock.Switch.Uniform.obstruction
+#print axioms Pollock.Switch.residue_choices
+#print axioms Pollock.Switch.optimal

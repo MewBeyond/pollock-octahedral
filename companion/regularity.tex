@@ -1,0 +1,241 @@
+\section{A smaller list with internal regularity proofs}\label{sec:regularity}
+For a second verification use only 81 triples. Delete the following
+14 from the list of 95, retaining the same compatibility test.
+\[
+\begin{array}{llll}
+ (1,1,16)&(1,2,32)&(1,3,36)&(1,4,16)\\
+ (1,4,36)&(1,5,25)&(1,6,16)&(1,8,32)\\
+ (1,8,64)&(1,16,16)&(1,16,24)&(1,48,144)\\
+ (2,3,48)&(3,8,48).
+\end{array}
+\]
+We give a proof of regularity for the resulting list that does not
+invoke the classification in \cite{jp}. The list itself is taken
+from that classification. All the finite checks in this section
+are performed by the Lean kernel. The idea of building an integral
+lattice using a prime in a progression has a close model in the
+three-square formalization of Traverso Gianini \cite{tg}.
+
+\begin{proposition}\label{prop:regular}
+Let $A$ be any of the 81 diagonal matrices on this smaller list.
+If an integer $n>0$ is represented by $Q_A(v)=v^t A v$ modulo all
+powers of $2,3,5$, then it is represented over $\Z$.
+\end{proposition}
+
+\subsection{Reduction at small determinants}
+The 81 forms use the first four starting matrices $A_D$ in the table.
+The last row will also give the six forms with a factor seven in
+Section~\ref{sec:full}.
+In this section $x,y,z$ are the diagonal entries of a matrix and
+$u,v,w$ its entries in positions $23,13,12$, respectively.
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$D$&$(x,y,z)$&$(u,v,w)$&Places tested\\
+\midrule
+1 & $(1,1,1)$ & $(0,0,0)$ & $2$\\
+3 & $(1,1,3)$ & $(0,0,0)$ & $3$\\
+5 & $(1,2,3)$ & $(1,0,0)$ & $5$\\
+15& $(2,2,5)$ & $(0,0,1)$ & $2,3,5$\\
+21& $(1,1,21)$ & $(0,0,0)$ & $2,3,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Call a positive definite integral symmetric matrix of determinant
+$D$ marked if for each odd $p\mid D$ there are integral vectors
+$s,t$ for which
+\[
+ (s^t A t)^2-Q_A(s)Q_A(t)
+\]
+is a nonsquare modulo $p$. Here and below nonsquares exclude zero.
+
+\begin{lemma}
+If some marked matrix of determinant $D$ represents $n$, so does $A_D$.
+\end{lemma}
+\begin{proof}
+Choose such a matrix minimizing in order its trace, $x$, and $y$.
+Swaps of basis vectors and integral shears preserve the conditions.
+Thus $0<x\le y\le z$, $2|u|\le y$ and $2|v|,2|w|\le x$.
+For $uvw<0$, choose signs $i,j$ so that $ju,iv,ijw$ are all
+negative. Comparing the last column of the basis with its sum with
+$i$ times the first and $j$ times the second gives
+$2(|u|+|v|+|w|)\le x+y$.
+
+These inequalities imply $xyz\le4D$. Indeed
+$D=xyz+2uvw-xu^2-yv^2-zw^2$. When $uvw\ge0$ each of the last
+three losses is at most $xyz/4$. Otherwise
+\[
+ xu^2+yv^2+2|uvw|\le \tfrac12xy(|u|+|v|+|w|)\le xyz/2
+\]
+and $zw^2\le xyz/4$.
+Hence $x\le4$, $y\le9$, $z\le84$, $|u|\le4$, $|v|,|w|\le2$.
+For each tuple in this box satisfying the displayed constraints
+and the determinant test, require at each odd $p\mid D$ that
+$-a^t\operatorname{adj}(A)a$ be a nonsquare for some
+$a\in\F_p^3$. This is necessary by the minor identity with
+$a=s\times t$. The survivors are exactly the entries in the
+table, with either sign on the nonzero off-diagonal entry.
+Changing the sign of the second coordinate suffices.
+See \lean{Gram.Catalogue} for the bounded enumeration.
+\end{proof}
+
+\subsection{Producing a marked lattice}
+Suppose $n>0$ is represented by $A_D$ to arbitrary precision at
+the places in its row. If $p$ is a tested prime and $p^2$
+divides $Q_{A_D}(s)$, then $p$ divides all coordinates of $s$.
+The following two implications hold for values $n$ at the indicated
+places:
+\begin{align*}
+ &Dn\not\equiv7\pmod 8 &&(2\text{ tested}),\\
+ &-(D/p)(n/p)\text{ is a nonsquare modulo }p
+       &&(p\text{ odd},\ p\parallel n,\ p\mid D).
+\end{align*}
+For these tests it suffices to enumerate triples modulo $8,9,25,49$
+at $2,3,5,7$, respectively. The program \lean{regularity.py} does
+this for all five rows, a total of 152622 vectors.
+
+In \lean{Gram.Places} there is a shorter check. At two, shifts by
+four preserve the value modulo eight. At an odd tested prime,
+enumerate modulo $p$. If $p\mid Q_{A_D}(s)$, check
+$2A_Ds\equiv0\bmod p$ as well. Hence $Q_{A_D}(s+pv)$ agrees
+with $Q_{A_D}(s)$ modulo $p^2$ for all $v$, giving the two tests.
+If the value is a unit both implications at $p$ are vacuous.
+
+If the target is divisible by $p^2$ for $p=2,3,5,7$, divide it by
+$p^2$. At the same tested prime use two extra digits, then divide
+the vector by $p$. At any other tested prime multiply by the
+inverse of $p$. After obtaining an integral representation one
+can undo each deletion by scaling. Thus we may assume
+that none of $4,9,25,49$ divides $n$.
+
+Put $g=(n,D)$, $h=D/g$, $m=n/g$. We have $(m,D)=1$
+and $4\nmid m$. For every odd $p\mid g$, $-hm$ is a nonsquare
+modulo $p$, by removing the square factor $(g/p)^2$ above.
+When $D=1,15,21$ we also have $hm\not\equiv7\bmod 8$, since
+$g^2\equiv1\bmod 8$.
+
+\begin{lemma}\label{lem:params}
+There are integers $a,b,c$ with
+\[
+ r=am-g>0,\qquad rc=h+mb^2,\qquad r\equiv22g\pmod h.
+\]
+\end{lemma}
+\begin{proof}
+Write $m=e k$ with $k$ odd and $e=1$ or $2$. Put $z=hk$
+and write $J(a,b)$ for the Jacobi symbol, including $J(a,1)=1$.
+The sign $\delta=J(22g,h)J(-g,k)$ is nonzero by coprimality.
+We choose $t\in\{1,2\}$ and a class $u$ modulo 8. For each row
+of the following table take a prime $P>hm$ with
+\[
+ tP\equiv-g\pmod k,\qquad tP\equiv22g\pmod h,\qquad P\equiv u\pmod8.
+\]
+This is possible by the Chinese remainder theorem and Dirichlet's
+theorem. The moduli are pairwise coprime, $t$ is invertible at
+$k,h$, and the three specified classes are units.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+$\delta$&Further condition&$t$&$u$\\
+\midrule
+$+1$&none&1&1\\
+$-1$&$e=2$&1&5\\
+$-1$&$e=1,\ z\equiv1\bmod4$&1&3\\
+$-1$&$e=1,\ z\equiv3\bmod8$&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+In fact $e=1,\ z\equiv7\bmod8$ forces $\delta=1$. Here $D$ must
+be 3 or 5. For $g=1$, $h=3$ gives $k\equiv1\bmod4$, whereas
+$h=5$ gives $k\equiv3\bmod4$. Use $J(22,3)=1$, $J(22,5)=-1$.
+For $h=1$ we have $g=3$ or $5$, and $J(-k,g)=-1$ by the local test.
+Since $k\equiv3\bmod4$, reciprocity gives $J(-g,k)=-J(-k,g)=1$.
+
+In every row $P$ or $z$ is 1 modulo 4. Consequently
+\[
+ J(-hm,P)=J(-1,P)J(e,P)J(P,z)
+          =J(-1,P)J(e,P)J(t,z)\delta=1.
+\]
+The last sign follows from the supplementary laws for $-1,2$.
+Choose a root $b$ of $h+mb^2\equiv0\bmod P$, using
+$P>hm$ to invert $m$. Make $b$ odd by adding $P$ if necessary.
+For $t=2$ we have $e=1$ and both $h,m$ are odd, so $2P\mid h+mb^2$.
+Also $m\mid tP+g$ in all rows, including $e=2$ since then $tP+g$
+is even. Thus $r=tP$ works.
+\end{proof}
+
+For these parameters put
+\[
+ A=\begin{pmatrix}a&b&g\\ b&c&0\\g&0&gm\end{pmatrix}.
+\]
+It represents $n$ on the last basis vector and has determinant
+$g(rc-mb^2)=D$. It is positive definite since
+\[
+ mr Q_A(x,y,z)=gr(x+mz)^2+(rx+mby)^2+mh y^2 .
+\]
+For $p\mid h$ the negative of the principal minor on coordinates
+$1,3$ is $-gr\equiv-22g^2\bmod p$, a nonsquare for $p=3,5,7$.
+For $p\mid g$, $m^2(b^2-ac)\equiv-hm\bmod p$, also a nonsquare.
+Thus $A$ is marked. Reduction proves the required representation
+by $A_D$. This construction is formalized through \lean{Gram.Base}.
+
+\paragraph{Application to three squares.}
+For $D=1$, start directly with $g=h=1$ and any $m>0$ such that
+$4\nmid m$ and $m\not\equiv7\bmod 8$. Lemma~\ref{lem:params}
+and reduction apply without further hypotheses and give three
+squares. Scaling restores the factors of four, and the zero case
+is immediate. Conversely, if a sum of three squares is divisible
+by four, all three roots are even. No such sum is seven modulo
+eight. This proves the Gauss--Legendre criterion in
+\lean{Gram.three\_squares}, used also in the main paper.
+
+\subsection{Verifying the 79 transfers}
+\begin{proof}[Proof of Proposition~\ref{prop:regular}]
+Two diagonal forms in the list are $A_1,A_3$. Order the other
+79 as in \lean{Gram.Routes01} through \lean{Gram.Routes09}.
+For a new diagonal form $A$, choose a previously proved $B$, possibly
+one of $A_5,A_{15}$. A certificate gives integers $k,d>0$, an
+integral matrix $E$ and a list of integral matrices $L$ satisfying
+\[
+ Q_B(Ev)=kQ_A(v),\qquad kQ_A(Lv)=d^2 Q_B(v).
+\]
+These identities are checked by the six entries of the two Gram
+matrices. The first gives representations of $kn$ to arbitrary
+precision by $B$. Thus $Q_B(s)=kn$ for some integral $s$. If one $L$
+has $Ls\equiv0\bmod d$, then $Q_A(Ls/d)=n$.
+
+For the complementary check choose a modulus $M$ dividing 32, 9
+or 5. Supply a set of residues containing every square modulo $M$
+and a set $V$ containing every value of $kQ_A$ on these squares,
+where the squares are substituted directly for the three squared
+coordinates. Enumerating the single residues and the triples of
+squares verifies both inclusions. Hence $kn\bmod M\in V$.
+For every vector $s_0$ modulo $d$, either a matrix $L$ works or
+there must be an integer $r\mid d$ with
+\[
+ dr\mid M,\qquad 2Bs_0\equiv0\pmod r,\qquad
+ Q_B(s_0)\not\equiv y\pmod{dr}\quad(y\in V).
+\]
+The latter certificate excludes $s=s_0+dv$ for every integral
+$v$, since the two extra terms $2d s_0^t Bv+d^2Q_B(v)$
+are divisible by $dr$. The counts of these finite verifications are
+given below. Matrices in the files are written by columns.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+$d$&2&3&4&5&8&9&Total\\
+\midrule
+Transfers&6&10&27&10&20&6&79\\
+Matrices $L$&18&25&122&20&110&42&337\\
+Residue vectors&48&270&1728&1250&10240&4374&17910\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, from three squares to $A=\operatorname{diag}(1,1,2)$
+use $k=d=2$, $E(x,y,z)=(-x-y,-x+y,2z)$. An even sum of three
+squares has an even coordinate, say $c$, and the other two $a,b$
+have the same parity. Take $L(a,b,c)=(a+b,a-b,-c)$ after this
+permutation. For the general test see \lean{Gram.Transfer}.
+This completes the induction. Applying the reduction maps from
+$\Z_p$ to $\Z/p^j\Z$ gives the usual regularity statement
+\lean{Gram.verified}.
+\end{proof}

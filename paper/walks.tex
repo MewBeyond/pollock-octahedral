@@ -1,0 +1,197 @@
+\subsection{Closed walks at the target class}\label{sec:walks}
+Return to $X'_A$ of Section~\ref{sec:class-count}, and put
+$M=H_0/24$ for its mass, $d'=h_A-1$ and
+$\Gamma=|\Gamma_{x_*}|$. For $p\nmid 2A$ prime, let $T_p$ be the
+unnormalized adjacency operator, counting all $p+1$ neighbors with
+multiplicity in the quotient. Its nonconstant eigenvalues
+are $\sqrt p\,x_{ip}$ with $x_{ip}=c_{f}(p)$ for the corresponding
+newform. Write $u_i=f_i(x_*)$, so that
+\begin{equation}\label{eq:row}
+ \sum_i u_i^2=M\Gamma-1.
+\end{equation}
+
+Let $N_p$ be the number of projective rational elements taking the
+base vertex at $p$ to one at distance zero or two, with all other
+local conditions of the stabilizer at $x_*$. Write $N_1=\Gamma$.
+There is one index-$p^2$ sublattice up to homothety for each such
+local vertex, with $p\Z_p^2$ for distance zero. A sublattice returns
+to the base class precisely when such a rational element exists.
+The elements realizing the same vertex form a coset of the target
+stabilizer. Thus the number of returning sublattices is $N_p/\Gamma$.
+
+The two-step walk counts the stationary sublattice $p+1$ times and
+the other sublattices once. Applying the spectral expansion to
+the indicator of $x_*$ gives
+\begin{align}
+ 0&\le (p+1)+\sqrt p\sum_i u_i^2 x_{ip},\label{eq:firstwalk}\\
+ (p+1)^2+p\sum_i u_i^2 x_{ip}^2
+   &= M(N_p+p\Gamma).\label{eq:secondwalk}
+\end{align}
+In detail, the diagonal of $T_p$ is $\mu(x_*)$ times the right
+side of \eqref{eq:firstwalk}. The diagonal of $T_p^2$ is both
+$p+N_p/\Gamma$ and $\mu(x_*)$ times the left side of
+\eqref{eq:secondwalk}. These identities use no numerical values
+of individual eigenvalues.
+
+\paragraph{Counting $N_p$.}
+The following prescription includes $p=1$ as a notation for no
+exceptional vertex. As in \eqref{eq:trace}, take the primitive
+integral Hurwitz representative up to sign. Its norm is $k$ or
+$kp^2$ for some $k\mid 2A$, according as the displacement at $p$
+is zero or two. In the former case multiply by $p$ to obtain norm
+$kp^2$ in both cases. Conversely each integral representative of that
+norm satisfying the edge conditions has the required displacements.
+Outside $p$ it is primitive by squarefreeness of $k$, and at $p$
+the elementary divisors have valuations $(0,2)$ or $(1,1)$.
+Thus we count each projective element once after removing signs:
+primitive representatives are unique up to sign and no two distinct
+squarefree $k$ have a square ratio.
+
+Write the quaternion as $(t+V)/2$, with $t\in\Z$ and $V\in\Z^3$ pure,
+all four coordinates having the same parity. For $r\mid A$ the
+pointwise stabilizer condition when $r\nmid k$ is $V\perp\ell_r$
+modulo $r$. Indeed, in the coordinates of Section~\ref{sec:lattice}
+the upper triangular condition is orthogonality to $E_{12}$
+under the trace pairing. If $r\mid k$ the matrix has determinant
+valuation one. For a stabilized edge its reduction has rank one
+with image and kernel both the specified line in $\F_r^2$.
+This is equivalent to $r\mid t$ and $V\bmod r\in\ell_r$.
+Conversely, these conditions give the required neighboring image
+and the square returns to the base vertex. Indeed $\gamma^2/r$
+is integral of unit determinant by the characteristic polynomial.
+
+Put $a_1=15,a_2=19,a_3=26$, let $I_i=I,J,K_0$ in order and
+$n_i=7410/a_i$. Make the substitutions
+\[
+ t=(k, A)j,\qquad V\cdot I_i=d_i v_i,\qquad
+ d_i=(A,n_i)(k,a_i^{\rm odd}),
+\]
+where $(\ ,\,)$ denotes gcd and $a_i^{\rm odd}$ denotes odd part.
+To verify the substitution, at each $r\mid A$ both axes of norm
+divisible by $r$ span $\ell_r$ individually on reduction. The third
+is independent of that line. When $r\mid k$ all three dot products
+must vanish modulo $r$, and this is equivalent to $V\bmod r\in\ell_r$.
+Otherwise just the two divisible-norm axes give conditions.
+The two factors of $d_i$ are coprime.
+
+Consequently count the solutions of
+\[
+ 7410t^2+\sum_{i=1}^3 a_i d_i^2 v_i^2=4\cdot7410\,kp^2,\qquad
+ \sum_i a_i d_i v_i I_i\equiv7410t(1,1,1)\pmod{14820}.
+\]
+The congruence says exactly that $V$ is integral of the right parity.
+Loop over $k\mid2A$, $j,v_1,v_2$ with nonnegative absolute values up
+to the square root of the remaining budget divided by the respective
+coefficient. Test for an integral last square and count the allowed
+signs, with only one choice at zero. Divide the result by two.
+For a separate computation \lean{moments.py} enumerates admissible
+residue vectors modulo each $r$ directly and uses the Chinese
+remainder theorem in the original Hamilton coordinates.
+
+Here is the precise link to the two-step paths used in Lean.
+Let $R_p$ be the set of these integral tuples \emph{with} both signs,
+and $V_p$ the set of local vertices of distance two returning to
+$x_*$. Denote by $[j]$ a set of cardinality $j$. The preceding
+geometric descriptions give bijections
+\begin{align*}
+ R_1&\simeq [2]\times[\Gamma],\\
+ R_p&\simeq \big([1]\sqcup V_p\big)\times R_1,\\
+ \coprod_{x\in X'_A}[T_p(x_*,x)]\times[T_p(x,x_*)]
+   &\simeq [p+1]\sqcup V_p .
+\end{align*}
+The first line labels both signs for each element of the full
+stabilizer. In the second line choose one
+rational transporter per vertex, use the stabilizer coset and
+choose the two signs of the representative of the prescribed norm.
+For the third line one can count ordered pairs of triangular
+matrices directly. Write the local representatives of index $p$ as
+\[
+ D=\begin{pmatrix}1&0\\0&p\end{pmatrix},\qquad
+ E(b)=\begin{pmatrix}p&b\\0&1\end{pmatrix}\quad(0\le b<p).
+\]
+The second step from the vertex of $B$ uses $BD$ and $BE(b)$.
+Among the products the three types $D^2,DE(b),E(b)E(c)$ list
+exactly the triangular representatives of index $p^2$, with upper
+right entries $0,b,b+pc$ respectively. They include $DE(0)=pI$.
+The remaining $p$ products $E(b)D$ are $p$ times unimodular
+matrices, so each contributes one additional return. This gives the
+third cardinality identity including all multiplicities. In Lean
+one may use a finite set of the required size for $V_p$.
+
+For clarity, in constructing the second bijection a test for
+homothety need not predict which lattice contains the other. Let $X$
+be the local matrix of the primitive generator and $Y$ a triangular
+index-$p^2$ representative. If $XB=zY$ with $B$ unimodular and
+$z\in\Z_p$, primitivity of $X$ forces $z$ to be a unit. In the
+other direction $Y=zXB$ implies $v_p(z)\le1$ by determinants.
+Absorbing a unit into $B$, the resulting integral basis equality
+therefore uses $X$ or $pX$. Conversely, the prescribed norm already
+has valuation two at $p$, so determines a unique triangular
+representative for the image lattice. This proves both directions
+of the row count starting from the local action. The input for
+the walk calculation specifies the base axes, the lattice positions
+and the degree-$p$ action with its eigenvector equations. It
+contains no count of returning vertices.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$A$&1&3&5&13&15&19&39&57\\
+$\Gamma$&24&12&8&8&4&4&2&2\\
+\midrule
+$A$&65&95&195&247&285&741&1235&3705\\
+$\Gamma$&2&1&2&2&2&2&2&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $A=3705$, $M=35/2$, $\Gamma=4$, $d'=23$ and $\sum u_i^2=69$.
+The only other counts needed are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$p$&7&11&17\\
+\midrule
+$N_p$&20&12&20\\
+$(T_p^2)_{x_*x_*}$&12&14&22\\
+$\sum_i u_i^2 x_{ip}^2$&$776/7$&76&$1216/17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Proper divisors of 3705}
+Until the end of the proof of Proposition~\ref{prop:moment} suppose
+$m\ge10^{20}$. The new bound is
+\[
+ y+2S=\log(2m/3705)+2\log A\ge38.52+2\log A
+ \qquad(y=\log\Delta,\ S=\log s).
+\]
+Thus the same period and square-part calculation as in
+Section~\ref{sec:even} gives, for nonzero products,
+\[
+ \log(H^2 |P_i h_i|^2)
+ \le -3.09128+W(0.30648,1.39420,3.11732,2.46968).
+\]
+For $A\ne3705$ define $k_A$ by the following table.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & $5\mid A$ & $5\nmid A$\\
+\midrule
+$247\mid A$ &55&40\\
+$247\nmid A$&6&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the fifteen levels in question the right side of the logarithmic
+bound is strictly smaller than $\log k_A$, using respectively
+$4,3.68,1.79,0.69$ as lower bounds. Also
+\[
+ k_A d'(M\Gamma-1)\le H^2 .
+\]
+For direct verification use $d'=h_A-1$ from the trace table when
+$247\mid A$ and $d'\le H-1$ otherwise, with the displayed $\Gamma$.
+For example, at $1235$ this gives
+$55\cdot12\cdot(33/2)\le105^2$.
+It follows from \eqref{eq:row} by Cauchy--Schwarz that the error
+in \eqref{eq:expand} has modulus less than one. If $d'=0$ or
+$M\Gamma=1$ the error vanishes.

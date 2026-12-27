@@ -1,0 +1,458 @@
+\section{Verification boundaries}\label{sec:audit}
+The repository \href{https://github.com/MewBeyond/pollock-octahedral}
+{\texttt{MewBeyond/pollock-octahedral}} contains the proofs, table sources
+and exact parameters. The declarations below are in namespace
+\lean{Pollock}. They distinguish a theorem in the kernel from a reduction
+with visible mathematical or computational inputs.
+
+\paragraph{Eight summands.}
+\lean{theorem1} takes only $n$ and $1\le n$. It uses
+\lean{gauss}, the lifting argument and the small tables of
+Section~\ref{sec:small}. We derive \lean{Gram.three\_squares} in
+the project itself. The lattice construction in the companion note,
+specialized to determinant one, uses quadratic reciprocity and
+Dirichlet's theorem from mathlib. It gives the three-square
+criterion before any covering argument.
+The strengthened statements \lean{theorem1\_positive},
+\lean{theorem1\_exact} and \lean{sharp\_eight} are also closed proofs.
+
+Both \lean{Projective.eight} and \lean{Projective.weighted}
+take a Hasse bound on smooth projective cubics, Bombieri's estimate
+on the normalization and Dusart's prime interval. In particular these
+inputs are absent from \lean{theorem1}.
+
+The irreducibility proofs in \lean{Plane} work over every field
+of characteristic different from two and three. In $K[X][Y]$ a monic factorization in degrees two or three
+would give a polynomial root in $Y$, necessarily of degree at most
+one in $X$. The line calculation excludes it. \lean{Plane.zero\_factor}
+checks the factorization at level zero.
+
+\lean{PrimeBox.zero\_count} and \lean{PrimeBox.node\_count} prove
+the two exceptional cardinalities directly. The kernel also checks
+the chart at infinity, the rationality of regular directions, the
+geometric pole count and both affine corrections. It checks the
+two-dimensional inversion, the progression bounds and the error
+constant. For \lean{Projective.large} it also verifies Parseval,
+the twenty columns and their translated sums, the finite prime chain
+and the cube-root comparison down to $10^{13}$.
+
+\paragraph{Seven summands under G.}
+\lean{theorem2\_positive} gives positive indices, and \lean{theorem2}
+forgets positivity. Besides $n$ and its threshold, both take an
+$L$-function family, \lean{PeriodInput} for that family, and
+\lean{GRH} for the same family. The family is a parameter, not an
+implementation of automorphic forms. The real-world interpretation of
+\lean{PeriodInput} is established in Sections~\ref{sec:lattice}--\ref{sec:boundsL}.
+It includes a chart of class representatives, an orthonormal basis,
+automorphic transfer, degree-$p$
+eigenfunctions with unit Satake parameters, the completed toric
+identity, local Euler data and Artin formulas, logarithmic derivatives
+of the automorphic Euler products on the real axis to the right of
+one, and the usual analytic properties of the automorphic completions.
+The latter are listed in \lean{Jensen.Completed}. They include
+holomorphy, normalization at infinity, nonvanishing for $\Re s\ge1$,
+the absolute-value symmetry, the gamma factors and subquadratic
+logarithmic growth. These inputs are external. The kernel checks the passage
+from the packet to the representation, including the mass inequalities,
+dyadic arithmetic, square-part maximization, logarithmic margin,
+lattice inverse and scale covering. In particular \lean{Orbit.Samples.hit}
+uses column orthogonality to derive the row expansion and find a sample.
+\lean{Orbit.seed} produces an integral starting vector by three squares.
+The matrix model at every odd place is in \lean{Orbit.Split}.
+Theorem \lean{Orbit.Hermite.cosets} proves existence and uniqueness
+in \eqref{eq:hermite}. With a list of double coset representatives
+as in \lean{Orbit.Chart}, the only external Hecke equation needed
+for the translation is \lean{Orbit.Chart.Equation}, the degree-$p$
+equation on that finite list. The permutation of the neighbors in
+\lean{Orbit.Reindex.exchange} extends it to all finitely supported
+tuples of rotations. Here finite support means that the rotation
+is the identity at all but finitely many places.
+\lean{Orbit.Chart.eigen} derives the equations on tuples of integral
+matrices. It uses zero on singular tuples, proves scalar and integral
+unit invariance and identifies the translated values with those
+obtained using the class labels. The recurrence is proved in
+\lean{Powers.LocalEigen.all}, and \lean{Orbit.Eigen.evaluate}
+combines the prime factors. The normalized eigenvalue is computed
+over the reals. The identity \lean{Chandee.Tower.same\_root} ties
+the first eigenvalue to the coefficient of the standard $L$-function.
+The bound \eqref{eq:deligne} is \lean{HeckeAction.bound}.
+
+The initial periods are finite sums, computed before applying
+the toric identity. The equalities \lean{Toric.inside\_iff} and
+\lean{Toric.commutes} identify the embedded quadratic algebra
+and show commutativity. The proof of \lean{Toric.finite\_sites}
+uses the integral vector and the local directions of
+\eqref{eq:sites}. The map from the rational quotient to this finite
+set is equivariant and onto. For any translation-invariant probability
+with measurable fibers, \lean{Toric.integral\_period} gives the
+integral as the normalized sum. Only this sum enters the packet.
+\lean{Toric.truncates} gives representatives of finite support
+without changing the torus class. The map to the underlying class list
+can identify several sites. \lean{Toric.expansion} retains all of them
+with the correct weights in \lean{Orbit.Placement} and
+\lean{Orbit.Expansion}.
+The kernel constructs the change of basis, lifting residues at the
+odd places and choosing a sign to obtain a nonzero quaternion norm.
+The stabilizers are given by the local descriptions in
+\lean{Orbit.Catalogue}. The calculations for both components at
+an odd edge appear in \lean{Orbit.Edge.clear}. Together with the
+parity action at two they give \lean{Orbit.Catalogue.lattice}.
+The theorems
+\lean{Orbit.Translations.clear\_step} and \lean{Orbit.recover}
+clear denominators at every prime and verify all three dot products.
+\lean{Orbit.Average.samples} constructs the translated weights and
+the product formula for their averages. Neither a positive translated
+mass nor an integral representation of the ternary form is an input.
+
+The kernel constructs the class sets and both projections. Write
+$K_{\rm v}$ for the ordinary vertex stabilizer and $U$ for the subgroup at
+the level under consideration. The space in \lean{Canonical.Ad}
+is the restricted product of the local rotation groups. The maps
+from $G_f/(K_{\rm v}\cap U)$ to $G_f/K_{\rm v}$ and $G_f/U$ use
+$G_f$ for this group of finite adelic points. The rational subgroup acts through \lean{Canonical.embed}.
+The proof of \lean{Canonical.ordinary} turns the column-lattice
+test into a criterion on the first quotient, allowing both directions
+of homothety and choosing a common odd determinant. Right ideal
+principality and gluing modulo $K^2$ for that determinant $K$
+give transitivity. The base stabilizer in the rational subgroup
+has order $24$.
+
+At each odd prime of the level, \lean{Canonical.odd\_test} proves
+that the quaternion congruences cut out the full stabilizer of the
+unordered edge. The two projections have fibers described by
+\lean{Canonical.direct} and \lean{Canonical.reverse}. The first
+uses the projective lines at those primes and the parity direction
+if present. The second uses two choices of endpoint at each odd
+prime of the level. Explicit rotations realize every choice.
+Hence \lean{Canonical.charts\_exist} gives a finite list of class
+representatives beginning at the identity. For any such list
+\lean{Canonical.panels} constructs the equivariant diagram.
+The rational stabilizers are finite, and transport of orientations
+gives \lean{Stabilizer.Transport.identify}. The probability in
+\lean{Canonical.measure} and \lean{Canonical.volume} is computed
+by pushing forward the uniform law. It uses the same class labels
+as the Hecke equations.
+
+The two weight bounds \lean{Weights.with\_line} and
+\lean{Weights.no\_line} use the orthogonality argument in
+Section~\ref{sec:orthogonal}. For the marked case,
+\lean{Weights.Scene} adds the action on a parity line to the
+column-lattice tests. The map \lean{Weights.dyad} is constructed
+from the rational projective group. The proof checks its independence
+of representatives, its multiplication law, the displacement formula
+and the obstruction to odd trace. The bounds use no auxiliary
+representations of stabilizer groups. As a separate check,
+\lean{Stabilizer.torsion} computes the determinant over $\Z_p$
+in the congruence argument. For groups with the specified local
+actions this gives \lean{Stabilizer.Marked.bound} and
+\lean{Stabilizer.Unmarked.bound}.
+
+For four exact dimensions, \lean{Edges.Scene} describes the group
+action on pairs of column lattices up to homothety. From these data
+the kernel derives the edge tests, trace divisibility, projective
+uniqueness, eigenline counts and coordinate bijections of
+Section~\ref{sec:class-count}. The resulting correspondence is
+\lean{Edges.Scene.labeling}. The theorem \lean{Even.Sphere.card}
+establishes the signed three-square count. Comparing the two counts
+in \lean{Even.Based.dimension} gives the dimensions.
+
+The theorem \lean{Lattice.local\_line} identifies each of the five
+residue lines. At two, \lean{Dyadic.saturated} proves the divisibility
+of the rotation numerator. \lean{Dyadic.rotations} is the group of
+permutations of the pure lattice induced by integral quaternions of
+nonzero norm. The proofs of \lean{Dyadic.surjective} and
+\lean{Dyadic.marked\_iff} verify the full parity action and identify
+the stabilizer with the lattice condition.
+
+For an irreducible representation of this group with a vector fixed by the
+marked-line stabilizer, \lean{Torus.Lines.Action.either} derives the
+two possible representations. In the same namespace
+\lean{fixed\_iff} proves uniqueness of the fixed line.
+\lean{Torus.Place} supplies local transfer separately for each class,
+including its conductor exponent, and the odd part of the level
+dividing $A$. The kernel proves that the level divides $4A$,
+and divides $2A$ when the marking is omitted. \lean{Torus.Inertia.evaluate} computes the Euler roots
+from the two matrix models. \lean{DyadicTrace.values} gives every
+power sum at two, and \lean{Torus.Wild.vanish} eliminates every
+eigenvector for the twisted factor using the given wild action.
+
+The proof of \lean{Kronecker.full} starts with the Jacobi symbol
+and establishes primitivity. Then \lean{Kronecker.edge} applies
+nonvanishing at one. Both the twist and the Dirichlet series use
+this character. The local formulas for ramification are supplied
+through \lean{Artin.Data}. The kernel proves the ratio of codimensions
+on every wild group and computes the conductors in
+\lean{Artin.twist\_eq} and \lean{Artin.adj\_exact}.
+In the adjoint case \lean{Artin.line\_rank} computes the dimension
+of the trace-zero commutant from the local matrix, and
+\lean{Artin.adj\_type} relates the result to the newform level.
+The theorems \lean{Packet.exponents} and \lean{Even.Family.exponents}
+give the local exponents of the twist. In the explicit formula
+the conductor parameter is the actual half-logarithm, before bounding.
+The local parameters in \lean{Chandee.Satake} give the standard and
+adjoint traces together. The equalities, inequalities and sign choices
+linking the three Euler products are proved in
+\lean{Chandee.LocalData.compatible}, \lean{Sharp.dataRoots}
+and \lean{Even.dataEuler}.
+
+\lean{Chandee.spherical\_ratio} and
+\lean{Chandee.steinberg\_ratio} reduce the odd Euler denominators.
+The external formula \lean{Torus.CST.Formula} gives the global
+identity with a product over all primes. Its inputs specify local
+matrix coefficients, unit or diagonal coordinates away from the
+discriminant, the additive trace-dual identity, Haar translations
+and the quotient measure convention. The recurrence
+\lean{CST.Tree.recurrence} uses the Hermite representatives and the
+degree-$p$ equation. In \lean{CST.Tree.total} a product of geometric
+series justifies the two-sided sum. The split integral follows by
+integration over the valuation fibers. The power series in
+\lean{Factors.degree\_two} gives the twisted local factor.
+Then \lean{CST.Outside.evaluate} proves the unramified identity,
+and \lean{CST.Formula.finite} restricts the product to the
+discriminant primes.
+
+At those primes the kernel computes the unit fractions and the
+two-coset volume in \lean{Haar.Ramified.volume}. At the spherical
+places in the discriminant, \lean{CST.Neighbor.first} uses bi-invariance
+and the degree-$p$ equation to compute the nonunit coefficient.
+The two integrals are then combined in
+\lean{CST.Unmarked.evaluate}. At the edge
+primes and at two the kernel proves that the aligned torus lies in
+the compact subgroup, so the integral of the
+normalized coefficient has this volume. This gives
+\lean{CST.Test.evaluate}, then \lean{CST.evaluate} derives the
+formula with the evaluated finite factors. The real and complex
+Gaussian integrals in \lean{Infinite.volume\_two} give the compact
+quotient volume for the specified self-dual densities. Finally
+\lean{Torus.reduce} combines this equality with the gamma factors,
+$\zeta(2)$ and the product over the prime factorization of the
+discriminant. The same reduction is used for the even residuals.
+
+The four rounded $L$-value estimates follow from these inputs in Lean.
+Section~\ref{sec:jensen} is formalized in the namespace
+\lean{Jensen}. The kernel uses mathlib's Poisson--Jensen formula
+twice in \lean{Aligned.triangle}, passes to the limit in
+\lean{Aligned.sum\_inc} and differentiates in \lean{Aligned.fractions}.
+The proof of \lean{Aligned.enumerate} expands each divisor into
+individual zeros. From a completion and the critical-line hypothesis,
+\lean{Completed.spectrum} gives partial fractions for actual zeros.
+This supplies one of the three fields of \lean{Explicit.Source},
+together with regularity and the Euler expansion.
+The kernel proves \lean{Data.Ray.formula} by
+\lean{uniqueness}, \lean{Envelope.transform} and
+\lean{Profile.transmute}. The bounds on the zeros and gamma terms
+follow from \lean{Profile.decay} and \lean{Profile.arch\_bound}.
+
+For both central values the formal proof takes a further step.
+It combines the formula for a general profile with the derivative
+in \lean{Resolvent.derivative\_sum} and the primitive in
+\eqref{eq:residue-test}. The result is the construction
+\lean{Source.contour} of \lean{Chandee.Contour.Formula}.
+In particular there is no separate input of a smoothed identity.
+The kernel bounds the two infinite series with absolute convergence,
+restricts the Euler terms to their finite support and constructs
+their primitives.
+The theorem \lean{Contour.central} retains the smaller gamma and
+trivial-zero terms before weakening to \eqref{eq:chandee}. The
+refinement using the Guinand--Weil formula uses the same zero lists.
+The lemmas \lean{Chandee.certificate30} and \lean{Chandee.certificate4000}
+use an integer grid independent of \lean{constants.py}. For $n=p^k$ enclose $\log_2 n$ using
+$\lfloor\log_2(n^{4096})\rfloor/4096$ and the next grid point.
+Integer square roots enclose $\sqrt n$, and Taylor bounds of degree
+five enclose $\exp(\log n/(2\log X))$. With outward rounding at
+$10^{-8}$ the odd-prime sums are bounded by $1.70950894$ and
+$9.63938829$.
+
+For the lower bound in the joint estimate, the kernel computes a total of
+$5.30865124$ in \lean{Chandee.certificate\_credit},
+using a trial division test through $63$ and the fifth power test
+$a^5p^6\le10^{40}$ to bound $p^{-6/5}$ below by $a/10^8$.
+The constant $5.308$ therefore works on both grids.
+The proof of \lean{Edge.edge\_integral} compares two primitives.
+The kernel also verifies the zeta sums and tails, and the identity for
+the logarithmic derivative by von Mangoldt convolution. For the adjoint series \lean{Explicit.Derivative.expansions}
+integrates the given logarithmic derivative. For the odd
+character it constructs the Euler sums at $6/5$ using mathlib in
+\lean{Edge.Dirichlet.expansions}. The sum for the logarithm loses
+at least $0.55$ from omitting $2,4,8,16$ alone. This suffices for
+the stated rounding. The bound on the variation of the archimedean
+term in \lean{Edge.gamma\_cost} follows by subtracting two digamma
+series. The proof of \lean{Edge.fromSpectrum} applies GRH to the
+complex zeros. The theorem \lean{direct\_margin} combines
+\lean{Edge.direct} with the sharper square-factor table to give
+$-0.73818$ without a large-discriminant input. The separate estimate
+$-1.67947$ in \lean{spectral\_margin} takes the extra premise
+\lean{LLS.Bound}, the bound of Lamzouri--Li--Soundararajan, with the
+rounding in \lean{LLS.logarithmic}.
+
+\paragraph{Proper spinor genus.}
+\lean{Spin.genus\_iff\_spinor} proves the equality for every family
+of local lattices in Section~\ref{sec:lattice}, without any external
+input. The definitions use sets of vectors over $\Q_p$ and an actual
+rational rotation. The kernel checks the reflection decomposition
+in \lean{Spin.decomposition}, its independence modulo squares, the
+quaternion criterion \lean{Spin.lift\_iff} and the comparison with
+reflections for $\QQ$ in \lean{Spin.diagonal\_iff}.
+\lean{spinor\_factorization} produces the global quaternion by
+applying four squares to the product of numerator and denominator.
+The local unit rotations act in both directions on the lattice.
+\lean{Spin.transport} constructs the local spinor kernel corrections,
+and \lean{Spin.ordinary} controls the exceptional places.
+
+\paragraph{Independent norm calculation.}
+The estimate in Section~\ref{sec:waibel} is independent of the period
+formula. \lean{Waibel.petersson\_bound} bounds the actual integral,
+written as a sum over the right cosets.
+It applies to any finite convex combination of positive integral
+ternary forms locally isometric to the given form at every prime power.
+These are the fields of \lean{Waibel.Average}. The formalization
+proves the determinant and the dual frequency bound, lifts
+primitive bottom rows to integral matrices, identifies the quotient
+by units with the right cosets of $\Gamma_0(29640)$ and proves the
+index $80640$. Both Poisson identities are derived in Lean from
+mathlib's one-dimensional Gaussian formula. The same development
+proves the character cancellation, the estimates for every shell,
+integrability in both variables and the numerical bound.
+The proof of \lean{density\_invariant} includes the upper triangular
+case. The file \lean{Tiles} checks coverage, disjointness of the
+interiors modulo the subgroup, independence of representatives and
+the zero contribution from the boundary of the modular domain.
+
+\paragraph{Prime-scale refinements.}
+Each refinement takes an $L$-function family.
+The first uses \lean{GRH}, the other two use \lean{SquarefreeGRH}.
+The implication \lean{GRH.squarefree} is proved in Lean.
+The remaining inputs for Theorems~\ref{th:sharp},~\ref{th:even}
+and~\ref{th:moment} are listed in their respective namespaces.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Period data & Prime inputs\\
+\midrule
+\lean{Sharp.positive}&\lean{Sharp.Input}&\lean{Sharp.GrenieMolteni}\\
+\lean{Even.positive}&\lean{Even.Input}&\lean{Even.PrimeIdeal}\\
+\lean{Moment.large}&\lean{Moment.Input}&None beyond Dirichlet GRH\\
+\bottomrule
+\end{tabular}
+\end{center}
+The prime ideal hypotheses state the indicated
+consequences of \cite[Corollary~1.4]{gm}. The input \lean{Sharp.Input} is definitionally
+\lean{PeriodInput}. For every $L$-function the kernel constructs
+\lean{Poisson.Trace} using \lean{Explicit.Source.poisson}.
+The Guinand--Weil formula with \eqref{eq:gammaidentity} and the full
+prime-power sum follows from the same Hadamard identity as in the
+proof of Theorem~\ref{th:seven}. The structure \lean{Poisson.Regular} describes
+holomorphy, nonvanishing on the real ray $[1,\infty)$ and the
+limit there. It follows from the automorphic hypotheses. For the
+odd character it is proved using mathlib in \lean{Poisson.odd\_regular}.
+
+The proof of \lean{Poisson.inversion} evaluates the inverse Fourier
+integral on the real line. The proof of \lean{Poisson.psi\_expansion}
+uses log-convexity and the recurrence for $\Gamma$ to derive the
+digamma series. The three lists of gamma shifts are fixed in
+\lean{Poisson.Arch}. The proofs of \lean{ray\_series} and \lean{line}
+in that namespace sum the Laplace integrals and bound their difference.
+The lemma \lean{Poisson.prime\_sum} proves the support reduction.
+Then \lean{Poisson.Trace.difference} uses GRH to derive
+\eqref{eq:trace-poisson}. In the same namespace \lean{logarithmic} recovers the derivative
+of the real log norm. The proof of \lean{integrate\_ray} integrates
+over finite segments and passes to the limit.
+
+The final bounds \lean{Poisson.central\_value} and
+\lean{Poisson.edge\_value} include comparison of the kernels, the
+signs, the digamma and trigamma bounds, the beta recurrence and the
+interchange of sums and integrals in the geometric expansion. Both \lean{Sharp.Identities}
+and \lean{Even.Identities} use this argument. Lean also checks
+the prime-power sums, the correction
+for exceptional primes, the discriminant ranges, the spectral
+comparison, the prime choice and the additive construction.
+\lean{conditional\_seven}, \lean{conditional\_positive} and
+\lean{conditional\_exact} use the same inputs as
+\lean{Even.positive}. They use no external sieve hypothesis.
+
+The third proof uses the same even-residual formula.
+The names \lean{Moment.Input} and \lean{Even.Input} refer to the
+same proposition. In \lean{Moment.geometry}, the degree-$p$ equations
+come from \lean{Toric.Equations} and the local positions are constructed
+by \lean{Canonical.realization}. The identity class has the target
+axes by \lean{Canonical.base\_key}, and the test for each rational
+orbit is \lean{Canonical.destination\_test}.
+
+\lean{Canonical.neighborMatrix} derives every matrix entry, with row sum
+$p+1$, by applying the first neighbors to the representatives.
+\lean{Canonical.counts} proves the counting rule at every integral
+matrix of nonzero determinant. For the three second moments these
+constructions give \lean{Canonical.View.table}. The field
+\lean{Circuit.Target.atEdge} identifies the target lines with the axes.
+\lean{Circuit.all\_checks} and \lean{Circuit.tuple\_test} prove
+the divisibility conditions. \lean{Circuit.Window.rows} gives the
+signed representatives of all transporters after handling both
+directions of homothety. In this namespace \lean{fiber} identifies
+each nonempty fiber with the stabilizer.
+\lean{Circuit.Table.counted} evaluates the two-step trace and
+\lean{Circuit.Table.fibers} constructs the equivalences of
+Section~\ref{sec:walks}. \lean{Moment.Paths.coordEquiv} handles
+the integral coordinates and the parity filter. In the same
+namespace \lean{card\_projective} and \lean{count} apply the
+verified enumeration. Linear algebra gives the moment inequalities.
+
+For the short prime interval, \lean{Jensen.Chi.slow} proves the
+growth condition for primitive real characters, including the
+character of conductor one. The proof of \lean{Jensen.Chi.hadamard}
+derives the partial fractions from Dirichlet GRH and mathlib, with
+both pole terms accounted for. The kernel derives the Euler expansion
+in \lean{Explicit.dirichlet} from mathlib. In the namespace
+\lean{Explicit.Character}, the proof of \lean{Hadamard.tents}
+constructs the Dirichlet formula \lean{Moment.Tent.GuinandWeil}.
+It uses the critical-line hypothesis,
+the shift of the gamma argument by one and the four ramps.
+Lean constructs the primitive character, proves its conductor bound
+and enumerates the support of the prime-power sum. It evaluates the cosine and hyperbolic
+cosine integrals and the two Laplace integrals. The digamma duplication
+identity is supplied by mathlib. The proof \lean{Moment.Tent.derive}
+applies GRH to the zero terms and combines the two instances.
+The kernel then bounds the series and proves the prime assertion.
+
+The three statements \lean{Moment.seven}, \lean{Moment.positive}
+and \lean{Moment.exceptions} combine these analytic hypotheses
+with the shorter of the two kernel computations.
+
+\paragraph{Finite intervals.}
+\lean{four\_hundred} and \lean{seven\_kernel} are closed proofs.
+The exact counts and largest omissions are in \lean{row3}, \lean{row4},
+\lean{row5}, \lean{exactly\_six} and \lean{exactly\_seven}.
+The closed theorems \lean{theorem3\_kernel} and
+\lean{theorem3\_batch} give the two further intervals of
+Section~\ref{sec:strict}. Each has a version with positive indices
+and one determining the exceptions.
+For $B_4$ the larger \lean{theorem3}, \lean{large\_interval}
+and \lean{large\_exact} use \lean{Words.PositivePassed}
+from $65285684$ through $B_4$. The condition is a predicate on
+concrete shifts and masks. \lean{Words.strict\_sound} proves their
+sufficiency. The auxiliary \lean{padded\_control} uses the version
+allowing index zero. The kernel also checks the tile inequalities,
+history needed by shifts, soundness of early stopping and concatenation
+of segments. Correct execution of the C++ loops is external. A digest
+alone cannot establish the tests. For an independent check on selected
+segments, \lean{sweep.cpp} generates terms by their first differences
+and locates an interval for the smallest term with two monotone
+pointers. It has no pair table. The upper part of the interval
+through $B_7$ follows by integer arithmetic.
+The theorems \lean{Sharp.sieved\_seven} and \lean{Sharp.sieved\_positive}
+use both this computation and the hypotheses of \lean{Sharp.positive}
+to obtain the full range by the overlap at $10^{44}$.
+
+\paragraph{Separate verification of Chen's approach.}
+In the companion note \lean{Switch.jonesPall} proves regularity
+for all 95 forms and \lean{Gram.verified} does so independently of
+the quaternion step for the smaller set of 81.
+For positive targets $n$, \lean{Switch.single} proves the equivalent
+criterion modulo $120n$. The proof of \lean{Switch.optimal} shows
+that $120$ is the least positive uniform multiplier. For each set the
+respective \lean{board\_seven} theorem requires one finite covering
+premise. The traversals establishing it run outside Lean.
+
+\medskip
+\noindent{\color{sea}\rule{\linewidth}{.5pt}}\par
+\smallskip
+\noindent\credit\par

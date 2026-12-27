@@ -1,0 +1,126 @@
+\section{Explicit formulas from real partial fractions}\label{sec:realray}
+
+Three different compact tests will be used. To keep their normalizations
+and analytic assumptions consistent we derive all three from the same
+identity on the real axis. This argument also provides a check on
+the polar terms, the signs of the prime sums and the multiplicity of a
+central zero. We give the derivation here so that the numerical bounds
+below require no separate contour-shifting hypothesis.
+
+\subsection{The real identity}
+Write $L(s)$ for any of our self-dual functions in the unitary
+normalization. Use the completion
+$q^{s/2}\gamma_L(s)L(s)$, where the factors in $\gamma_L$ are
+$\pi^{-(s+\mu)/2}\Gamma((s+\mu)/2)$, up to constant multipliers.
+Use $\kappa=2$ for $\zeta$ and $\kappa=0$ otherwise. The completion is entire
+of order one after multiplication by $[s(s-1)]^{\kappa/2}$. Use the applicable
+critical-line hypothesis and list the zeros of this entire function as
+$1/2+\mathrm i\gamma_n$, repeated according to multiplicity. Put
+\[
+ r_j\in\{1/2+\mu+2k:k\ge0\},\qquad
+ c=\tfrac12\log q+\frac{\gamma_L'}{\gamma_L}(1/2),
+\]
+where $j$ enumerates all shifts with multiplicity, so $r_j\ge1/2$.
+For $i=(p,k)$ with $k\ge1$ put $t_i=\log(p^k)$ and
+$d_i=(\log p)c_L(p^k)/\sqrt{p^k}$, where $c_L$ denotes the full
+sum of powers of the local roots. For a character it is the
+value of the character at $p^k$.
+
+\input{jensen}
+
+\subsection{The ray used for the three tests}
+Combining Lemma~\ref{lem:jensen} with the Euler product gives
+for $b>1$
+\begin{equation}\label{eq:ray}
+ \sum_n\frac b{b^2+\gamma_n^2}
+ =\frac{\kappa}2\left(\frac1{b-1/2}+\frac1{b+1/2}\right)+c
+ +\sum_j\left(\frac1{r_j}-\frac1{r_j+b}\right)
+ -\sum_i d_i e^{-bt_i}.
+\end{equation}
+The gamma difference in \eqref{eq:ray}
+follows by subtracting the digamma series. All three sums are absolutely
+convergent. Where $\kappa=0$, using the actual logarithmic derivative in
+place of the last sum with its minus sign extends the identity to $b>0$.
+
+\subsection{Laplace transformation in the width}
+For a continuous compactly supported function $W$ on $[0,\infty)$ let
+$J_f(W)=\int_0^\infty W(t) f(t)\,dt$. Set
+$w_v(t)=\cos(tv)$ and $p_0(t)=\cosh(t/2)$.
+
+\begin{lemma}\label{lem:profile}
+Suppose \eqref{eq:ray} holds with the absolute convergence above.
+Let $H$ be twice continuously differentiable on $[0,\infty)$,
+with $H(0)=0$, $H',H''\ge0$ and $H,H'\le M e^{at}$ there, $a\ge2$.
+Extend $H$ by zero to negative arguments and set $W_l(t)=H(l-t)$.
+For every $l>0$,
+\begin{equation}\label{eq:compact}
+\begin{aligned}
+ \sum_n J_{w_{\gamma_n}}(W_l)
+ ={}&\kappa J_{p_0}(W_l)+cW_l(0)-\sum_i d_i W_l(t_i)\\
+ &+\sum_j\int_0^\infty e^{-r_j t}\big(W_l(0)-W_l(t)\big)\,dt .
+\end{aligned}
+\end{equation}
+The identity holds also for finite linear combinations of such tests.
+\end{lemma}
+
+\begin{proof}
+For $|f(t)|\le e^t$ the integrand defining $J_f$ is bounded by
+$M e^{al}e^{-t}$. Two integrations by parts give
+\[
+ v^2J_{w_v}(W_l)=H'(l)-H'(0)\cos(lv)
+               -\int_0^l H''(l-t)\cos(tv)\,dt .
+\]
+The absolute value of this expression is at most $2H'(l)$. Combining
+the two bounds gives $|J_{w_v}(W_l)|\le6M e^{al}/(4+v^2)$, also
+at $v=0$. The $j$th gamma integral is bounded by $M e^{al}/r_j^2$
+by the mean value theorem. The $i$th prime term is bounded in absolute
+value by $M e^{(a+2)l}|d_i|e^{-2t_i}$ since it vanishes for $t_i\ge l$.
+The coefficients of all three majorants are summable by
+\eqref{eq:ray} at $2$, using $r_j\ge1/2$.
+The series are therefore continuous in $l\ge0$ and integrable
+term by term against $e^{-bl}$ for $b>a+2$.
+
+For fixed $t\ge0$, translating the width gives
+\[
+ \int_0^\infty e^{-bl}H(l-t)\,dl
+  =e^{-bt}\int_0^\infty e^{-bl}H(l)\,dl .
+\]
+Fubini applies to the $J_f$ terms by the first bound and separately
+to each gamma integral. The transforms of $w_v$ and $p_0$ are
+$b/(b^2+v^2)$ and $\big((b-1/2)^{-1}+(b+1/2)^{-1}\big)/2$.
+Thus the transformed equality is exactly \eqref{eq:ray} multiplied by
+the transform of $H$.
+
+For completeness let $D(l)$ be the continuous difference of the two sides
+and set $V(l)=e^{-(a+3)l}D(l)$. It is integrable and annihilates all
+polynomials in $e^{-l}$. On $0<x\le1$ the function
+$xV(-\log x)/(1+|V(-\log x)|)$ extends continuously by zero at $0$.
+Approximate it uniformly by polynomials. This gives
+$\int_0^\infty e^{-l} V(l)^2/(1+|V(l)|)\,dl=0$, hence $D=0$.
+\end{proof}
+
+\subsection{The three tests}
+Taking $H(x)=x$ gives the ramp $(l-t)_+$, where $x_+=\max(x,0)$.
+The central and translated triangles in Section~\ref{sec:moment}
+use four such ramps. At centre $U>h$ the translate on $t\ge0$ is
+\[
+ \frac{(U+h-t)_+-2(U-t)_++(U-h-t)_+}{h}.
+\]
+Taking $H(x)=\sinh(ux)$ for $u>0$ and multiplying by
+$2e^{-ul}/(1\pm e^{-ul})^2$ gives the two transforms of
+Section~\ref{sec:poisson}.
+
+Finally take $H(x)=xe^{ux}$ for $u>0$ and multiply by $e^{-ul}$.
+Then $W(t)=(l-t)_+e^{-ut}$. Write $K(w,u)=\Re(1/(u-w))$.
+For $w=\mathrm i\gamma_n$ or $w=-r_j$, elementary integration gives
+\begin{equation}\label{eq:residue-test}
+ \Re\int_0^l(l-t)e^{(w-u)t}\,dt
+ = lK(w,u)+\partial_u K(w,u)+\Re\frac{e^{(w-u)l}}{(w-u)^2}.
+\end{equation}
+For $\kappa=0$ subtract the gamma sum in \eqref{eq:compact} from the left.
+The coefficient of $l$ from \eqref{eq:residue-test}, including
+$-l/r_j$ for each gamma term, sums to $c+R(u)$, where
+$R(u)=\Re(L'/L)(1/2+u)$. The derivative terms sum to $R'(u)$.
+Indeed on $u\ge v>0$ their respective absolute majorants are
+$1/(v^2+\gamma_n^2)$ and $1/r_j^2$, permitting differentiation.
+Cancelling $lc$ leaves exactly the smoothed identity used below.
